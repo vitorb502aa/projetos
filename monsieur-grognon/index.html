@@ -1150,9 +1150,13 @@ const IN_CLAUDE = !!window.claude || /(^|\.)claude\.ai$|claudeusercontent|anthro
 const SITE_URL = "https://vitorb502aa.github.io/projetos/monsieur-grognon/";
 const EL_API = "https://api.elevenlabs.io";
 const EL_CDN = "https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.38.0/dist/lib.iife.js";
-const EL = Object.assign({ key: "", agent: "", model: "", tools: false, voice: "cjVigY5qzO86Huf0OWal" }, store.get("el", {}));
+/* Professor já instalado para o site: agente público da ElevenLabs, liberado só para o endereço do site. */
+const SITE_AGENT = { id: "", voice: "", model: "" };
+const EL = Object.assign({ key: "", agent: "", model: "", tools: false, voice: "" }, store.get("el", {}));
+if (!EL.voice) EL.voice = SITE_AGENT.voice || "cjVigY5qzO86Huf0OWal";
 function saveEL() { store.set("el", { key: EL.key, agent: EL.agent, model: EL.model, tools: EL.tools, voice: EL.voice }); }
-const elReady = () => !IN_CLAUDE && !!EL.key && !!EL.agent;
+const ownAgent = () => !!EL.key && !!EL.agent;
+const elReady = () => !IN_CLAUDE && (ownAgent() || !!SITE_AGENT.id);
 async function elApi(path, method, body) {
   let r;
   try { r = await fetch(EL_API + path, { method, headers: { "xi-api-key": EL.key, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); }
@@ -1186,7 +1190,7 @@ const OPENERS = {
   "Fim de semana": ["Qu'est-ce que tu as fait le week-end dernier ?", "O que você fez no último fim de semana?"],
   "Conversa livre": ["De quoi tu veux parler ? Vite, je n'ai pas toute la journée.", "Sobre o que você quer falar? Rápido, não tenho o dia todo."],
 };
-const elV3 = () => /v3/.test(EL.model);
+const elV3 = () => /v3/.test(ownAgent() ? EL.model : SITE_AGENT.model);
 function elPrompt() {
   const tone = { 1: "rabugento e seco: impaciente, suspira, poucas palavras", 2: "furioso e sarcástico: dramático, bufa, ironiza, revira os olhos", 3: "sargento teatral: grita, faz escândalo, ameaça pedir demissão e abrir uma padaria" }[S.intensity];
   const lang = {
@@ -1287,11 +1291,11 @@ const ElCall = {
     this.clock = setInterval(() => { const s = Math.floor((Date.now() - this.t0) / 1000); $("#callClock").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 1000);
     try {
       const mic = navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? navigator.mediaDevices.getUserMedia({ audio: true }) : Promise.reject({ msg: "Este navegador não dá acesso ao microfone." });
-      const [stream, lib, token] = await Promise.all([mic, elLoad(), elToken()]);
+      const [stream, lib, token] = await Promise.all([mic, elLoad(), ownAgent() ? elToken() : Promise.resolve(null)]);
       stream.getTracks().forEach((t) => t.stop());
       if (!this.on) return;
       this.conv = await lib.Conversation.startSession({
-        conversationToken: token, connectionType: "webrtc",
+        ...(token ? { conversationToken: token } : { agentId: SITE_AGENT.id }), connectionType: "webrtc",
         overrides: { agent: { prompt: { prompt: elPrompt() }, firstMessage: elFirst(), language: "fr" }, tts: { voiceId: EL.voice } },
         clientTools: {
           registrar_erro: async (p) => this.toolError(p || {}),
@@ -1880,7 +1884,8 @@ function renderEL() {
   $("#elSave").textContent = EL.agent ? "Recriar professor" : "Criar professor";
   const st = $("#elStatus");
   st.className = "el-status " + (EL.agent ? "ok" : "");
-  if (!st.dataset.busy) st.textContent = EL.agent ? `Professor pronto${EL.model ? " (voz " + EL.model.replace("eleven_", "").replace(/_/g, " ") + ")" : ""}${EL.tools ? "" : ". Sem ferramentas: as correções não aparecem na tela"}. Vá em Conversa › Ligar para o professor.` : "Ainda não configurado.";
+  if (!st.dataset.busy && !ownAgent() && SITE_AGENT.id) { st.className = "el-status ok"; st.textContent = "Professor já instalado neste site. É só ir em Conversa › Ligar para o professor. A chave abaixo é opcional (para usar a sua própria conta)."; }
+  else if (!st.dataset.busy) st.textContent = EL.agent ? `Professor pronto${EL.model ? " (voz " + EL.model.replace("eleven_", "").replace(/_/g, " ") + ")" : ""}${EL.tools ? "" : ". Sem ferramentas: as correções não aparecem na tela"}. Vá em Conversa › Ligar para o professor.` : "Ainda não configurado.";
   const sel = $("#elVoice");
   const list = elVoices.length ? elVoices : [{ voice_id: EL.voice, name: "Eric (padrão)" }];
   sel.innerHTML = list.map((v) => `<option value="${esc(v.voice_id)}"${v.voice_id === EL.voice ? " selected" : ""}>${esc(v.name)}</option>`).join("") + (list.some((v) => v.voice_id === EL.voice) ? "" : `<option value="${esc(EL.voice)}" selected>Voz personalizada (${esc(EL.voice.slice(0, 8))}…)</option>`);
