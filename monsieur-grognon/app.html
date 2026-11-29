@@ -18,6 +18,7 @@
   --card: #ffffff;
   --line: #d6d9ef;
   --shadow: 0 1px 0 #d6d9ef, 0 8px 24px -16px rgba(31, 42, 92, .35);
+  --stage: #121a3d; --stage-hi: #2b3a8c; --stage-fg: #f3f4ff; --stage-dim: #aab1dc; --stage-accent: #ff6b6b; --stage-ok: #7ee2b0;
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
   --f-pen: "Caveat", "Comic Sans MS", cursive;
@@ -65,15 +66,78 @@ button { cursor: pointer; }
 
 /* Cabeçalho */
 .head { display: flex; align-items: center; gap: 14px; }
-.avatar { width: 76px; height: 76px; flex: none; }
-.avatar .brow { transition: transform .35s ease; transform-box: fill-box; transform-origin: center; }
-.mood-calm .brow.l { transform: rotate(-4deg); } .mood-calm .brow.r { transform: rotate(4deg); }
-.mood-angry .brow.l { transform: rotate(18deg) translateY(3px); } .mood-angry .brow.r { transform: rotate(-18deg) translateY(3px); }
-.mood-furious .brow.l { transform: rotate(28deg) translateY(5px); } .mood-furious .brow.r { transform: rotate(-28deg) translateY(5px); }
-.mood-furious .face { fill: #f2a08f; }
-.avatar .mouth { transition: d .3s; }
-.mood-furious .prof-svg { animation: shake .4s 2; }
-@keyframes shake { 25% { transform: translateX(-3px) rotate(-2deg); } 75% { transform: translateX(3px) rotate(2deg); } }
+.avatar { width: 76px; height: 88px; flex: none; }
+.avatar svg, .av-big svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.av-steam circle { opacity: 0; fill: #c9cde6; }
+[data-mood="furious"] .av-steam circle { animation: steam 1.3s ease-out infinite; }
+[data-mood="furious"] .av-steam circle:nth-child(2) { animation-delay: .4s; }
+[data-mood="furious"] .av-steam circle:nth-child(3) { animation-delay: .8s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(0) scale(.6); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-22px) scale(1.3); } }
+.shake { animation: shake .45s 2; }
+@keyframes shake { 25% { transform: translateX(-4px) rotate(-2deg); } 75% { transform: translateX(4px) rotate(2deg); } }
+.card.call-cta { display: grid; gap: 10px; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.call-cta h2 { margin: 0; font: 800 1.35rem/1.1 var(--f-display); text-wrap: balance; }
+.call-cta p { margin: 0; opacity: .85; font-size: .93rem; }
+.btn.call-btn { background: var(--red); border-color: var(--red); color: #fff; display: inline-flex; gap: 8px; align-items: center; justify-self: start; font-size: 1.05rem; padding: 11px 18px; }
+.btn.call-btn svg { width: 20px; height: 20px; }
+
+/* Aula por voz (tela cheia). Palco escuro nos dois temas, cores definidas aqui. */
+.call {
+  position: fixed; inset: 0; z-index: 40; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto auto; gap: 10px; justify-items: center;
+  background: radial-gradient(110% 70% at 50% 32%, var(--stage-hi), var(--stage) 70%);
+  color: var(--stage-fg);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body.in-call { overflow: hidden; }
+.call-top { width: 100%; max-width: 680px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.call-top .label { color: var(--stage-dim); }
+.call-top b { font: 700 1.05rem var(--f-display); display: block; }
+.call-clock { font-variant-numeric: tabular-nums; color: var(--stage-dim); font-size: .9rem; }
+.call .patience { color: var(--stage-dim); margin: 0; }
+.call .bar { background: rgba(255, 255, 255, .15); width: 120px; }
+.call .bar i { background: var(--stage-accent); }
+.stage { position: relative; display: grid; place-items: center; min-height: 0; width: 100%; overflow: hidden; }
+.av-big { position: relative; height: min(100%, 360px); aspect-ratio: 200 / 230; max-width: 82vw; cursor: pointer; }
+.ring { position: absolute; left: 50%; top: 54%; width: min(74vw, 300px); aspect-ratio: 1; max-width: 100%; border-radius: 50%; transform: translate(-50%, -50%); border: 3px solid var(--stage-ok); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.call[data-phase="listening"] .ring { opacity: .85; }
+.think { position: absolute; top: 4%; right: 8%; background: var(--stage-fg); color: var(--stage); border-radius: 18px; padding: 8px 14px; display: inline-flex; gap: 5px; }
+.think i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: dot 1s infinite; }
+.think i:nth-child(2) { animation-delay: .15s; } .think i:nth-child(3) { animation-delay: .3s; }
+.pill { border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: .92rem; background: rgba(255, 255, 255, .1); display: inline-flex; gap: 8px; align-items: center; }
+.pill::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--stage-dim); }
+.call[data-phase="listening"] .pill::before { background: var(--stage-ok); animation: blinkdot 1s infinite; }
+.call[data-phase="speaking"] .pill::before { background: var(--stage-accent); }
+@keyframes blinkdot { 50% { opacity: .25; } }
+.caption { width: 100%; max-width: 680px; text-align: center; display: grid; gap: 8px; min-height: 5.2em; align-content: start; }
+.cap-prof { font: 500 clamp(1.1rem, 3.8vw, 1.4rem)/1.35 var(--f-body); text-wrap: balance; }
+.cap-prof .w { border-radius: 4px; transition: background .12s, color .12s; }
+.cap-prof .w.on { background: var(--stage-accent); color: #fff; }
+.cap-prof.pt { color: var(--stage-dim); font-style: italic; }
+.cap-pt { color: var(--stage-dim); font-size: .92rem; }
+.cap-me { color: var(--stage-ok); font-size: 1.02rem; }
+.cap-me .live { opacity: .65; }
+.call-fix { text-align: left; background: rgba(255, 107, 107, .14); border: 1px solid rgba(255, 107, 107, .4); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; font-size: .93rem; }
+.call-fix .pen { color: var(--stage-accent); font-size: 1.35rem; }
+.call-fix s { color: var(--stage-accent); }
+.call-fix .right { color: var(--stage-ok); font-weight: 600; }
+.call-fix .why { color: var(--stage-dim); }
+.controls { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.cbtn { width: 64px; display: grid; justify-items: center; gap: 4px; border: 0; background: none; color: var(--stage-fg); font-size: .72rem; padding: 0; }
+.cbtn span:first-child { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .12); }
+.cbtn svg { width: 24px; height: 24px; }
+.cbtn[aria-pressed="true"] span:first-child { background: var(--stage-fg); color: var(--stage); }
+.cbtn.end span:first-child { background: #e5484d; color: #fff; }
+.cbtn:disabled { opacity: .4; }
+.cmds { color: var(--stage-dim); font-size: .8rem; text-align: center; max-width: 560px; }
+.cmds b { color: var(--stage-fg); font-weight: 600; }
+.call-form { width: 100%; max-width: 560px; display: flex; gap: 8px; }
+.call-form .field { background: rgba(255, 255, 255, .95); color: #1f2a5c; border-color: transparent; }
+.resume { background: var(--stage-fg); color: var(--stage); border: 0; border-radius: 99px; padding: 10px 18px; font-weight: 700; }
+@media (max-height: 640px) { .cmds { display: none; } .caption { min-height: 3.8em; } }
 .head h1 { font: 800 clamp(1.5rem, 4.6vw, 2.1rem)/1 var(--f-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
 .head p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
 .patience { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
@@ -154,20 +218,8 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
 </style>
 
 <div class="wrap">
-  <header class="head mood-calm" id="head">
-    <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
-      <g class="prof-svg">
-        <ellipse cx="50" cy="20" rx="30" ry="9" fill="var(--ink)"/>
-        <circle cx="50" cy="11" r="3.5" fill="var(--ink)"/>
-        <circle class="face" cx="50" cy="55" r="32" fill="#f6c9a8"/>
-        <circle cx="38" cy="50" r="4" fill="#1f2a5c"/>
-        <circle cx="62" cy="50" r="4" fill="#1f2a5c"/>
-        <rect class="brow l" x="28" y="38" width="18" height="5" rx="2.5" fill="#3b2b23"/>
-        <rect class="brow r" x="54" y="38" width="18" height="5" rx="2.5" fill="#3b2b23"/>
-        <path d="M30 66 Q40 58 50 64 Q60 58 70 66 Q60 70 50 67 Q40 70 30 66Z" fill="#3b2b23"/>
-        <path class="mouth" id="mouth" d="M41 76 Q50 72 59 76" stroke="#7a2b26" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </g>
-    </svg>
+  <header class="head" id="head">
+    <div class="avatar" id="avSmall" aria-hidden="true"></div>
     <div style="min-width:0">
       <h1>Monsieur Grognon</h1>
       <p>Professor de francês. Paciente ele não é.</p>
@@ -184,11 +236,16 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
 
   <!-- CONVERSA -->
   <section class="panel" id="tab-conversa">
+    <div class="card call-cta">
+      <h2>Aula por voz, sem tocar em nada</h2>
+      <p>Ele fala, você responde em voz alta. Quando você para de falar, ele já entende que é a vez dele. Errou? Leva bronca e repete até acertar.</p>
+      <button class="btn call-btn" id="callBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Ligar para o professor</button>
+    </div>
     <div class="card set">
       <span class="label">Tema da aula</span>
       <div class="chips" id="topics"></div>
       <div class="row">
-        <button class="btn" id="startBtn">Começar aula</button>
+        <button class="btn ghost" id="startBtn">Aula por texto</button>
         <span class="small" id="aiStatus">Conectando a IA…</span>
       </div>
     </div>
@@ -256,6 +313,11 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
         </div>
       </div>
       <div class="set">
+        <label class="label" for="pause">Silêncio para enviar (aula por voz): <span id="pauseTxt"></span></label>
+        <input type="range" id="pause" min="1" max="3.5" step="0.1">
+        <span class="small">Quanto tempo calado até ele entender que você terminou. Aumente se ele te corta no meio da frase.</span>
+      </div>
+      <div class="set">
         <span class="label">O que está funcionando aqui</span>
         <ul class="status small" id="capList"></ul>
       </div>
@@ -270,6 +332,40 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
   </section>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div class="call" id="call" data-phase="thinking" hidden role="dialog" aria-label="Aula por voz">
+  <div class="call-top">
+    <div><span class="label">Aula ao vivo</span><b id="callTopic"></b></div>
+    <div style="display:grid;justify-items:end;gap:4px"><span class="call-clock" id="callClock">00:00</span>
+      <div class="patience"><span>Paciência</span><div class="bar"><i id="patBar2"></i></div></div></div>
+  </div>
+  <div class="stage">
+    <div class="ring" id="ring"></div>
+    <div class="av-big" id="avBig" title="Toque para interromper"></div>
+    <div class="think" id="think" hidden><i></i><i></i><i></i></div>
+  </div>
+  <div class="pill" id="callState">Conectando…</div>
+  <div class="caption">
+    <div class="cap-prof" id="capProf" lang="fr"></div>
+    <div class="cap-pt" id="capPt" hidden></div>
+    <div class="cap-me" id="capMe" lang="fr"></div>
+    <div class="call-fix" id="callFix" hidden></div>
+    <div><button class="resume" id="callResume" type="button" hidden>Retomar microfone</button></div>
+  </div>
+  <form class="call-form" id="callForm" hidden autocomplete="off">
+    <input class="field" id="callIn" placeholder="Sem microfone aqui: digite em francês…" aria-label="Sua resposta">
+    <button class="btn red" type="submit">Enviar</button>
+  </form>
+  <div class="controls">
+    <button class="cbtn" id="cMute" type="button" aria-pressed="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>Pausar mic</span></button>
+    <button class="cbtn" id="cRepeat" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><span>Repetir</span></button>
+    <button class="cbtn" id="cSlow" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span>Devagar</span></button>
+    <button class="cbtn" id="cPt" type="button"><span><b style="font:700 15px var(--f-display)">PT</b></span><span>Tradução</span></button>
+    <button class="cbtn" id="cSkip" type="button"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l9 7-9 7zM16 5h3v14h-3z"/></svg></span><span>Minha vez</span></button>
+    <button class="cbtn end" id="cEnd" type="button"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1a1 1 0 0 1-.56.9 11.5 11.5 0 0 0-2.66 1.85 1 1 0 0 1-1.4 0L.3 13.08a1 1 0 0 1 0-1.4A16.9 16.9 0 0 1 12 7c4.5 0 8.6 1.76 11.7 4.68a1 1 0 0 1 0 1.4l-2.48 2.48a1 1 0 0 1-1.4 0 11.3 11.3 0 0 0-2.67-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z"/></svg></span><span>Desligar</span></button>
+  </div>
+  <div class="cmds">Comandos de voz: <b>“repete”</b> · <b>“mais devagar”</b> · <b>“tradução”</b> · <b>“muda de assunto”</b> · <b>“tchau”</b> para desligar</div>
+</div>
+
 
 <script>
 "use strict";
@@ -278,16 +374,17 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const DAY = 86400000;
+const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store = {
   get(k, d) { try { const v = localStorage.getItem("grognon:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem("grognon:" + k, JSON.stringify(v)); } catch {} },
 };
 let toastT;
-function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 3800); }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 4200); }
 const MIC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 
 /* ---------- estado ---------- */
-const S = Object.assign({ level: "A2", intensity: 2, rate: 1, voiceOn: true, patience: 60, topic: "Apresentação" }, store.get("settings", {}));
+const S = Object.assign({ level: "A2", intensity: 2, rate: 1, voiceOn: true, patience: 60, topic: "Apresentação", pause: 1.7 }, store.get("settings", {}));
 function saveS() { store.set("settings", S); }
 let chat = store.get("chat", []);
 let errs = store.get("errs", []);
@@ -356,48 +453,184 @@ async function initCaps() {
     const [s, t, d] = await Promise.all(["sample", "tts", "dictation"].map((n) => window.claude.use(n).catch(() => null)));
     CAP.sample = s; CAP.tts = t; CAP.dict = d;
     if (d) wireDictation(d);
+    if (t) {
+      try { t.onState(({ state }) => { if (Voice.engine === "claude") AV.speaking = state === "speaking"; }); } catch {}
+      try { t.onLine(({ id }) => Voice._claudeLine && Voice._claudeLine(id)); } catch {}
+    }
   }
   CAP.ready = true;
   renderStatus();
 }
 
+/* ---------- avatar animado ---------- */
+const AV_SVG = `<svg viewBox="0 0 200 230" role="img" aria-label="Monsieur Grognon">
+  <g class="av-body">
+    <rect x="86" y="150" width="28" height="30" rx="8" fill="#e8b28e"/>
+    <path d="M26 232 C30 190 60 172 100 172 C140 172 170 190 174 232Z" fill="#26346f"/>
+    <path d="M80 174 L100 210 L120 174Z" fill="#f4f5fb"/>
+    <path d="M100 174 L88 186 L100 214Z M100 174 L112 186 L100 214Z" fill="#1d2858" opacity=".55"/>
+    <path d="M84 178 L100 187 L84 196Z M116 178 L100 187 L116 196Z" fill="#d63a3f"/>
+    <circle cx="100" cy="187" r="4.5" fill="#a9262c"/>
+  </g>
+  <g class="av-head">
+    <ellipse cx="44" cy="106" rx="10" ry="14" fill="#efbf9c"/><ellipse cx="156" cy="106" rx="10" ry="14" fill="#efbf9c"/>
+    <ellipse class="av-face" cx="100" cy="100" rx="56" ry="63" fill="#f6c9a8"/>
+    <path d="M46 96 Q38 66 58 56 Q56 76 62 90Z" fill="#a7acc0"/><path d="M154 96 Q162 66 142 56 Q144 76 138 90Z" fill="#a7acc0"/>
+    <circle class="av-cheek" cx="66" cy="124" r="10" fill="#f08a7a" opacity=".3"/><circle class="av-cheek" cx="134" cy="124" r="10" fill="#f08a7a" opacity=".3"/>
+    <ellipse cx="78" cy="96" rx="12" ry="13" fill="#fff" stroke="#3b2b23" stroke-width="1.5"/>
+    <ellipse cx="122" cy="96" rx="12" ry="13" fill="#fff" stroke="#3b2b23" stroke-width="1.5"/>
+    <g class="av-pupils"><circle cx="78" cy="97" r="6" fill="#1f2a5c"/><circle cx="122" cy="97" r="6" fill="#1f2a5c"/><circle cx="80" cy="95" r="2" fill="#fff"/><circle cx="124" cy="95" r="2" fill="#fff"/></g>
+    <ellipse class="av-lid" cx="78" cy="96" rx="13" ry="14" fill="#f0bd98"/>
+    <ellipse class="av-lid" cx="122" cy="96" rx="13" ry="14" fill="#f0bd98"/>
+    <rect class="av-brow-l" x="60" y="72" width="31" height="8" rx="4" fill="#4a3a33"/>
+    <rect class="av-brow-r" x="109" y="72" width="31" height="8" rx="4" fill="#4a3a33"/>
+    <path d="M101 100 Q91 120 97 125 Q104 128 108 121" stroke="#c98e6c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse class="av-mouth" cx="100" cy="152" rx="12" ry="2" fill="#5a1d1d"/>
+    <ellipse class="av-tongue" cx="100" cy="156" rx="6" ry="2.6" fill="#d9636b" opacity="0"/>
+    <path class="av-stache" d="M100 133 C88 126 70 128 59 141 C55 147 60 151 64 146 C74 137 88 139 100 140 C112 139 126 137 136 146 C140 151 145 147 141 141 C130 128 112 126 100 133Z" fill="#4a3a33"/>
+    <path d="M38 60 C40 26 152 18 168 52 C172 62 152 64 100 62 C68 61 38 70 38 60Z" fill="#1f2a5c"/>
+    <path d="M104 26 L108 13" stroke="#1f2a5c" stroke-width="5" stroke-linecap="round"/>
+    <g class="av-steam"><circle cx="34" cy="48" r="7"/><circle cx="166" cy="44" r="8"/><circle cx="150" cy="30" r="6"/></g>
+  </g>
+</svg>`;
+const AV = { list: [], speaking: false, state: "idle", mood: "calm", open: 0, kick: 0, level: 0, look: { x: 0, y: 0 }, lookT: { x: 0, y: 0 }, nextBlink: 0, blinkEnd: 0, nextLook: 0 };
+const BROW = { calm: { a: -5, y: 0 }, pleased: { a: -11, y: -4 }, angry: { a: 16, y: 4 }, furious: { a: 25, y: 6 } };
+const FACE = { calm: "#f6c9a8", pleased: "#f6c9a8", angry: "#f6b79c", furious: "#f39a86" };
+function mountAvatar(el) {
+  el.innerHTML = AV_SVG;
+  const r = el.querySelector("svg"), q = (c) => r.querySelector(c);
+  AV.list.push({ el, head: q(".av-head"), body: q(".av-body"), pupils: q(".av-pupils"), lids: [...r.querySelectorAll(".av-lid")], browL: q(".av-brow-l"), browR: q(".av-brow-r"), mouth: q(".av-mouth"), tongue: q(".av-tongue"), stache: q(".av-stache"), face: q(".av-face"), cheeks: [...r.querySelectorAll(".av-cheek")] });
+  el.dataset.mood = AV.mood;
+}
+function avTick(now) {
+  const t = now / 1000;
+  if (now > AV.nextBlink) { AV.blinkEnd = now + 130; AV.nextBlink = now + 2000 + Math.random() * 3400; }
+  const blink = now < AV.blinkEnd ? 1 : 0;
+  if (AV.state === "thinking") AV.lookT = { x: -4, y: -5 };
+  else if (now > AV.nextLook) {
+    AV.nextLook = now + 900 + Math.random() * 2200;
+    AV.lookT = AV.state === "listening" ? { x: (Math.random() - 0.5) * 2, y: 1.5 } : { x: (Math.random() - 0.5) * 6, y: (Math.random() - 0.5) * 3 };
+  }
+  AV.look.x += (AV.lookT.x - AV.look.x) * 0.15; AV.look.y += (AV.lookT.y - AV.look.y) * 0.15;
+  let target = 0;
+  if (AV.speaking) { const n = (Math.sin(t * 11) + Math.sin(t * 17.3 + 1) + Math.sin(t * 6.1 + 2)) / 3; target = Math.min(1, 0.18 + 0.45 * Math.abs(n) + 0.5 * AV.kick); }
+  AV.kick *= 0.85; AV.level *= 0.93;
+  AV.open += (target - AV.open) * 0.4;
+  const squint = { calm: 0, pleased: 0.12, angry: 0.3, furious: 0.42 }[AV.mood] || 0;
+  const lid = Math.max(blink, squint);
+  const bob = RM ? 0 : Math.sin(t * 1.7) * 1.6 + (AV.speaking ? Math.sin(t * 8) * 1.4 * AV.open : 0);
+  const tilt = RM ? 0 : AV.state === "listening" ? 6 + AV.level * 2 : AV.state === "thinking" ? -5 : Math.sin(t * 0.7) * 1.5;
+  const b = BROW[AV.mood] || BROW.calm;
+  const lift = (AV.speaking ? AV.kick * 3 : 0) + (AV.state === "listening" ? 3 : 0);
+  const ry = 1.8 + AV.open * 10;
+  for (const a of AV.list) {
+    a.head.setAttribute("transform", `rotate(${tilt.toFixed(2)} 100 165) translate(0 ${bob.toFixed(2)})`);
+    a.body.setAttribute("transform", `translate(0 ${RM ? 0 : (Math.sin(t * 1.7 + 0.5) * 0.8).toFixed(2)})`);
+    a.pupils.setAttribute("transform", `translate(${AV.look.x.toFixed(2)} ${AV.look.y.toFixed(2)})`);
+    a.lids.forEach((l) => l.setAttribute("transform", `translate(0 82) scale(1 ${lid.toFixed(3)}) translate(0 -82)`));
+    a.browL.setAttribute("transform", `translate(0 ${(b.y - lift).toFixed(2)}) rotate(${b.a} 75.5 76)`);
+    a.browR.setAttribute("transform", `translate(0 ${(b.y - lift).toFixed(2)}) rotate(${-b.a} 124.5 76)`);
+    a.mouth.setAttribute("ry", ry.toFixed(2)); a.mouth.setAttribute("rx", (12.5 - AV.open * 2).toFixed(2));
+    a.tongue.setAttribute("opacity", AV.open > 0.35 ? "1" : "0"); a.tongue.setAttribute("cy", (152 + ry * 0.5).toFixed(2));
+    a.stache.setAttribute("transform", `translate(0 ${(AV.open * 2.4).toFixed(2)})`);
+  }
+  const ring = $("#ring"); if (ring && AV.state === "listening") ring.style.transform = `translate(-50%, -50%) scale(${(1 + AV.level * 0.1).toFixed(3)})`;
+  requestAnimationFrame(avTick);
+}
+let moodT;
+function setMood(m, shake) {
+  AV.mood = m;
+  for (const a of AV.list) {
+    a.el.dataset.mood = m; a.face.setAttribute("fill", FACE[m]);
+    a.cheeks.forEach((c) => c.setAttribute("opacity", m === "furious" ? ".75" : m === "angry" ? ".5" : ".3"));
+    if (shake && !RM) { a.el.classList.remove("shake"); void a.el.offsetWidth; a.el.classList.add("shake"); }
+  }
+  clearTimeout(moodT);
+  if (m !== "calm") moodT = setTimeout(() => setMood(S.patience < 25 ? "angry" : "calm"), 6000);
+}
+
 /* ---------- voz ---------- */
-let frVoiceCache = null;
+let frVoiceCache = null, ptVoiceCache = null;
+function voices() { return (window.speechSynthesis && speechSynthesis.getVoices()) || []; }
 function frVoice() {
   if (frVoiceCache) return frVoiceCache;
-  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
-  frVoiceCache = vs.find((v) => /^fr(-|_)FR/i.test(v.lang) && /google|thomas|daniel|male|homme/i.test(v.name)) || vs.find((v) => /^fr/i.test(v.lang)) || null;
+  const vs = voices().filter((v) => /^fr/i.test(v.lang));
+  frVoiceCache = vs.find((v) => /fr.FR/i.test(v.lang) && /google|thomas|daniel|henri|paul|natural|online/i.test(v.name)) || vs.find((v) => /fr.FR/i.test(v.lang)) || vs[0] || null;
   return frVoiceCache;
 }
+function ptVoice() { if (ptVoiceCache) return ptVoiceCache; ptVoiceCache = voices().find((v) => /^pt.BR/i.test(v.lang)) || voices().find((v) => /^pt/i.test(v.lang)) || null; return ptVoiceCache; }
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const Voice = {
+  engine: null, _done: null, _claudeLine: null,
   hasClaude() { return !!(CAP.tts && !ttsBlocked); },
-  hasBrowser() { return "speechSynthesis" in window && !!frVoice(); },
   available() { return this.hasClaude() || "speechSynthesis" in window; },
-  async say(lines, slow) {
-    if (!S.voiceOn) return;
-    lines = lines.filter((x) => x && String(x).trim()).map((x) => String(x).slice(0, 1800));
-    if (!lines.length) return;
+  /* lines: textos (francês) ou {text, lang:"pt"}. opt.browser força a voz do navegador; opt.force fala mesmo com a voz desligada. */
+  say(lines, slow, opt = {}) {
+    lines = lines.filter((x) => x && String(x.text ?? x).trim()).map((x) => typeof x === "string" ? { text: x.slice(0, 1800), lang: "fr" } : { text: String(x.text).slice(0, 1800), lang: x.lang || "fr" });
+    if (!lines.length || (!S.voiceOn && !opt.force)) return Promise.resolve();
+    this.stop();
     const rate = Math.max(0.7, Math.min(1.5, (slow ? 0.72 : 1) * S.rate));
-    if (this.hasClaude()) {
-      try { await CAP.tts.speak(lines.map((text) => ({ text, language: "fr" })), { rate, voice: "rounded" }); return; }
-      catch (e) {
-        const c = e && e.code;
-        if (c === "not_granted") { ttsBlocked = true; renderStatus(); toast("A voz foi desligada nas permissões desta página."); return; }
-        if (c !== "unavailable") return;
-        ttsBlocked = true; renderStatus();
-      }
-    }
-    if ("speechSynthesis" in window) {
-      speechSynthesis.cancel();
-      const v = frVoice();
-      lines.forEach((text) => { const u = new SpeechSynthesisUtterance(text); u.lang = "fr-FR"; if (v) u.voice = v; u.rate = rate; speechSynthesis.speak(u); });
-    }
+    if (!opt.browser && this.hasClaude()) return this.claude(lines, rate, opt);
+    if ("speechSynthesis" in window) return this.browser(lines, rate, opt);
+    return this.silent(lines, opt);
   },
-  stop() { try { CAP.tts && CAP.tts.stop(); } catch {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch {} },
+  async claude(lines, rate, opt) {
+    this.engine = "claude";
+    this._claudeLine = (id) => { const i = +String(id).slice(1); if (opt.onLine && lines[i]) opt.onLine(lines[i], i); };
+    if (opt.onLine) opt.onLine(lines[0], 0);
+    try { await CAP.tts.speak(lines.map((l, i) => ({ text: l.text, language: l.lang === "pt" ? "pt-BR" : "fr", id: "l" + i })), { rate, voice: "rounded" }); }
+    catch (e) {
+      const c = e && e.code;
+      if (c === "not_granted") { ttsBlocked = true; renderStatus(); toast("A voz do Claude foi desligada nas permissões. Usando a voz do navegador."); }
+      if (c === "unavailable") { ttsBlocked = true; renderStatus(); }
+      if ((c === "not_granted" || c === "unavailable" || c === "busy") && "speechSynthesis" in window) return this.browser(lines, rate, opt);
+    } finally { AV.speaking = false; }
+  },
+  browser(lines, rate, opt) {
+    this.engine = "browser";
+    return new Promise((resolve) => {
+      let finished = false, left = lines.length;
+      const finish = () => { if (finished) return; finished = true; clearTimeout(safety); AV.speaking = false; this._done = null; resolve(); };
+      this._done = () => { try { speechSynthesis.cancel(); } catch {} finish(); };
+      const words = lines.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
+      const safety = setTimeout(finish, 4000 + (words * 520) / rate);
+      if (opt.onLine) opt.onLine(lines[0], 0);
+      lines.forEach((l, i) => {
+        const u = new SpeechSynthesisUtterance(l.text);
+        u.lang = l.lang === "pt" ? "pt-BR" : "fr-FR";
+        const v = l.lang === "pt" ? ptVoice() : frVoice(); if (v) u.voice = v;
+        u.rate = rate; u.pitch = 0.9;
+        u.onstart = () => { AV.speaking = true; AV.kick = 1; if (opt.onLine) opt.onLine(l, i); };
+        u.onboundary = (e) => { AV.kick = 1; if (opt.onWord) opt.onWord(i, e.charIndex); };
+        u.onend = u.onerror = () => { if (--left <= 0) finish(); };
+        speechSynthesis.speak(u);
+      });
+    });
+  },
+  silent(lines, opt) {
+    this.engine = "none";
+    return new Promise((resolve) => {
+      let i = 0, timer;
+      const finish = () => { clearTimeout(timer); AV.speaking = false; this._done = null; resolve(); };
+      this._done = finish;
+      const next = () => {
+        if (i >= lines.length) return finish();
+        const l = lines[i]; if (opt.onLine) opt.onLine(l, i);
+        AV.speaking = true; i++;
+        timer = setTimeout(next, 900 + l.text.split(/\s+/).length * 330);
+      };
+      next();
+    });
+  },
+  stop() {
+    try { if (CAP.tts && CAP.tts.active()) CAP.tts.stop(); } catch {}
+    if (this._done) this._done(); else { try { window.speechSynthesis && speechSynthesis.cancel(); } catch {} }
+    AV.speaking = false;
+  },
 };
-if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { frVoiceCache = null; renderStatus(); };
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { frVoiceCache = null; ptVoiceCache = null; renderStatus(); };
 
-/* ---------- microfone ---------- */
+/* ---------- microfone (modo texto e revisão: toque para falar) ---------- */
 const Mic = {
   cur: null, rec: null,
   available() { return !!(CAP.dict && !dictBlocked) || !!SR; },
@@ -408,6 +641,7 @@ const Mic = {
     btn.classList.add("rec");
     input.dataset.voz = "1";
     if (CAP.dict && !dictBlocked) {
+      Voice.stop();
       CAP.dict.start({ language: "fr" }).catch((e) => {
         const c = e && e.code;
         if (c === "unavailable" || c === "not_granted") { dictBlocked = true; renderStatus(); toast(c === "not_granted" ? "Microfone recusado. Você pode digitar." : "Ditado em francês indisponível nesta conta."); }
@@ -417,14 +651,12 @@ const Mic = {
       });
       return;
     }
+    Voice.stop();
     const r = new SR(); r.lang = "fr-FR"; r.interimResults = true; r.continuous = true;
     r.onresult = (ev) => {
       if (!this.cur) return;
       let interim = "";
-      for (let i = ev.resultIndex; i < ev.results.length; i++) {
-        const res = ev.results[i];
-        if (res.isFinal) this.cur.fin += res[0].transcript + " "; else interim += res[0].transcript;
-      }
+      for (let i = ev.resultIndex; i < ev.results.length; i++) { const res = ev.results[i]; if (res.isFinal) this.cur.fin += res[0].transcript + " "; else interim += res[0].transcript; }
       this.show(interim);
     };
     r.onerror = (ev) => { if (ev.error === "not-allowed") toast("Microfone bloqueado neste navegador."); };
@@ -438,17 +670,19 @@ const Mic = {
   reset() { if (this.cur) this.cur.btn.classList.remove("rec"); this.cur = null; this.rec = null; },
 };
 function wireDictation(d) {
-  d.onPartial(({ text }) => Mic.show(text));
-  d.onFinal(({ text }) => { if (Mic.cur) { Mic.cur.fin += text; Mic.show(""); } });
+  d.onPartial(({ text }) => { if (Call.on) Call.onPartial(text); else Mic.show(text); });
+  d.onFinal(({ text }) => { if (Call.on) Call.onFinal(text); else if (Mic.cur) { Mic.cur.fin += text; Mic.show(""); } });
   d.onState(({ state, reason }) => {
-    if (state !== "idle" || !Mic.cur) return;
+    if (state !== "idle") return;
+    if (Call.on && Call.engine === "dict") { Call.dictEnded(reason); return; }
+    if (!Mic.cur) return;
     if (reason === "stopped" || reason === "viewer_stopped") Mic.done();
     else { if (reason === "unavailable" || reason === "not_granted") { dictBlocked = true; renderStatus(); } Mic.reset(); }
   });
 }
 
 /* ---------- comparação de respostas ---------- */
-function norm(s) { return String(s).toLowerCase().replace(/[’`´]/g, "'").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[.,!?;:«»"()\-–—]/g, " ").replace(/\s*'\s*/g, "'").replace(/\s+/g, " ").trim(); }
+function norm(s) { return String(s).toLowerCase().replace(/[’`´]/g, "'").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[.,!?;:«»"()\-–—…]/g, " ").replace(/\s*'\s*/g, "'").replace(/\s+/g, " ").trim(); }
 function noAcc(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
 function lev(a, b) {
   const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
@@ -461,25 +695,18 @@ const simLoose = (a, b) => { const x = noAcc(norm(a)), y = noAcc(norm(b)); retur
 function grade(answer, options, viaVoz) {
   let best = { strict: 0, loose: 0, target: options[0] };
   options.forEach((o) => { const st = sim(answer, o), lo = simLoose(answer, o); if (lo > best.loose || (lo === best.loose && st > best.strict)) best = { strict: st, loose: lo, target: o }; });
-  if (best.strict >= 0.97 || (viaVoz && best.loose >= 0.9)) return { ok: true, ...best };
+  if (best.strict >= 0.97 || (viaVoz && best.loose >= 0.88)) return { ok: true, ...best };
   if (best.loose >= 0.97) return { ok: false, accent: true, ...best };
   return { ok: false, close: best.loose >= 0.8, ...best };
 }
 
-/* ---------- paciência e humor ---------- */
-function setMood(m) {
-  const h = $("#head");
-  h.classList.remove("mood-calm", "mood-angry", "mood-furious");
-  void h.offsetWidth;
-  h.classList.add("mood-" + m);
-  $("#mouth").setAttribute("d", m === "calm" ? "M41 76 Q50 72 59 76" : m === "angry" ? "M41 78 Q50 72 59 78" : "M40 80 Q50 68 60 80");
-}
+/* ---------- paciência ---------- */
 function patience(delta) {
   S.patience = Math.max(0, Math.min(100, S.patience + delta)); saveS();
-  $("#patBar").style.width = S.patience + "%";
+  ["#patBar", "#patBar2"].forEach((id) => { const el = $(id); if (el) el.style.width = S.patience + "%"; });
   $("#patTxt").textContent = S.patience + "%";
-  if (delta < 0) setMood(S.patience < 30 || S.intensity === 3 ? "furious" : "angry");
-  else if (delta > 0) setMood("calm");
+  if (delta < 0) setMood(S.patience < 30 || S.intensity === 3 || delta <= -12 ? "furious" : "angry", true);
+  else if (delta > 0) setMood("pleased");
 }
 function react(kind) {
   const list = kind === "idk" ? REACT.idk : kind === "accent" ? REACT.accent : REACT[kind][S.intensity];
@@ -493,12 +720,12 @@ function showTab() {
   TABS.forEach((x) => { $("#tab-" + x).hidden = x !== t; });
   document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (t === "revisao") renderReview();
-  Voice.stop();
+  if (!Call.on) Voice.stop();
 }
 window.addEventListener("hashchange", showTab);
 
-/* ---------- CONVERSA ---------- */
-let busy = false, repeatTarget = null;
+/* ---------- CONVERSA (lógica comum ao texto e à voz) ---------- */
+let busy = false, repeatTarget = null, repeatTries = 0, pendingQ = "";
 const MAX_CHAT = 40;
 function saveChat() { chat = chat.slice(-MAX_CHAT); store.set("chat", chat); }
 
@@ -522,32 +749,29 @@ function profHtml(m, i) {
     </div></div>`;
 }
 function renderChat() {
-  const intro = !chat.length ? `<div class="msg prof"><div class="bubble"><div class="fr" lang="fr">Bonjour. Je suis Monsieur Grognon. Choisis un thème et clique sur « Commencer ». Et ne me fais pas perdre mon temps.</div>
-    <div class="pt">Bom dia. Sou o Monsieur Grognon. Escolha um tema e clique em “Começar aula”. E não me faça perder tempo. <br><br>Como funciona: ele fala em francês, você responde falando (botão vermelho do microfone) ou digitando. Cada erro leva bronca, correção e vai para a sua Revisão.</div></div></div>` : "";
+  const intro = !chat.length ? `<div class="msg prof"><div class="bubble"><div class="fr" lang="fr">Bonjour. Je suis Monsieur Grognon. Appelle-moi, et ne me fais pas perdre mon temps.</div>
+    <div class="pt">Bom dia. Sou o Monsieur Grognon. Me ligue, e não me faça perder tempo.<br><br>Na <b>aula por voz</b> ele fala, você responde em voz alta e a conversa segue sozinha. Na <b>aula por texto</b> você digita ou toca no microfone a cada resposta. Cada erro leva bronca, correção e vai para a sua Revisão.</div></div></div>` : "";
   $("#chat").innerHTML = intro + chat.map((m, i) => m.who === "me" ? `<div class="msg me"><div class="bubble" lang="fr">${esc(m.text)}</div></div>` : m.who === "sys" ? `<div class="msg prof"><div class="bubble"><div class="pt" style="border:0;margin:0;padding:0">${esc(m.text)}</div></div></div>` : profHtml(m, i)).join("")
-    + (busy ? `<div class="msg prof"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div></div>` : "");
+    + (busy && !Call.on ? `<div class="msg prof"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div></div>` : "");
   $("#sendBtn").disabled = busy;
-  $("#startBtn").textContent = chat.length ? "Nova aula" : "Começar aula";
 }
-function scrollEnd() { requestAnimationFrame(() => { const c = $("#chat"); const last = c.lastElementChild; if (last) last.scrollIntoView({ block: "nearest", behavior: "smooth" }); }); }
+function scrollEnd() { requestAnimationFrame(() => { const last = $("#chat").lastElementChild; if (last) last.scrollIntoView({ block: "nearest", behavior: "smooth" }); }); }
 
 $("#chat").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.say) { const m = chat[+b.dataset.say]; Voice.say([m.bronca, m.fr]); }
   if (b.dataset.sayFix) { Voice.say([chat[+b.dataset.sayFix].corrigida]); }
   if (b.dataset.pt) { const p = $("#pt" + b.dataset.pt); p.hidden = !p.hidden; b.textContent = p.hidden ? "Ver em português" : "Esconder português"; }
-  if (b.dataset.repeat) startRepeat(chat[+b.dataset.repeat].corrigida);
+  if (b.dataset.repeat) { startRepeat(chat[+b.dataset.repeat].corrigida); Voice.say([repeatTarget]); }
 });
 
 function startRepeat(text) {
-  repeatTarget = text;
+  repeatTarget = text; repeatTries = 0;
   $("#repeatTxt").textContent = text;
   $("#repeatBanner").hidden = false;
   $("#chatIn").placeholder = "Répète la phrase correcte…";
-  Voice.say([text]);
-  $("#chatIn").focus();
 }
-function endRepeat() { repeatTarget = null; $("#repeatBanner").hidden = true; $("#chatIn").placeholder = "Réponds en français…"; }
+function endRepeat() { repeatTarget = null; repeatTries = 0; $("#repeatBanner").hidden = true; $("#chatIn").placeholder = "Réponds en français…"; }
 $("#repeatSkip").addEventListener("click", () => { endRepeat(); const r = react("wrong"); chat.push({ who: "prof", fr: "Tu abandonnes ? " + r[0], pt: "Desistiu? " + r[1] }); patience(-4); saveChat(); renderChat(); scrollEnd(); });
 
 function persona() {
@@ -557,6 +781,7 @@ Limites do personagem: a grosseria é sobre O ERRO e o francês do aluno, em tom
 Por trás da grosseria, você é um professor excelente: corrige com precisão e explica de forma clara e curta.
 Aluno: brasileiro, nível ${S.level} (CEFR). Tema da aula: ${S.topic}. Use francês adequado ao nível ${S.level} (A1/A2: frases curtas, vocabulário básico, presente e passé composé).`;
 }
+const VOICE_RULE = `Esta aula é uma CHAMADA DE VOZ: tudo o que você escreve em francês será lido em voz alta. Seja curto: "bronca" com no máximo 12 palavras e "resposta" com no máximo 25 palavras. Sem emojis, sem markdown, sem parênteses, sem listas.`;
 const JSON_SPEC = `Responda SOMENTE com um objeto JSON válido, sem texto fora dele, no formato:
 {"erros":[{"errado":"trecho errado do aluno","certo":"trecho corrigido","porque":"explicação curta em português (1 frase)"}],
  "bronca":"reação em francês ao que o aluno disse (1 a 2 frases curtas)",
@@ -565,29 +790,31 @@ const JSON_SPEC = `Responda SOMENTE com um objeto JSON válido, sem texto fora d
  "resposta":"sua continuação da conversa em francês: 1 a 2 frases e termine com UMA pergunta (máximo 35 palavras)",
  "resposta_pt":"tradução da resposta em português",
  "nota":0}`;
-
 function history() {
   return chat.slice(-12).map((m) => m.who === "me" ? `Aluno: ${m.text}` : m.who === "prof" ? `Professor: ${m.fr}` : "").filter(Boolean).join("\n");
 }
-function promptTurn(text, viaVoz) {
+function promptTurn(text, viaVoz, voice) {
   return `${persona()}
+${voice ? VOICE_RULE : ""}
 
 Conversa até agora:
 ${history() || "(início)"}
 
-Última fala do aluno (${viaVoz ? "transcrita do microfone: ignore pontuação, maiúsculas e acentos, eles podem faltar por causa da transcrição" : "digitada: corrija também acentos e ortografia"}):
+Última fala do aluno (${viaVoz ? "transcrita do microfone: ignore pontuação, maiúsculas e acentos, eles podem faltar por causa da transcrição; palavras parecidas no som podem ter sido mal transcritas, então só aponte erro quando for claramente do aluno" : "digitada: corrija também acentos e ortografia"}):
 """${text}"""
 
-Tarefa: encontre erros de gramática, conjugação, concordância, gênero, artigos, preposições, vocabulário e construções não naturais. Se o aluno respondeu em português ou misturou idiomas, isso é um erro: dê bronca e mostre como dizer em francês. Ignore pontuação e maiúsculas. Não invente erros: se a frase está correta, erros=[].
+Tarefa: encontre erros de gramática, conjugação, concordância, gênero, artigos, preposições, vocabulário e construções não naturais. Se o aluno respondeu em português ou misturou idiomas, isso é um erro: dê bronca e mostre em "corrigida" como dizer em francês. Ignore pontuação e maiúsculas. Não invente erros: se a frase está correta, erros=[].
+Se o aluno disser que não sabe, pedir ajuda ou ficar sem resposta: dê bronca, coloque em "corrigida" uma resposta-modelo curta para ele repetir e em "erros" um item com "errado":"(sem resposta)".
 Se houver erro: "bronca" é grossa, no seu temperamento. Se não houver erro: "bronca" é um elogio relutante e seco (ex.: "Pas mal… pour une fois.") e "corrigida" é "".
 "nota" de 0 a 10 para a fala do aluno.
 
 ${JSON_SPEC}`;
 }
-function promptStart() {
+function promptStart(voice) {
   return `${persona()}
+${voice ? VOICE_RULE : ""}
 
-Comece a aula agora. Em "resposta": apresente-se de forma grossa e impaciente (1 frase) e faça a primeira pergunta sobre o tema "${S.topic}", no nível ${S.level}. Deixe "erros" = [], "bronca" = "", "bronca_pt" = "", "corrigida" = "", "nota" = 0.
+Comece a aula agora. Em "resposta": apresente-se de forma grossa e impaciente (1 frase curta) e faça a primeira pergunta sobre o tema "${S.topic}", no nível ${S.level}. Deixe "erros" = [], "bronca" = "", "bronca_pt" = "", "corrigida" = "", "nota" = 0.
 
 ${JSON_SPEC}`;
 }
@@ -600,26 +827,76 @@ async function askAI(prompt) {
   if (!CAP.sample) throw { code: "offline" };
   return clean(await CAP.sample.json(prompt, { modelTier: "default", cache: false }));
 }
-function aiError(e) {
+function aiErrorText(e) {
   const c = e && e.code;
-  const msg = c === "offline" ? "A conversa precisa da IA, que só funciona na versão publicada no claude.ai. A Revisão e o Ditado funcionam aqui." :
+  return c === "offline" ? "A conversa precisa da IA, que só funciona na versão publicada no claude.ai. A Revisão e o Ditado funcionam aqui." :
     c === "not_granted" ? "Você não autorizou a IA nesta página. Libere em Permissões da página para conversar. A Revisão e o Ditado funcionam sem ela." :
-    c === "rate_limited" ? "Muitas mensagens seguidas. Espere um minuto e envie de novo." : "O professor não respondeu agora. Envie de novo.";
-  chat.push({ who: "sys", text: msg });
+    c === "rate_limited" ? "Muitas mensagens seguidas. Espere um minuto e tente de novo." : "O professor não respondeu agora. Tente de novo.";
+}
+
+/* Abre a aula: devolve as falas para dizer. */
+async function opening(voice) {
+  endRepeat();
+  busy = true; renderChat();
+  let lines = [];
+  try {
+    const m = await askAI(promptStart(voice));
+    chat.push({ who: "prof", ...m, bronca: "" }); pendingQ = m.fr; lines = [m.fr];
+  } catch (e) { chat.push({ who: "sys", text: aiErrorText(e) }); lines = null; }
+  busy = false; saveChat(); renderChat(); scrollEnd();
+  return lines;
+}
+/* Um turno do aluno: devolve { lines, msg } com o que o professor vai dizer. */
+async function turn(text, viaVoz, voice) {
+  chat.push({ who: "me", text });
+  if (repeatTarget) {
+    const g = grade(text, [repeatTarget], viaVoz);
+    let msg, lines;
+    if (g.ok || g.accent) {
+      const r = react("right");
+      msg = { who: "prof", fr: r[0] + (pendingQ ? " " + pendingQ : ""), pt: r[1] };
+      lines = [r[0], pendingQ]; patience(+6); endRepeat();
+    } else {
+      repeatTries++;
+      const r = react("wrong"); patience(-6);
+      if (voice && repeatTries >= 2) {
+        msg = { who: "prof", fr: `${r[0]} Laisse tomber. On continue. ${pendingQ}`, pt: r[1] + " Deixa pra lá. Vamos continuar." };
+        lines = [r[0], "Laisse tomber. On continue.", pendingQ]; endRepeat();
+      } else {
+        msg = { who: "prof", fr: `${r[0]} Répète : ${repeatTarget}`, pt: r[1] + " Repita: " + repeatTarget };
+        lines = [r[0], "Répète : " + repeatTarget];
+      }
+    }
+    chat.push(msg); saveChat(); renderChat(); scrollEnd();
+    return { lines, msg };
+  }
+  busy = true; renderChat(); scrollEnd();
+  let lines = [], msg = null;
+  try {
+    const m = await askAI(promptTurn(text, viaVoz, voice));
+    msg = { who: "prof", ...m }; chat.push(msg);
+    if (m.fr) pendingQ = m.fr;
+    if (m.erros.length) {
+      patience(-Math.min(20, 6 + m.erros.length * 4));
+      addErrors(m.erros);
+      lines = [m.bronca];
+      if (m.corrigida) {
+        lines.push("On dit : " + m.corrigida);
+        if (voice) { lines.push("Répète !"); startRepeat(m.corrigida); }
+        else lines.push(m.fr);
+      } else lines.push(m.fr);
+    } else { patience(+5); lines = [m.bronca, m.fr]; }
+  } catch (e) { const t = aiErrorText(e); chat.push({ who: "sys", text: t }); msg = { who: "sys", text: t }; lines = null; }
+  busy = false; saveChat(); renderChat(); scrollEnd();
+  return { lines, msg };
 }
 
 $("#startBtn").addEventListener("click", async () => {
   if (busy) return;
-  endRepeat(); Voice.stop();
-  chat = []; busy = true; renderChat();
-  try {
-    const m = await askAI(promptStart());
-    chat.push({ who: "prof", ...m, bronca: "" });
-    Voice.say([m.fr]);
-  } catch (e) { aiError(e); }
-  busy = false; saveChat(); renderChat(); scrollEnd();
+  Voice.stop(); chat = [];
+  const lines = await opening(false);
+  if (lines) Voice.say(lines);
 });
-
 async function sendChat() {
   const inp = $("#chatIn");
   const text = inp.value.trim();
@@ -627,46 +904,258 @@ async function sendChat() {
   const viaVoz = inp.dataset.voz === "1";
   inp.value = ""; delete inp.dataset.voz;
   Voice.stop();
-  chat.push({ who: "me", text });
-
-  if (repeatTarget) {
-    const g = grade(text, [repeatTarget], viaVoz);
-    if (g.ok || g.accent) {
-      const r = react("right");
-      chat.push({ who: "prof", fr: r[0] + " Maintenant, réponds à ma question.", pt: r[1] + " Agora responda a minha pergunta." });
-      patience(+6); endRepeat(); Voice.say([r[0]]);
-    } else {
-      const r = react("wrong");
-      chat.push({ who: "prof", fr: r[0] + " Répète : " + repeatTarget, pt: r[1] + " Repita: " + repeatTarget });
-      patience(-6); Voice.say([r[0], "Répète : " + repeatTarget]);
-    }
-    saveChat(); renderChat(); scrollEnd();
-    return;
-  }
-
-  busy = true; renderChat(); scrollEnd();
-  try {
-    const m = await askAI(promptTurn(text, viaVoz));
-    chat.push({ who: "prof", ...m });
-    if (m.erros.length) {
-      patience(-Math.min(20, 6 + m.erros.length * 4));
-      addErrors(m.erros);
-      Voice.say([m.bronca, m.corrigida ? "On dit : " + m.corrigida : "", m.fr]);
-    } else {
-      patience(+5);
-      Voice.say([m.bronca, m.fr]);
-    }
-  } catch (e) { aiError(e); }
-  busy = false; saveChat(); renderChat(); scrollEnd();
+  const { lines } = await turn(text, viaVoz, false);
+  if (lines) Voice.say(lines);
 }
 $("#chatForm").addEventListener("submit", (e) => { e.preventDefault(); sendChat(); });
 $("#chatIn").addEventListener("input", (e) => { if (!Mic.cur) delete e.target.dataset.voz; });
 $("#chatMic").innerHTML = MIC_SVG;
 $("#chatMic").addEventListener("click", () => Mic.toggle($("#chatIn"), $("#chatMic"), sendChat));
 
+/* ---------- AULA POR VOZ (mãos livres) ---------- */
+const CMDS = [
+  ["end", /\b(tchau|desligar|desliga|encerrar|encerra|au revoir|fim da aula|terminar a aula)\b/],
+  ["slow", /\b(devagar|mais lento|lentement|moins vite)\b/],
+  ["repeat", /\b(repete|repita|repetir|repetez|de novo|outra vez|encore une fois)\b/],
+  ["translate", /\b(traduz|traducao|traduzir|traduis|traduction|em portugues|en portugais)\b/],
+  ["topic", /\b(muda de (assunto|tema)|mudar de (assunto|tema)|outro (assunto|tema)|change(r)? de sujet|autre sujet)\b/],
+];
+function voiceCmd(text) {
+  const n = noAcc(norm(text));
+  if (!n || n.split(" ").length > 5) return null;
+  for (const [act, re] of CMDS) if (re.test(n)) return act;
+  return null;
+}
+const PHASE_TXT = { speaking: "Monsieur Grognon está falando", listening: "Sua vez: fale em francês", thinking: "Pensando…", muted: "Microfone pausado", paused: "Microfone parado" };
+const Call = {
+  on: false, phase: "off", engine: null, muted: false, paused: false, buf: "", partial: "", silT: null, extended: false,
+  gateUntil: 0, spoken: "", lastLines: [], t0: 0, clock: null, errors: 0, rec: null, gen: 0,
+
+  open() { // chamado direto do toque: o microfone e a voz precisam desse gesto
+    if (this.on) return;
+    if (CAP.ready && !CAP.sample) { toast(aiErrorText({ code: "offline" })); return; }
+    if (Mic.cur) Mic.finish();
+    Voice.stop();
+    Object.assign(this, { on: true, muted: false, paused: false, errors: 0, buf: "", partial: "", gen: this.gen + 1 });
+    document.body.classList.add("in-call");
+    $("#call").hidden = false; $("#callTopic").textContent = S.topic;
+    $("#capProf").textContent = ""; $("#capMe").textContent = ""; $("#capPt").hidden = true; $("#callFix").hidden = true; $("#callResume").hidden = true;
+    $("#cMute").setAttribute("aria-pressed", "false");
+    $("#patBar2").style.width = S.patience + "%";
+    this.startEngine();
+    this.t0 = Date.now(); clearInterval(this.clock);
+    this.clock = setInterval(() => { const s = Math.floor((Date.now() - this.t0) / 1000); $("#callClock").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 1000);
+    this.begin();
+  },
+  startEngine() {
+    $("#callForm").hidden = true;
+    if (CAP.dict && !dictBlocked) {
+      this.engine = "dict";
+      CAP.dict.start({ language: "fr" }).catch((e) => this.engineFail(e && e.code));
+      return;
+    }
+    if (SR) { this.engine = "sr"; this.startSR(); return; }
+    this.noMic();
+  },
+  noMic() { this.engine = null; $("#callForm").hidden = false; },
+  startSR() {
+    const r = new SR(); r.lang = "fr-FR"; r.interimResults = true; r.continuous = true;
+    r.onresult = (ev) => {
+      let interim = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) { const res = ev.results[i]; if (res.isFinal) this.onFinal(res[0].transcript); else interim += res[0].transcript; }
+      if (interim) this.onPartial(interim);
+    };
+    r.onerror = (ev) => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") { this.rec = null; toast("Microfone bloqueado. Digite as respostas."); this.noMic(); } };
+    r.onend = () => { if (this.on && this.engine === "sr" && this.rec === r && !this.paused) setTimeout(() => { if (this.on && this.rec === r) try { r.start(); } catch {} }, 250); };
+    this.rec = r;
+    try { r.start(); } catch {}
+  },
+  engineFail(code) {
+    if (!this.on || code === "stopped") return;
+    if (code === "unavailable" || code === "not_granted" || code === "dismissed") {
+      if (code !== "dismissed") { dictBlocked = true; renderStatus(); }
+      toast(code === "not_granted" ? "Microfone recusado. Você pode digitar as respostas." : code === "dismissed" ? "Permita o microfone para conversar por voz." : "O ditado em francês não está disponível nesta conta. Digite as respostas.");
+      if (code === "dismissed") { this.pauseMic(); return; }
+      this.noMic(); return;
+    }
+    this.pauseMic();
+  },
+  dictEnded(reason) {
+    if (!this.on || reason === "stopped") return;
+    if (reason === "unavailable" || reason === "not_granted") { this.engineFail(reason); return; }
+    this.pauseMic();
+  },
+  pauseMic() { this.paused = true; $("#callResume").hidden = false; this.setPhase(this.phase); },
+  resumeMic() { // toque no botão
+    if (!this.on) return;
+    this.paused = false; $("#callResume").hidden = true;
+    if (this.engine === "dict") CAP.dict.start({ language: "fr" }).catch((e) => this.engineFail(e && e.code));
+    else if (this.engine === "sr") this.startSR();
+    if (this.phase === "listening") this.listen(); else this.setPhase(this.phase);
+  },
+  setPhase(p) {
+    this.phase = p;
+    const shown = p === "listening" && this.paused ? "paused" : p === "listening" && this.muted ? "muted" : p;
+    $("#call").dataset.phase = shown === "listening" ? "listening" : p;
+    $("#callState").textContent = this.engine === null && p === "listening" ? "Sua vez: digite em francês" : PHASE_TXT[shown] || "";
+    $("#think").hidden = p !== "thinking";
+    AV.state = p === "listening" ? "listening" : p === "thinking" ? "thinking" : "idle";
+    $("#cSkip").disabled = p !== "speaking";
+  },
+  /* A voz do Claude não fala com o microfone do claude.ai aberto, então a chamada usa a voz do navegador nesse caso. */
+  browserVoice() { return this.engine === "dict" || !Voice.hasClaude(); },
+  async say(lines, slow) {
+    lines = (lines || []).filter(Boolean);
+    const g = this.gen;
+    this.lastLines = lines;
+    this.spoken = lines.map((l) => l.text || l).join(" ");
+    this.setPhase("speaking");
+    await Voice.say(lines, slow, { force: true, browser: this.browserVoice(), onLine: (l) => this.caption(l), onWord: (i, ci) => this.word(ci) });
+    if (!this.on || g !== this.gen) return;
+    this.listen();
+  },
+  caption(l) {
+    const el = $("#capProf");
+    el.classList.toggle("pt", l.lang === "pt");
+    el.lang = l.lang === "pt" ? "pt-BR" : "fr";
+    let pos = 0;
+    el.innerHTML = l.text.split(/(\s+)/).map((w) => { const s = pos; pos += w.length; return /\s/.test(w) || !w ? esc(w) : `<span class="w" data-s="${s}">${esc(w)}</span>`; }).join("");
+  },
+  word(ci) {
+    let on = null;
+    document.querySelectorAll("#capProf .w").forEach((w) => { w.classList.remove("on"); if (+w.dataset.s <= ci) on = w; });
+    if (on) on.classList.add("on");
+  },
+  listen() {
+    if (!this.on) return;
+    this.buf = ""; this.partial = ""; this.gateUntil = Date.now() + 600;
+    document.querySelectorAll("#capProf .w.on").forEach((w) => w.classList.remove("on"));
+    this.setPhase("listening");
+    if (this.engine === null) $("#callIn").focus();
+  },
+  accept() { return this.on && this.phase === "listening" && !this.muted && !this.paused && Date.now() > this.gateUntil; },
+  isEcho(t) { const n = noAcc(norm(t)); return n.length >= 6 && noAcc(norm(this.spoken)).includes(n); },
+  showMe() { $("#capMe").innerHTML = esc(this.buf) + (this.partial ? ` <span class="live">${esc(this.partial)}</span>` : ""); },
+  onPartial(t) { if (!this.accept()) return; this.partial = t; AV.level = 1; this.showMe(); this.arm(); },
+  onFinal(t) { if (!this.accept() || !t.trim() || this.isEcho(t)) return; this.buf = (this.buf + " " + t).trim(); this.partial = ""; AV.level = 1; this.showMe(); this.arm(); },
+  arm() { clearTimeout(this.silT); this.extended = false; this.silT = setTimeout(() => this.silence(), S.pause * 1000); },
+  silence() {
+    if (!this.accept()) return;
+    if (this.partial && !this.extended) { this.extended = true; this.silT = setTimeout(() => this.silence(), 700); return; }
+    const text = (this.buf + " " + this.partial).trim();
+    if (text) this.submit(text);
+  },
+  async submit(text) {
+    clearTimeout(this.silT);
+    this.buf = ""; this.partial = "";
+    $("#capMe").textContent = text;
+    const cmd = voiceCmd(text);
+    if (cmd) return this.command(cmd);
+    this.setPhase("thinking");
+    $("#capPt").hidden = true;
+    const g = this.gen;
+    const { lines, msg } = await turn(text, this.engine !== null, true);
+    if (!this.on || g !== this.gen) return;
+    this.showFix(msg);
+    if (!lines) { this.caption({ text: aiErrorText({}), lang: "pt" }); this.listen(); return; }
+    if (msg && msg.erros && msg.erros.length) this.errors += msg.erros.length;
+    this.say(lines);
+  },
+  showFix(m) {
+    const box = $("#callFix");
+    if (!m || !m.erros || !m.erros.length) { box.hidden = true; return; }
+    box.hidden = false;
+    box.innerHTML = m.erros.slice(0, 3).map((e) => `<div><s>${esc(e.errado)}</s> → <span class="right">${esc(e.certo)}</span> <span class="why">· ${esc(e.porque)}</span></div>`).join("")
+      + (m.corrigida ? `<div><span class="why">Repita:</span> <b>${esc(m.corrigida)}</b></div>` : "");
+  },
+  lastProf() { for (let i = chat.length - 1; i >= 0; i--) if (chat[i].who === "prof") return chat[i]; return null; },
+  async command(c) {
+    if (c === "repeat") return this.say(this.lastLines.length ? this.lastLines : [pendingQ]);
+    if (c === "slow") return this.say(this.lastLines.length ? this.lastLines : [pendingQ], true);
+    if (c === "translate") {
+      const m = this.lastProf();
+      const pt = m ? [m.bronca_pt, m.pt].filter(Boolean).join(" ") : "";
+      if (!pt) return this.say(["Il n'y a rien à traduire."]);
+      $("#capPt").textContent = pt; $("#capPt").hidden = false;
+      const keep = this.lastLines;
+      await this.say([{ text: "Tradução: " + pt, lang: "pt" }]);
+      this.lastLines = keep;
+      return;
+    }
+    if (c === "topic") {
+      const i = TOPICS.indexOf(S.topic); S.topic = TOPICS[(i + 1) % TOPICS.length]; saveS(); renderTopics();
+      $("#callTopic").textContent = S.topic; $("#callFix").hidden = true;
+      this.setPhase("thinking");
+      const g = this.gen;
+      const lines = await opening(true);
+      if (!this.on || g !== this.gen) return;
+      return lines ? this.say(lines) : this.listen();
+    }
+    if (c === "end") {
+      const r = this.errors ? ["Au revoir. Et révise tes erreurs, compris ?"] : ["Au revoir. Pas trop mal, aujourd'hui."];
+      const g = this.gen;
+      this.setPhase("speaking");
+      await Voice.say(r, false, { force: true, browser: this.browserVoice(), onLine: (l) => this.caption(l) });
+      if (g === this.gen) this.close();
+    }
+  },
+  async begin() {
+    const g = this.gen;
+    const resume = chat.length && pendingQ && chat[chat.length - 1].who === "prof";
+    const ai = resume ? null : (chat = [], opening(true));
+    await this.say(["Allô ?"]);
+    if (!this.on || g !== this.gen) return;
+    if (resume) return this.say(["On reprend.", pendingQ]);
+    this.setPhase("thinking");
+    const lines = await ai;
+    if (!this.on || g !== this.gen) return;
+    if (!lines) { this.caption({ text: aiErrorText({}), lang: "pt" }); return; }
+    this.say(lines);
+  },
+  skip() { if (this.phase === "speaking") Voice.stop(); },
+  toggleMute() {
+    this.muted = !this.muted;
+    $("#cMute").setAttribute("aria-pressed", String(this.muted));
+    $("#cMute").lastElementChild.textContent = this.muted ? "Ligar mic" : "Pausar mic";
+    if (!this.muted && this.phase === "listening") this.listen(); else this.setPhase(this.phase);
+  },
+  close() {
+    if (!this.on) return;
+    this.on = false; this.gen++;
+    clearTimeout(this.silT); clearInterval(this.clock);
+    if (this.engine === "dict") { try { if (CAP.dict.active()) CAP.dict.stop(); } catch {} }
+    if (this.rec) { const r = this.rec; this.rec = null; r.onend = null; try { r.abort(); } catch {} }
+    Voice.stop();
+    endRepeat();
+    AV.state = "idle";
+    $("#call").hidden = true; document.body.classList.remove("in-call");
+    renderChat(); scrollEnd();
+    const min = Math.max(1, Math.round((Date.now() - this.t0) / 60000));
+    toast(this.errors ? `Aula de ${min} min. ${this.errors} erro(s) foram para a sua Revisão.` : `Aula de ${min} min. Nenhum erro salvo.`);
+  },
+};
+mountAvatar($("#avBig"));
+$("#callBtn").addEventListener("click", () => Call.open());
+$("#cEnd").addEventListener("click", () => Call.close());
+$("#cSkip").addEventListener("click", () => Call.skip());
+$("#avBig").addEventListener("click", () => Call.skip());
+$("#cMute").addEventListener("click", () => Call.toggleMute());
+$("#cRepeat").addEventListener("click", () => { if (Call.phase !== "thinking") Call.command("repeat"); });
+$("#cSlow").addEventListener("click", () => { if (Call.phase !== "thinking") Call.command("slow"); });
+$("#cPt").addEventListener("click", () => { if (Call.phase !== "thinking") Call.command("translate"); });
+$("#callResume").addEventListener("click", () => Call.resumeMic());
+$("#callForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const t = $("#callIn").value.trim();
+  if (!t || Call.phase !== "listening") return;
+  $("#callIn").value = ""; Call.submit(t);
+});
+document.addEventListener("keydown", (e) => { if (Call.on && e.key === "Escape" && Call.phase !== "speaking") Call.close(); });
+
 /* ---------- erros viram cartões ---------- */
 function addErrors(list) {
   list.forEach((e) => {
+    if (/sem resposta/i.test(e.errado)) return;
     const id = "e:" + norm(e.certo).slice(0, 60);
     const i = errs.findIndex((x) => x.id === id);
     const card = { id, errado: e.errado, certo: e.certo, porque: e.porque, t: Date.now() };
@@ -685,20 +1174,15 @@ function allCards() {
   const v = VOCAB.map(([pt, fr], i) => ({ id: "v:" + i, kind: "vocab", q: pt, a: fr }));
   return e.concat(v);
 }
-function dueCards() {
-  const now = Date.now();
-  return allCards().filter((c) => boxes[c.id] && boxes[c.id].due <= now);
-}
+function dueCards() { const now = Date.now(); return allCards().filter((c) => boxes[c.id] && boxes[c.id].due <= now); }
 function newSession() {
   const due = dueCards().sort((a, b) => (a.kind === b.kind ? boxes[a.id].box - boxes[b.id].box : a.kind === "erro" ? -1 : 1));
   const fresh = allCards().filter((c) => !boxes[c.id] && c.kind === "vocab");
-  const list = due.slice(0, 10).concat(fresh.slice(0, Math.max(0, 10 - due.length)));
-  session = { list, i: 0, ok: 0, bad: 0, answered: null };
+  session = { list: due.slice(0, 10).concat(fresh.slice(0, Math.max(0, 10 - due.length))), i: 0, ok: 0, bad: 0, answered: null };
 }
 function renderStats() {
-  const due = dueCards().length;
   const learned = Object.values(boxes).filter((b) => b.box >= 3).length;
-  $("#revStats").innerHTML = `<div><b>${due}</b><span class="small">para revisar hoje</span></div><div><b>${errs.length}</b><span class="small">erros seus salvos</span></div><div><b>${learned}</b><span class="small">bem fixados</span></div>`;
+  $("#revStats").innerHTML = `<div><b>${dueCards().length}</b><span class="small">para revisar hoje</span></div><div><b>${errs.length}</b><span class="small">erros seus salvos</span></div><div><b>${learned}</b><span class="small">bem fixados</span></div>`;
 }
 function renderReview() {
   renderStats();
@@ -712,7 +1196,7 @@ function renderReview() {
       <div class="row" style="justify-content:center"><button class="btn" id="revAgain" type="button">Mais uma rodada</button></div>`
       : `<div class="q">Nada para revisar agora.</div><div class="small">Converse com o professor: cada erro vira um cartão aqui.</div>
       <div class="row" style="justify-content:center"><button class="btn" id="revAgain" type="button">Revisar mesmo assim</button></div>`;
-    $("#revAgain").onclick = () => { newSession(); if (!session.list.length) session.list = allCards().sort(() => Math.random() - .5).slice(0, 10); renderReview(); };
+    $("#revAgain").onclick = () => { newSession(); if (!session.list.length) session.list = allCards().sort(() => Math.random() - 0.5).slice(0, 10); renderReview(); };
     return;
   }
   const c = session.list[session.i];
@@ -806,12 +1290,13 @@ function renderSettings() {
   $("#moods").innerHTML = MOODS.map(([n, name]) => `<button class="chip" type="button" aria-pressed="${n === S.intensity}" data-m="${n}">${esc(name)}</button>`).join("");
   $("#moodDesc").textContent = MOODS.find((m) => m[0] === S.intensity)[2];
   $("#rate").value = S.rate; $("#rateTxt").textContent = S.rate.toFixed(2) + "×";
+  $("#pause").value = S.pause; $("#pauseTxt").textContent = S.pause.toFixed(1) + " s";
   $("#voiceOn").checked = S.voiceOn;
 }
 function renderStatus() {
   const ai = !!CAP.sample;
   $("#aiStatus").textContent = !CAP.ready ? "Conectando a IA…" : ai ? "IA conectada" : "Sem IA aqui: a conversa só funciona na versão publicada no claude.ai";
-  const voice = Voice.hasClaude() ? "Voz: Claude (francês)" : "speechSynthesis" in window ? (frVoice() ? "Voz: do navegador (francês)" : "Voz: do navegador, sem voz francesa instalada") : "Voz: indisponível neste navegador";
+  const voice = Voice.hasClaude() ? "Voz: Claude na aula por texto, revisão e ditado. Na aula por voz, a voz do navegador" : "speechSynthesis" in window ? (frVoice() ? `Voz: do navegador (${frVoice().name})` : "Voz: do navegador, sem voz francesa instalada") : "Voz: indisponível neste navegador";
   const mic = CAP.dict && !dictBlocked ? "Microfone: ditado do Claude (francês)" : SR ? "Microfone: reconhecimento do navegador" : "Microfone: indisponível aqui, digite as respostas";
   $("#capList").innerHTML = [ai ? "IA: conectada" : "IA: indisponível", voice, mic].map((x) => `<li>${esc(x)}</li>`).join("");
   const noVoice = !Voice.available();
@@ -821,17 +1306,22 @@ function renderStatus() {
 $("#levels").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (!b) return; S.level = b.dataset.l; saveS(); renderSettings(); newDictee(); });
 $("#moods").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; S.intensity = +b.dataset.m; saveS(); renderSettings(); });
 $("#rate").addEventListener("input", (e) => { S.rate = +e.target.value; saveS(); $("#rateTxt").textContent = S.rate.toFixed(2) + "×"; });
+$("#pause").addEventListener("input", (e) => { S.pause = +e.target.value; saveS(); $("#pauseTxt").textContent = S.pause.toFixed(1) + " s"; });
 $("#voiceOn").addEventListener("change", (e) => { S.voiceOn = e.target.checked; saveS(); if (!S.voiceOn) Voice.stop(); });
-$("#testVoice").onclick = () => { const was = S.voiceOn; S.voiceOn = true; Voice.say([pick(REACT.wrong[S.intensity])[0]]); S.voiceOn = was; };
+$("#testVoice").onclick = () => Voice.say([pick(REACT.wrong[S.intensity])[0]], false, { force: true });
 let resetArmed = false;
+function disarm() { resetArmed = false; $("#resetBtn").textContent = "Apagar progresso"; $("#resetBtn").classList.remove("red"); $("#resetHint").textContent = ""; }
 $("#resetBtn").onclick = () => {
-  if (!resetArmed) { resetArmed = true; $("#resetBtn").textContent = "Confirmar: apagar tudo"; $("#resetBtn").classList.add("red"); $("#resetHint").textContent = "Apaga erros salvos, revisões e conversa."; setTimeout(() => { resetArmed = false; $("#resetBtn").textContent = "Apagar progresso"; $("#resetBtn").classList.remove("red"); $("#resetHint").textContent = ""; }, 5000); return; }
-  errs = []; boxes = {}; chat = []; S.patience = 60; store.set("errs", errs); store.set("boxes", boxes); saveChat(); saveS(); session = null;
-  resetArmed = false; $("#resetBtn").textContent = "Apagar progresso"; $("#resetBtn").classList.remove("red"); $("#resetHint").textContent = "";
-  patience(0); renderChat(); toast("Progresso apagado. Monsieur Grognon esqueceu você. Por enquanto.");
+  if (!resetArmed) { resetArmed = true; $("#resetBtn").textContent = "Confirmar: apagar tudo"; $("#resetBtn").classList.add("red"); $("#resetHint").textContent = "Apaga erros salvos, revisões e conversa."; setTimeout(disarm, 5000); return; }
+  errs = []; boxes = {}; chat = []; pendingQ = ""; S.patience = 60; store.set("errs", errs); store.set("boxes", boxes); saveChat(); saveS(); session = null;
+  disarm(); patience(0); renderChat(); toast("Progresso apagado. Monsieur Grognon esqueceu você. Por enquanto.");
 };
 
 /* ---------- início ---------- */
-renderTopics(); renderSettings(); renderChat(); newDictee(); patience(0); showTab(); renderStatus();
+mountAvatar($("#avSmall"));
+requestAnimationFrame(avTick);
+{ const lp = [...chat].reverse().find((m) => m.who === "prof" && m.fr); if (lp) pendingQ = lp.fr; }
+renderTopics(); renderSettings(); renderChat(); newDictee(); patience(0); setMood("calm"); showTab(); renderStatus();
 initCaps();
+
 </script>
