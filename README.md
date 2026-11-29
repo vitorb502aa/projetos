@@ -128,7 +128,9 @@ App para praticar francês com um professor de IA rabugento, na pasta `monsieur-
 - **Ditado:** ele lê uma frase e você escreve. Palavras erradas aparecem riscadas em vermelho.
 - **Idioma do professor:** só francês, francês com explicação falada em português, ou "mais português" para iniciantes (bronca e explicação em português, pergunta em francês com tradução).
 - **Você fala em PT ou FR:** o botão FR/PT ao lado do microfone (e "Eu falo" na chamada) muda o idioma do microfone. Em PT você pergunta coisas como "como se diz…?" sem levar bronca.
-- **Ajustes:** nível (A1 a C1), idioma, temperamento (Rabugento, Furioso, Sargento), velocidade da voz e tempo de silêncio.
+- **Voz do professor:** vozes naturais do Claude (na aula por voz você toca uma vez para responder) ou qualquer voz francesa do navegador (aula 100% mãos livres; no Edge, as vozes "Natural" soam quase humanas).
+- **Perde a paciência:** os erros são contados por tipo. Quando você repete o mesmo tipo de erro, ele explode e explica a regra de forma agressiva e didática (regra, macete e exemplo), depois manda repetir. Na Revisão, errar o mesmo cartão várias vezes tem o mesmo efeito.
+- **Ajustes:** nível (A1 a C1), idioma, voz, temperamento (Rabugento, Furioso, Sargento), velocidade da voz e tempo de silêncio.
 
 A conversa usa a IA da versão publicada no claude.ai. Fora dela, Revisão e Ditado funcionam com a voz e o reconhecimento de fala do navegador.
 Edite `app.html` e rode `python3 monsieur-grognon/build.py` para gerar o `index.html` que abre direto no navegador.
