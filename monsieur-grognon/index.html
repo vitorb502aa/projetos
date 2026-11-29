@@ -157,6 +157,7 @@ body.melt .call { animation: meltflash 1s 3; }
 .el-status { font-size: .85rem; }
 .el-status.ok { color: var(--ok); } .el-status.bad { color: var(--red); }
 .site-link { color: var(--paper); font-weight: 700; }
+a.btn { text-decoration: none; text-align: center; }
 .call-cta .mode { margin: 0; font-size: .85rem; opacity: .8; }
 @media (max-height: 640px) { .cmds { display: none; } .caption { min-height: 3.8em; } }
 .head h1 { font: 800 clamp(1.5rem, 4.6vw, 2.1rem)/1 var(--f-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
@@ -266,6 +267,7 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
       <h2>Aula por voz, sem tocar em nada</h2>
       <p>Microfone sempre ligado: fale quando quiser, até interrompendo o professor. Quando você faz uma pausa, ele já entende que é a vez dele. Errou? Leva bronca e repete até acertar.</p>
       <button class="btn call-btn" id="callBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Ligar para o professor</button>
+      <a class="btn call-btn" id="siteBtn" href="https://vitorb502aa.github.io/projetos/monsieur-grognon/" target="_blank" rel="noopener" hidden>Abrir a aula ao vivo no navegador</a>
       <p class="mode" id="callModeTxt"></p>
     </div>
     <div class="card set">
@@ -1151,10 +1153,11 @@ const SITE_URL = "https://vitorb502aa.github.io/projetos/monsieur-grognon/";
 const EL_API = "https://api.elevenlabs.io";
 const EL_CDN = "https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.38.0/dist/lib.iife.js";
 /* Professor já instalado para o site: agente público da ElevenLabs, liberado só para o endereço do site. */
-const SITE_AGENT = { id: "", voice: "", model: "" };
-const EL = Object.assign({ key: "", agent: "", model: "", tools: false, voice: "" }, store.get("el", {}));
-if (!EL.voice) EL.voice = SITE_AGENT.voice || "cjVigY5qzO86Huf0OWal";
-function saveEL() { store.set("el", { key: EL.key, agent: EL.agent, model: EL.model, tools: EL.tools, voice: EL.voice }); }
+const SITE_AGENT = { id: "agent_5001m8m7atycewrs6k02fvdg9zns", voice: "Ht4OibD14Nq9LzMUT7HK", model: "eleven_v3_conversational" };
+const SITE_VOICES = [{ voice_id: "Ht4OibD14Nq9LzMUT7HK", name: "Yariq · francês nativo, expressivo (padrão)" }, { voice_id: "bts16wA7hWMfnlEIHuRo", name: "David Vautrin · francês nativo, apaixonado" }];
+const EL = Object.assign({ key: "", agent: "", model: "", tools: false, voice: "", picked: false }, store.get("el", {}));
+if (!EL.picked) EL.voice = SITE_AGENT.voice || "cjVigY5qzO86Huf0OWal";
+function saveEL() { store.set("el", { key: EL.key, agent: EL.agent, model: EL.model, tools: EL.tools, voice: EL.voice, picked: EL.picked }); }
 const ownAgent = () => !!EL.key && !!EL.agent;
 const elReady = () => !IN_CLAUDE && (ownAgent() || !!SITE_AGENT.id);
 async function elApi(path, method, body) {
@@ -1296,7 +1299,7 @@ const ElCall = {
       if (!this.on) return;
       this.conv = await lib.Conversation.startSession({
         ...(token ? { conversationToken: token } : { agentId: SITE_AGENT.id }), connectionType: "webrtc",
-        overrides: { agent: { prompt: { prompt: elPrompt() }, firstMessage: elFirst(), language: "fr" }, tts: { voiceId: EL.voice } },
+        overrides: { agent: { prompt: { prompt: elPrompt() }, firstMessage: elFirst(), language: "fr" }, tts: { voiceId: EL.voice } }, // voz escolhida em Ajustes (padrão: Yariq)
         clientTools: {
           registrar_erro: async (p) => this.toolError(p || {}),
           perder_paciencia: async () => { meltdown(); return "ok"; },
@@ -1847,6 +1850,8 @@ function renderStatus() {
   $("#capList").innerHTML = [ai ? "IA: conectada" : "IA: indisponível", voice, mic].map((x) => `<li>${esc(x)}</li>`).join("");
   renderVoices(); renderEL();
   const tapMode = voiceKind() === "claude" && Voice.hasClaude() && !!CAP.dict && !dictBlocked;
+  $("#siteBtn").hidden = !IN_CLAUDE;
+  $("#callBtn").hidden = IN_CLAUDE && CAP.ready && !Live.available();
   if (!IN_CLAUDE) {
     $("#callModeTxt").textContent = elReady() ? "Aula ao vivo com a ElevenLabs: voz humana, microfone sempre aberto, em francês e português." : "Para ligar, configure a ElevenLabs em Ajustes (leva 1 minuto).";
   } else $("#callModeTxt").innerHTML = (Live.available() ? "" : "O microfone não funciona dentro do app do Claude no celular. ") + `Para a aula ao vivo com voz humana (ElevenLabs), que funciona no celular, abra o site: <a class="site-link" href="${SITE_URL}" target="_blank" rel="noopener">${SITE_URL.replace("https://", "")}</a>`;
@@ -1887,7 +1892,7 @@ function renderEL() {
   if (!st.dataset.busy && !ownAgent() && SITE_AGENT.id) { st.className = "el-status ok"; st.textContent = "Professor já instalado neste site. É só ir em Conversa › Ligar para o professor. A chave abaixo é opcional (para usar a sua própria conta)."; }
   else if (!st.dataset.busy) st.textContent = EL.agent ? `Professor pronto${EL.model ? " (voz " + EL.model.replace("eleven_", "").replace(/_/g, " ") + ")" : ""}${EL.tools ? "" : ". Sem ferramentas: as correções não aparecem na tela"}. Vá em Conversa › Ligar para o professor.` : "Ainda não configurado.";
   const sel = $("#elVoice");
-  const list = elVoices.length ? elVoices : [{ voice_id: EL.voice, name: "Eric (padrão)" }];
+  const list = SITE_VOICES.concat(elVoices.filter((v) => !SITE_VOICES.some((b) => b.voice_id === v.voice_id)));
   sel.innerHTML = list.map((v) => `<option value="${esc(v.voice_id)}"${v.voice_id === EL.voice ? " selected" : ""}>${esc(v.name)}</option>`).join("") + (list.some((v) => v.voice_id === EL.voice) ? "" : `<option value="${esc(EL.voice)}" selected>Voz personalizada (${esc(EL.voice.slice(0, 8))}…)</option>`);
 }
 async function loadElVoices() {
@@ -1900,8 +1905,8 @@ async function loadElVoices() {
     renderEL();
   } catch {}
 }
-$("#elVoice").addEventListener("change", (e) => { EL.voice = e.target.value; saveEL(); });
-$("#elVoiceId").addEventListener("change", (e) => { const v = e.target.value.trim(); if (/^[A-Za-z0-9]{12,40}$/.test(v)) { EL.voice = v; saveEL(); renderEL(); toast("Voz trocada. Vale na próxima ligação."); } else if (v) toast("Esse ID de voz não parece válido."); });
+$("#elVoice").addEventListener("change", (e) => { EL.voice = e.target.value; EL.picked = true; saveEL(); toast("Voz trocada. Vale na próxima ligação."); });
+$("#elVoiceId").addEventListener("change", (e) => { const v = e.target.value.trim(); if (/^[A-Za-z0-9]{12,40}$/.test(v)) { EL.voice = v; EL.picked = true; saveEL(); renderEL(); toast("Voz trocada. Vale na próxima ligação."); } else if (v) toast("Esse ID de voz não parece válido."); });
 $("#elPreview").addEventListener("click", () => { const v = elVoices.find((x) => x.voice_id === EL.voice); if (!v || !v.preview) { toast("Sem amostra para essa voz. Ela vai tocar na ligação."); return; } try { new Audio(v.preview).play(); } catch {} });
 $("#elSave").addEventListener("click", async () => {
   const raw = $("#elKey").value.trim();
