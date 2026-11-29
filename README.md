@@ -123,12 +123,13 @@ Para criar uma matéria, copie um objeto de `WORLDS` e preencha `flashcards`, `q
 App para praticar francês com um professor de IA rabugento, na pasta `monsieur-grognon/`.
 
 - **Aula por voz (mãos livres):** tela de chamada com o professor animado (boca, olhos, sobrancelhas e humor reagem). Ele fala, o microfone já fica ouvindo e, quando você para de falar, a resposta vai sozinha. Errou: bronca, correção na tela e ele pede para repetir. Comandos de voz: "repete", "mais devagar", "tradução", "muda de assunto", "tchau".
-- **Aula por texto:** digite ou toque no microfone a cada resposta. Cada erro leva bronca, correção, explicação em português e a frase certa para repetir.
+- **Microfone sempre ligado:** na aula por texto, um toque no microfone deixa ele aberto; cada pausa sua envia a frase. Dá para interromper o professor falando (melhor com fone).
+- **Aula por texto:** digite ou use o microfone sempre ligado. Cada erro leva bronca, correção, explicação em português e a frase certa para repetir.
 - **Revisão:** repetição espaçada com ~50 frases do dia a dia e todos os erros que você cometeu na conversa.
 - **Ditado:** ele lê uma frase e você escreve. Palavras erradas aparecem riscadas em vermelho.
 - **Idioma do professor:** só francês, francês com explicação falada em português, ou "mais português" para iniciantes (bronca e explicação em português, pergunta em francês com tradução).
 - **Você fala em PT ou FR:** o botão FR/PT ao lado do microfone (e "Eu falo" na chamada) muda o idioma do microfone. Em PT você pergunta coisas como "como se diz…?" sem levar bronca.
-- **Voz do professor:** vozes naturais do Claude (na aula por voz você toca uma vez para responder) ou qualquer voz francesa do navegador (aula 100% mãos livres; no Edge, as vozes "Natural" soam quase humanas).
+- **Voz do professor:** vozes naturais do Claude (com o microfone desligado) ou qualquer voz francesa do navegador. Com o microfone ligado, ele usa a voz do navegador, porque a do Claude não toca com o microfone do claude.ai aberto. No Edge, as vozes "Natural" soam quase humanas.
 - **Perde a paciência:** os erros são contados por tipo. Quando você repete o mesmo tipo de erro, ele explode e explica a regra de forma agressiva e didática (regra, macete e exemplo), depois manda repetir. Na Revisão, errar o mesmo cartão várias vezes tem o mesmo efeito.
 - **Ajustes:** nível (A1 a C1), idioma, voz, temperamento (Rabugento, Furioso, Sargento), velocidade da voz e tempo de silêncio.
 

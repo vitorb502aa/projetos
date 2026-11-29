@@ -258,7 +258,7 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
   <section class="panel" id="tab-conversa">
     <div class="card call-cta">
       <h2>Aula por voz, sem tocar em nada</h2>
-      <p>Ele fala, você responde em voz alta. Quando você para de falar, ele já entende que é a vez dele. Errou? Leva bronca e repete até acertar.</p>
+      <p>Microfone sempre ligado: fale quando quiser, até interrompendo o professor. Quando você faz uma pausa, ele já entende que é a vez dele. Errou? Leva bronca e repete até acertar.</p>
       <button class="btn call-btn" id="callBtn" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Ligar para o professor</button>
       <p class="mode" id="callModeTxt"></p>
     </div>
@@ -282,7 +282,7 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
         <input class="field" id="chatIn" placeholder="Réponds en français…" aria-label="Sua resposta em francês">
         <button class="btn" id="sendBtn" type="submit">Enviar</button>
       </form>
-      <p class="mic-hint" id="micHint">Toque no microfone vermelho e fale. Toque de novo quando terminar. <b>FR/PT</b> escolhe em que idioma você fala: em PT você pode perguntar coisas como “como se diz…?”.</p>
+      <p class="mic-hint" id="micHint">Toque no microfone vermelho <b>uma vez</b>: ele fica ligado e cada pausa sua envia a frase. Toque de novo para desligar. <b>FR/PT</b> escolhe em que idioma você fala: em PT você pode perguntar coisas como “como se diz…?”.</p>
     </div>
   </section>
 
@@ -351,6 +351,7 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
         <label class="label" for="pause">Silêncio para enviar (aula por voz): <span id="pauseTxt"></span></label>
         <input type="range" id="pause" min="1" max="3.5" step="0.1">
         <span class="small">Quanto tempo calado até ele entender que você terminou. Aumente se ele te corta no meio da frase.</span>
+        <label class="row" style="gap:6px"><input type="checkbox" id="bargeIn"> Posso interromper o professor falando (funciona melhor com fone de ouvido)</label>
       </div>
       <div class="set">
         <span class="label">O que está funcionando aqui</span>
@@ -422,7 +423,7 @@ function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = fal
 const MIC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 
 /* ---------- estado ---------- */
-const S = Object.assign({ level: "A2", intensity: 2, rate: 1, voiceOn: true, patience: 60, topic: "Apresentação", pause: 1.7, lang: "fr", voice: "claude:rounded" }, store.get("settings", {}));
+const S = Object.assign({ level: "A2", intensity: 2, rate: 1, voiceOn: true, patience: 60, topic: "Apresentação", pause: 1.7, lang: "fr", voice: "claude:rounded", bargeIn: true }, store.get("settings", {}));
 function saveS() { store.set("settings", S); }
 let chat = store.get("chat", []);
 let errs = store.get("errs", []);
@@ -648,8 +649,10 @@ const Voice = {
     lines = lines.filter((x) => x && String(x.text ?? x).trim()).map((x) => typeof x === "string" ? { text: x.slice(0, 1800), lang: "fr" } : { text: String(x.text).slice(0, 1800), lang: x.lang || "fr" });
     if (!lines.length || (!S.voiceOn && !opt.force)) return Promise.resolve();
     this.stop();
+    this.spoken = lines.map((l) => l.text).join(" ");
     const rate = Math.max(0.7, Math.min(1.5, (slow ? 0.72 : 1) * S.rate));
-    if (!opt.browser && this.hasClaude() && voiceKind() === "claude") return this.claude(lines, rate, opt);
+    const micOpen = Live.on || Call.on; // a voz do Claude não toca com o microfone do claude.ai aberto
+    if (!opt.browser && !micOpen && this.hasClaude() && voiceKind() === "claude") return this.claude(lines, rate, opt);
     if ("speechSynthesis" in window) return this.browser(lines, rate, opt);
     return this.silent(lines, opt);
   },
@@ -669,7 +672,7 @@ const Voice = {
     this.engine = "browser";
     return new Promise((resolve) => {
       let finished = false, left = lines.length;
-      const finish = () => { if (finished) return; finished = true; clearTimeout(safety); AV.speaking = false; this._done = null; resolve(); };
+      const finish = () => { if (finished) return; finished = true; clearTimeout(safety); AV.speaking = false; this._done = null; this.lastEnd = Date.now(); resolve(); };
       this._done = () => { try { speechSynthesis.cancel(); } catch {} finish(); };
       const words = lines.reduce((n, l) => n + l.text.split(/\s+/).length, 0);
       const safety = setTimeout(finish, 4000 + (words * 520) / rate);
@@ -715,6 +718,7 @@ const Mic = {
   available() { return !!(CAP.dict && !dictBlocked) || !!SR; },
   toggle(input, btn, onDone) {
     if (this.cur) { this.finish(); return; }
+    if (Live.on) Live.stop();
     if (!this.available()) { toast("Microfone indisponível aqui. Digite a resposta."); return; }
     this.cur = { input, btn, onDone, base: input.value.trim(), fin: "" };
     input.dataset.lang = micLang;
@@ -750,12 +754,105 @@ const Mic = {
   done() { const c = this.cur; this.reset(); if (c && c.input.value.trim() && c.onDone) c.onDone(); },
   reset() { if (this.cur) this.cur.btn.classList.remove("rec"); this.cur = null; this.rec = null; },
 };
+function isEchoOf(t, spoken) { const n = noAcc(norm(t)); return !!spoken && n.length >= 6 && noAcc(norm(spoken)).includes(n); }
+/* Interromper falando: a fala do aluno não pode ser o eco do que o professor está dizendo. */
+function bargeOK(t, spoken) {
+  const sp = noAcc(norm(spoken || ""));
+  const w = noAcc(norm(t)).split(" ").filter(Boolean);
+  if (/^(stop|pare|para|espera|attends|arrete|chega)$/.test(w[0] || "") && !sp.includes(w[0])) return true;
+  if (w.length < 4) return false;
+  const set = new Set(sp.split(" "));
+  return w.filter((x) => set.has(x)).length / w.length < 0.3;
+}
+const MIC_HINT = () => $("#micHint").dataset.base || ($("#micHint").dataset.base = $("#micHint").innerHTML);
+const Live = {
+  on: false, engine: null, rec: null, fin: "", partial: "", silT: null, ext: false,
+  available() { return !!(CAP.dict && !dictBlocked) || !!SR; },
+  speaking() { return !!Voice._done || AV.speaking || Date.now() - (Voice.lastEnd || 0) < 600; },
+  toggle() { if (this.on) this.stop(); else this.start(); },
+  start() { // chamado direto do toque
+    if (!this.available()) { toast("Microfone indisponível aqui. Digite a resposta."); return; }
+    if (Mic.cur) Mic.reset();
+    Voice.stop();
+    this.on = true; this.fin = ""; this.partial = "";
+    this.listen(); this.ui();
+  },
+  listen() {
+    if (CAP.dict && !dictBlocked) {
+      this.engine = "dict";
+      CAP.dict.start({ language: micLang === "pt" ? "pt-BR" : "fr" }).catch((e) => this.fail(e && e.code));
+      return;
+    }
+    this.engine = "sr";
+    const r = new SR(); r.lang = micLang === "pt" ? "pt-BR" : "fr-FR"; r.interimResults = true; r.continuous = true;
+    r.onresult = (ev) => {
+      let interim = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) { const res = ev.results[i]; if (res.isFinal) this.onFinal(res[0].transcript); else interim += res[0].transcript; }
+      if (interim) this.onPartial(interim);
+    };
+    r.onerror = (ev) => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed") { toast("Microfone bloqueado neste navegador."); this.off(); } };
+    r.onend = () => { if (this.on && this.rec === r) setTimeout(() => { if (this.on && this.rec === r) try { r.start(); } catch {} }, 250); };
+    this.rec = r;
+    try { r.start(); } catch {}
+  },
+  relang() { // toque no FR/PT: reabre no outro idioma
+    if (!this.on) return;
+    if (this.engine === "dict") { try { CAP.dict.stop(); } catch {} }
+    else if (this.rec) { const r = this.rec; this.rec = null; r.onend = null; try { r.abort(); } catch {} }
+    this.fin = ""; this.partial = "";
+    this.listen();
+  },
+  fail(code) {
+    if (code === "stopped" || !this.on) return;
+    if (code === "not_granted" || (code === "unavailable" && micLang === "fr")) { dictBlocked = true; renderStatus(); }
+    toast(code === "not_granted" ? "Microfone recusado. Libere em Permissões da página ou digite." : code === "dismissed" ? "Permita o microfone para conversar falando." : code === "unavailable" ? "Ditado indisponível nesse idioma aqui." : "O microfone parou. Toque nele para ligar de novo.");
+    this.off();
+  },
+  ended(reason) { if (this.on && reason !== "stopped") this.fail(reason === "not_granted" || reason === "unavailable" ? reason : "parou"); },
+  stop() { if (this.engine === "dict") { try { if (CAP.dict.active()) CAP.dict.stop(); } catch {} } this.off(); },
+  off() {
+    this.on = false; clearTimeout(this.silT);
+    if (this.rec) { const r = this.rec; this.rec = null; r.onend = null; try { r.abort(); } catch {} }
+    this.engine = null; this.ui();
+  },
+  detach() { // a chamada assume o microfone que já está aberto
+    this.on = false; clearTimeout(this.silT);
+    if (this.rec) { const r = this.rec; this.rec = null; r.onend = null; try { r.abort(); } catch {} }
+    this.engine = null; this.ui();
+  },
+  accept() { return this.on && !busy && !this.speaking(); },
+  onPartial(t) {
+    if (!this.on) return;
+    if (this.speaking() && S.bargeIn && bargeOK(t, Voice.spoken)) { Voice.stop(); Voice.lastEnd = 0; }
+    if (!this.accept()) return;
+    this.partial = t; AV.level = 1; this.show(); this.arm();
+  },
+  onFinal(t) { if (!this.accept() || !t.trim() || isEchoOf(t, Voice.spoken)) return; this.fin = (this.fin + " " + t).trim(); this.partial = ""; this.show(); this.arm(); },
+  show() { $("#chatIn").value = [this.fin, this.partial].filter(Boolean).join(" "); },
+  arm() { clearTimeout(this.silT); this.ext = false; this.silT = setTimeout(() => this.silence(), S.pause * 1000); },
+  silence() {
+    if (!this.accept()) return;
+    if (this.partial && !this.ext) { this.ext = true; this.silT = setTimeout(() => this.silence(), 700); return; }
+    const text = [this.fin, this.partial].filter(Boolean).join(" ").trim();
+    this.fin = ""; this.partial = "";
+    if (!text) return;
+    const inp = $("#chatIn"); inp.value = text; inp.dataset.voz = "1"; inp.dataset.lang = micLang;
+    sendChat();
+  },
+  ui() {
+    const b = $("#chatMic"); b.classList.toggle("rec", this.on); b.setAttribute("aria-pressed", String(this.on));
+    b.setAttribute("aria-label", this.on ? "Desligar microfone" : "Ligar microfone");
+    const base = MIC_HINT();
+    if (!CAP.ready || this.available()) $("#micHint").innerHTML = this.on ? "<b>Microfone ligado.</b> Fale quando quiser: cada pausa sua envia a frase. Pode interromper o professor falando. Toque no microfone para desligar." : base;
+  },
+};
 function wireDictation(d) {
-  d.onPartial(({ text }) => { if (Call.on) Call.onPartial(text); else Mic.show(text); });
-  d.onFinal(({ text }) => { if (Call.on) Call.onFinal(text); else if (Mic.cur) { Mic.cur.fin += text; Mic.show(""); } });
+  d.onPartial(({ text }) => { if (Call.on) Call.onPartial(text); else if (Live.on) Live.onPartial(text); else Mic.show(text); });
+  d.onFinal(({ text }) => { if (Call.on) Call.onFinal(text); else if (Live.on) Live.onFinal(text); else if (Mic.cur) { Mic.cur.fin += text; Mic.show(""); } });
   d.onState(({ state, reason }) => {
     if (state !== "idle") return;
     if (Call.on && Call.engine === "dict") { Call.dictEnded(reason); return; }
+    if (Live.on && Live.engine === "dict") { Live.ended(reason); return; }
     if (!Mic.cur) return;
     if (reason === "stopped" || reason === "viewer_stopped") Mic.done();
     else { if (reason === "unavailable" || reason === "not_granted") { dictBlocked = true; renderStatus(); } Mic.reset(); }
@@ -802,6 +899,7 @@ function showTab() {
   document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   if (t === "revisao") renderReview();
   if (!Call.on) Voice.stop();
+  if (t !== "conversa" && Live.on) Live.stop();
 }
 window.addEventListener("hashchange", showTab);
 
@@ -1024,8 +1122,8 @@ function setMicLang(l) {
   const c = $("#cMicLang"); c.setAttribute("aria-pressed", String(l === "pt")); c.firstElementChild.innerHTML = `<b style="font:700 15px var(--f-display)">${l === "pt" ? "PT" : "FR"}</b>`; c.lastElementChild.textContent = l === "pt" ? "Eu falo PT" : "Eu falo FR";
   $("#chatIn").placeholder = l === "pt" ? "Pergunte em português…" : repeatTarget ? "Répète la phrase correcte…" : "Réponds en français…";
 }
-$("#chatLang").addEventListener("click", () => { if (Mic.cur) Mic.finish(); setMicLang(micLang === "pt" ? "fr" : "pt"); });
-$("#chatMic").addEventListener("click", () => Mic.toggle($("#chatIn"), $("#chatMic"), sendChat));
+$("#chatLang").addEventListener("click", () => { if (Mic.cur) Mic.finish(); setMicLang(micLang === "pt" ? "fr" : "pt"); Live.relang(); });
+$("#chatMic").addEventListener("click", () => Live.toggle());
 
 /* ---------- AULA POR VOZ (mãos livres) ---------- */
 const CMDS = [
@@ -1057,7 +1155,8 @@ const Call = {
     $("#capProf").textContent = ""; $("#capMe").textContent = ""; $("#capPt").hidden = true; $("#callFix").hidden = true; $("#callResume").hidden = true;
     $("#cMute").setAttribute("aria-pressed", "false");
     $("#patBar2").style.width = S.patience + "%";
-    this.tap = voiceKind() === "claude" && Voice.hasClaude() && !!CAP.dict && !dictBlocked;
+    this.tap = false; // microfone sempre aberto na chamada
+    if (Live.on) Live.detach();
     this.stopping = false;
     $("#cMute").hidden = this.tap;
     if (this.tap) { this.engine = "dict"; $("#callForm").hidden = true; } else this.startEngine();
@@ -1166,7 +1265,7 @@ const Call = {
   },
   listen() {
     if (!this.on) return;
-    this.buf = ""; this.partial = ""; this.gateUntil = Date.now() + 600;
+    this.buf = ""; this.partial = ""; this.gateUntil = this.barged ? 0 : Date.now() + 600; this.barged = false;
     document.querySelectorAll("#capProf .w.on").forEach((w) => w.classList.remove("on"));
     if (this.tap && this.engine === "dict") { this.setPhase("tap"); return; }
     this.setPhase("listening");
@@ -1175,7 +1274,9 @@ const Call = {
   accept() { return this.on && this.phase === "listening" && !this.muted && !this.paused && Date.now() > this.gateUntil; },
   isEcho(t) { const n = noAcc(norm(t)); return n.length >= 6 && noAcc(norm(this.spoken)).includes(n); },
   showMe() { $("#capMe").innerHTML = esc(this.buf) + (this.partial ? ` <span class="live">${esc(this.partial)}</span>` : ""); },
-  onPartial(t) { if (!this.accept()) return; this.partial = t; AV.level = 1; this.showMe(); this.arm(); },
+  onPartial(t) {
+    if (this.on && this.phase === "speaking" && S.bargeIn && !this.muted && !this.paused && bargeOK(t, this.spoken)) { this.barged = true; Voice.stop(); }
+    if (!this.accept()) return; this.partial = t; AV.level = 1; this.showMe(); this.arm(); },
   onFinal(t) { if (!this.accept() || !t.trim() || this.isEcho(t)) return; this.buf = (this.buf + " " + t).trim(); this.partial = ""; AV.level = 1; this.showMe(); this.arm(); },
   arm() { clearTimeout(this.silT); this.extended = false; this.silT = setTimeout(() => this.silence(), S.pause * 1000); },
   silence() {
@@ -1473,16 +1574,17 @@ function renderSettings() {
   $("#rate").value = S.rate; $("#rateTxt").textContent = S.rate.toFixed(2) + "×";
   $("#pause").value = S.pause; $("#pauseTxt").textContent = S.pause.toFixed(1) + " s";
   $("#voiceOn").checked = S.voiceOn;
+  $("#bargeIn").checked = S.bargeIn;
 }
 function renderStatus() {
   const ai = !!CAP.sample;
   $("#aiStatus").textContent = !CAP.ready ? "Conectando a IA…" : ai ? "IA conectada" : "Sem IA aqui: a conversa só funciona na versão publicada no claude.ai";
-  const voice = voiceKind() === "claude" && Voice.hasClaude() ? `Voz: natural do Claude (${CLAUDE_VOICES.find((v) => v[0] === claudeVoice())[1]}). Na aula por voz você toca para responder` : "speechSynthesis" in window ? (frVoice() ? `Voz: do navegador (${frVoice().name})` : "Voz: do navegador, sem voz francesa instalada") : "Voz: indisponível neste navegador";
+  const voice = voiceKind() === "claude" && Voice.hasClaude() ? `Voz: natural do Claude (${CLAUDE_VOICES.find((v) => v[0] === claudeVoice())[1]}). Com o microfone ligado, usa a voz do navegador` : "speechSynthesis" in window ? (frVoice() ? `Voz: do navegador (${frVoice().name})` : "Voz: do navegador, sem voz francesa instalada") : "Voz: indisponível neste navegador";
   const mic = CAP.dict && !dictBlocked ? "Microfone: ditado do Claude (francês)" : SR ? "Microfone: reconhecimento do navegador" : "Microfone: indisponível aqui, digite as respostas";
   $("#capList").innerHTML = [ai ? "IA: conectada" : "IA: indisponível", voice, mic].map((x) => `<li>${esc(x)}</li>`).join("");
   renderVoices();
   const tapMode = voiceKind() === "claude" && Voice.hasClaude() && !!CAP.dict && !dictBlocked;
-  $("#callModeTxt").textContent = !CAP.ready ? "" : tapMode ? "Voz natural do Claude: a cada resposta você toca uma vez no botão verde. Para mãos livres, escolha uma voz do navegador em Ajustes." : "Mãos livres, com a voz do navegador. Para uma voz mais natural, veja Ajustes › Voz do professor.";
+  $("#callModeTxt").textContent = !CAP.ready ? "" : !Live.available() ? "Microfone indisponível nesta tela: abra no Chrome ou no app do Claude para computador." : `Mãos livres. Na chamada ele fala com a voz ${frVoice() && isNatural(frVoice()) ? "natural" : "francesa"} do navegador${frVoice() ? " (" + frVoice().name + ")" : ""}, porque a voz do Claude não toca com o microfone aberto.`;
   const noVoice = !Voice.available();
   $("#dicNoVoice").hidden = !noVoice; $("#dicShow").hidden = !noVoice;
   document.querySelectorAll(".mic").forEach((b) => { b.style.opacity = Mic.available() ? "" : ".45"; });
@@ -1492,6 +1594,7 @@ $("#levels").addEventListener("click", (e) => { const b = e.target.closest("[dat
 $("#langs").addEventListener("click", (e) => { const b = e.target.closest("[data-lg]"); if (!b) return; S.lang = b.dataset.lg; saveS(); renderSettings(); });
 $("#moods").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; S.intensity = +b.dataset.m; saveS(); renderSettings(); });
 $("#rate").addEventListener("input", (e) => { S.rate = +e.target.value; saveS(); $("#rateTxt").textContent = S.rate.toFixed(2) + "×"; });
+$("#bargeIn").addEventListener("change", (e) => { S.bargeIn = e.target.checked; saveS(); });
 $("#pause").addEventListener("input", (e) => { S.pause = +e.target.value; saveS(); $("#pauseTxt").textContent = S.pause.toFixed(1) + " s"; });
 $("#voiceOn").addEventListener("change", (e) => { S.voiceOn = e.target.checked; saveS(); if (!S.voiceOn) Voice.stop(); });
 function renderVoices() {
@@ -1500,7 +1603,7 @@ function renderVoices() {
   const vs = frVoices(), cur = voiceKind() === "browser" ? S.voice.slice(8) : "";
   const sel = $("#bvoice");
   if (document.activeElement !== sel) sel.innerHTML = `<option value="">${vs.length ? "Escolher voz do navegador…" : "Nenhuma voz francesa neste navegador"}</option>` + vs.map((v) => `<option value="${esc(v.voiceURI)}"${v.voiceURI === cur ? " selected" : ""}>${esc(v.name)}${isNatural(v) ? " · natural" : ""} (${esc(v.lang)})</option>`).join("");
-  $("#voiceDesc").textContent = voiceKind() === "claude" && has ? "Voz do Claude: a mais natural. Na aula por voz você toca uma vez no botão para responder, porque o microfone do claude.ai não fica aberto enquanto ela fala." : "Voz do navegador: a aula por voz fica 100% mãos livres. Dica: no Microsoft Edge, as vozes “Natural” soam quase humanas.";
+  $("#voiceDesc").textContent = voiceKind() === "claude" && has ? "Voz do Claude: a mais natural. Ela fala na Revisão, no Ditado e na aula por texto com o microfone desligado. Com o microfone ligado (e na aula por voz), ele usa a voz do navegador escolhida abaixo, ou a mais natural que houver." : "Voz do navegador: a aula por voz fica 100% mãos livres. Dica: no Microsoft Edge, as vozes “Natural” soam quase humanas.";
 }
 $("#cvoices").addEventListener("click", (e) => { const b = e.target.closest("[data-cv]"); if (!b) return; S.voice = "claude:" + b.dataset.cv; saveS(); renderStatus(); Voice.say(["Bonjour. Voilà ma voix. Et maintenant, au travail !"], false, { force: true }); });
 $("#bvoice").addEventListener("change", (e) => { S.voice = e.target.value ? "browser:" + e.target.value : "claude:rounded"; frVoiceCache = null; saveS(); renderStatus(); Voice.say(["Bonjour. Voilà ma voix. Et maintenant, au travail !"], false, { force: true }); });
@@ -1518,6 +1621,7 @@ mountAvatar($("#avSmall"));
 requestAnimationFrame(avTick);
 { const lp = [...chat].reverse().find((m) => m.who === "prof" && m.fr); if (lp) pendingQ = lp.fr; }
 renderTopics(); renderSettings(); renderChat(); newDictee(); patience(0); setMood("calm"); showTab(); renderStatus();
+MIC_HINT();
 initCaps();
 
 </script>
