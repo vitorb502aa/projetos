@@ -97,6 +97,8 @@ body.in-call { overflow: hidden; }
 .call-top { width: 100%; max-width: 680px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .call-top .label { color: var(--stage-dim); }
 .call-top b { font: 700 1.05rem var(--f-display); display: block; }
+.call-lang { margin-top: 4px; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .08); color: var(--stage-fg); border-radius: 99px; padding: 3px 10px; font-size: .78rem; }
+.call-expl { color: var(--stage-fg); }
 .call-clock { font-variant-numeric: tabular-nums; color: var(--stage-dim); font-size: .9rem; }
 .call .patience { color: var(--stage-dim); margin: 0; }
 .call .bar { background: rgba(255, 255, 255, .15); width: 120px; }
@@ -191,6 +193,11 @@ body.in-call { overflow: hidden; }
 .field { flex: 1; min-width: 0; border: 2px solid var(--ink); background: var(--card); border-radius: 10px; padding: 10px 12px; }
 .mic { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 2px solid var(--red); background: var(--card); color: var(--red); display: grid; place-items: center; }
 .mic svg { width: 22px; height: 22px; }
+.langbtn { flex: none; height: 48px; min-width: 48px; border-radius: 24px; border: 2px solid var(--line); background: var(--card); font: 700 .85rem var(--f-display); padding: 0 10px; }
+.langbtn[aria-pressed="true"] { border-color: var(--ok); color: var(--ok); }
+.mic-hint { font-size: .82rem; color: var(--muted); margin: 6px 2px 0; }
+.expl { background: var(--ok-soft); border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: .93rem; }
+.expl::before { content: "Explicação"; display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
 .mic.rec { background: var(--red); color: #fff; animation: pulse 1.2s infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--red) 25%, transparent); } }
 .repeat-banner { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--red-soft); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: .9rem; }
@@ -257,10 +264,12 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
         <button class="btn ghost" id="repeatSkip" type="button">Pular</button>
       </div>
       <form id="chatForm" autocomplete="off">
-        <button class="mic" id="chatMic" type="button" aria-label="Falar em francês"></button>
+        <button class="mic" id="chatMic" type="button" aria-label="Falar pelo microfone"></button>
+        <button class="langbtn" id="chatLang" type="button" aria-pressed="false" title="Idioma em que você vai falar no microfone">FR</button>
         <input class="field" id="chatIn" placeholder="Réponds en français…" aria-label="Sua resposta em francês">
         <button class="btn" id="sendBtn" type="submit">Enviar</button>
       </form>
+      <p class="mic-hint" id="micHint">Toque no microfone vermelho e fale. Toque de novo quando terminar. <b>FR/PT</b> escolhe em que idioma você fala: em PT você pode perguntar coisas como “como se diz…?”.</p>
     </div>
   </section>
 
@@ -301,6 +310,11 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
         <div class="chips" id="levels"></div>
       </div>
       <div class="set">
+        <span class="label">Em que idioma o professor fala</span>
+        <div class="chips" id="langs"></div>
+        <span class="small" id="langDesc"></span>
+      </div>
+      <div class="set">
         <span class="label">Temperamento do professor</span>
         <div class="chips" id="moods"></div>
         <span class="small" id="moodDesc"></span>
@@ -335,7 +349,7 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
 <div class="toast" id="toast" hidden></div>
 <div class="call" id="call" data-phase="thinking" hidden role="dialog" aria-label="Aula por voz">
   <div class="call-top">
-    <div><span class="label">Aula ao vivo</span><b id="callTopic"></b></div>
+    <div><span class="label">Aula ao vivo</span><b id="callTopic"></b><button class="call-lang" id="callLang" type="button"></button></div>
     <div style="display:grid;justify-items:end;gap:4px"><span class="call-clock" id="callClock">00:00</span>
       <div class="patience"><span>Paciência</span><div class="bar"><i id="patBar2"></i></div></div></div>
   </div>
@@ -359,12 +373,13 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
   <div class="controls">
     <button class="cbtn" id="cMute" type="button" aria-pressed="false"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span>Pausar mic</span></button>
     <button class="cbtn" id="cRepeat" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><span>Repetir</span></button>
+    <button class="cbtn" id="cMicLang" type="button" aria-pressed="false"><span><b style="font:700 15px var(--f-display)">FR</b></span><span>Eu falo FR</span></button>
     <button class="cbtn" id="cSlow" type="button"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></span><span>Devagar</span></button>
     <button class="cbtn" id="cPt" type="button"><span><b style="font:700 15px var(--f-display)">PT</b></span><span>Tradução</span></button>
     <button class="cbtn" id="cSkip" type="button"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l9 7-9 7zM16 5h3v14h-3z"/></svg></span><span>Minha vez</span></button>
     <button class="cbtn end" id="cEnd" type="button"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1a1 1 0 0 1-.56.9 11.5 11.5 0 0 0-2.66 1.85 1 1 0 0 1-1.4 0L.3 13.08a1 1 0 0 1 0-1.4A16.9 16.9 0 0 1 12 7c4.5 0 8.6 1.76 11.7 4.68a1 1 0 0 1 0 1.4l-2.48 2.48a1 1 0 0 1-1.4 0 11.3 11.3 0 0 0-2.67-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z"/></svg></span><span>Desligar</span></button>
   </div>
-  <div class="cmds">Comandos de voz: <b>“repete”</b> · <b>“mais devagar”</b> · <b>“tradução”</b> · <b>“muda de assunto”</b> · <b>“tchau”</b> para desligar</div>
+  <div class="cmds">Toque em <b>Eu falo</b> para perguntar em português. Comandos de voz: <b>“repete”</b> · <b>“mais devagar”</b> · <b>“tradução”</b> · <b>“muda de assunto”</b> · <b>“tchau”</b> para desligar</div>
 </div>
 
 
@@ -385,7 +400,7 @@ function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = fal
 const MIC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 
 /* ---------- estado ---------- */
-const S = Object.assign({ level: "A2", intensity: 2, rate: 1, voiceOn: true, patience: 60, topic: "Apresentação", pause: 1.7 }, store.get("settings", {}));
+const S = Object.assign({ level: "A2", intensity: 2, rate: 1, voiceOn: true, patience: 60, topic: "Apresentação", pause: 1.7, lang: "fr" }, store.get("settings", {}));
 function saveS() { store.set("settings", S); }
 let chat = store.get("chat", []);
 let errs = store.get("errs", []);
@@ -394,6 +409,14 @@ let boxes = store.get("boxes", {});
 /* ---------- conteúdo ---------- */
 const TOPICS = ["Apresentação", "No café em Paris", "Viagem", "Rotina", "Trabalho", "Restaurante", "Fim de semana", "Conversa livre"];
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+const LANGS = [
+  ["fr", "Só francês", "Ele fala só em francês. A tradução aparece na tela e no botão Tradução."],
+  ["mix", "Francês + explicação em PT", "Conversa em francês, mas ele explica os seus erros em voz alta em português."],
+  ["pt", "Mais português (iniciante)", "Ele dá a bronca e explica em português, faz a pergunta em francês e traduz."],
+];
+let micLang = "fr"; // idioma em que o aluno fala no microfone
+const PT = (text) => ({ text, lang: "pt" });
+const rline = (r) => S.lang === "pt" ? PT(r[1]) : r[0]; // fala de reação: em PT no modo iniciante
 const MOODS = [
   [1, "Rabugento", "Seco e impaciente. Corrige com poucas palavras."],
   [2, "Furioso", "Sarcástico, dramático, revira os olhos a cada erro."],
@@ -639,13 +662,15 @@ const Mic = {
     if (this.cur) { this.finish(); return; }
     if (!this.available()) { toast("Microfone indisponível aqui. Digite a resposta."); return; }
     this.cur = { input, btn, onDone, base: input.value.trim(), fin: "" };
+    input.dataset.lang = micLang;
     btn.classList.add("rec");
     input.dataset.voz = "1";
     if (CAP.dict && !dictBlocked) {
       Voice.stop();
-      CAP.dict.start({ language: "fr" }).catch((e) => {
+      CAP.dict.start({ language: micLang === "pt" ? "pt-BR" : "fr" }).catch((e) => {
         const c = e && e.code;
-        if (c === "unavailable" || c === "not_granted") { dictBlocked = true; renderStatus(); toast(c === "not_granted" ? "Microfone recusado. Você pode digitar." : "Ditado em francês indisponível nesta conta."); }
+        if (c === "not_granted") { dictBlocked = true; renderStatus(); toast("Microfone recusado. Libere em Permissões da página ou digite."); }
+        else if (c === "unavailable") { if (micLang === "fr") { dictBlocked = true; renderStatus(); } toast(micLang === "pt" ? "Ditado em português indisponível aqui." : "Ditado em francês indisponível nesta conta."); }
         else if (c === "dismissed") toast("Permita o microfone para falar com o professor.");
         else if (c !== "stopped") toast("O microfone falhou. Tente de novo.");
         this.reset();
@@ -653,7 +678,7 @@ const Mic = {
       return;
     }
     Voice.stop();
-    const r = new SR(); r.lang = "fr-FR"; r.interimResults = true; r.continuous = true;
+    const r = new SR(); r.lang = micLang === "pt" ? "pt-BR" : "fr-FR"; r.interimResults = true; r.continuous = true;
     r.onresult = (ev) => {
       if (!this.cur) return;
       let interim = "";
@@ -744,7 +769,7 @@ function profHtml(m, i) {
     </div>` : m.bronca ? `<span class="pen" style="color:var(--ok)">${esc(m.bronca)}</span>` : "";
   return `<div class="msg prof">
     ${fix}
-    <div class="bubble"><div class="fr" lang="fr">${esc(m.fr)}</div>
+    <div class="bubble">${m.explicacao ? `<div class="expl" style="margin:0 0 8px">${esc(m.explicacao)}</div>` : ""}<div class="fr" lang="fr">${esc(m.fr)}</div>
       <div class="pt" hidden id="pt${i}">${esc(m.pt || "")}${m.bronca_pt ? `<br><i>Bronca: ${esc(m.bronca_pt)}</i>` : ""}</div>
       <div class="tools"><button class="tool" type="button" data-say="${i}">🔊 Ouvir de novo</button>${m.pt || m.bronca_pt ? `<button class="tool" type="button" data-pt="${i}">Ver em português</button>` : ""}</div>
     </div></div>`;
@@ -752,7 +777,7 @@ function profHtml(m, i) {
 function renderChat() {
   const intro = !chat.length ? `<div class="msg prof"><div class="bubble"><div class="fr" lang="fr">Bonjour. Je suis Monsieur Grognon. Appelle-moi, et ne me fais pas perdre mon temps.</div>
     <div class="pt">Bom dia. Sou o Monsieur Grognon. Me ligue, e não me faça perder tempo.<br><br>Na <b>aula por voz</b> ele fala, você responde em voz alta e a conversa segue sozinha. Na <b>aula por texto</b> você digita ou toca no microfone a cada resposta. Cada erro leva bronca, correção e vai para a sua Revisão.</div></div></div>` : "";
-  $("#chat").innerHTML = intro + chat.map((m, i) => m.who === "me" ? `<div class="msg me"><div class="bubble" lang="fr">${esc(m.text)}</div></div>` : m.who === "sys" ? `<div class="msg prof"><div class="bubble"><div class="pt" style="border:0;margin:0;padding:0">${esc(m.text)}</div></div></div>` : profHtml(m, i)).join("")
+  $("#chat").innerHTML = intro + chat.map((m, i) => m.who === "me" ? `<div class="msg me"><div class="bubble" lang="${m.pt ? "pt-BR" : "fr"}">${m.pt ? "🇧🇷 " : ""}${esc(m.text)}</div></div>` : m.who === "sys" ? `<div class="msg prof"><div class="bubble"><div class="pt" style="border:0;margin:0;padding:0">${esc(m.text)}</div></div></div>` : profHtml(m, i)).join("")
     + (busy && !Call.on ? `<div class="msg prof"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div></div>` : "");
   $("#sendBtn").disabled = busy;
 }
@@ -760,7 +785,7 @@ function scrollEnd() { requestAnimationFrame(() => { const last = $("#chat").las
 
 $("#chat").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.say) { const m = chat[+b.dataset.say]; Voice.say([m.bronca, m.fr]); }
+  if (b.dataset.say) { const m = chat[+b.dataset.say]; Voice.say([S.lang === "pt" ? PT(m.bronca) : m.bronca, m.explicacao ? PT(m.explicacao) : "", m.fr]); }
   if (b.dataset.sayFix) { Voice.say([chat[+b.dataset.sayFix].corrigida]); }
   if (b.dataset.pt) { const p = $("#pt" + b.dataset.pt); p.hidden = !p.hidden; b.textContent = p.hidden ? "Ver em português" : "Esconder português"; }
   if (b.dataset.repeat) { startRepeat(chat[+b.dataset.repeat].corrigida); Voice.say([repeatTarget]); }
@@ -780,12 +805,18 @@ function persona() {
   return `Você é "Monsieur Grognon", professor de francês parisiense que ensina na base da bronca. Temperamento: ${tone}.
 Limites do personagem: a grosseria é sobre O ERRO e o francês do aluno, em tom cômico de professor exigente. Nada de palavrões pesados, preconceito, ataques à aparência, à inteligência de forma cruel, ou ameaças reais.
 Por trás da grosseria, você é um professor excelente: corrige com precisão e explica de forma clara e curta.
+${{
+    fr: "Idioma: fale só em francês. Deixe \"explicacao\" vazio, a não ser que o aluno faça uma pergunta em português.",
+    mix: "Idioma: a conversa é em francês, mas em \"explicacao\" explique EM PORTUGUÊS do Brasil, em voz de professor rabugento, o erro principal (1 a 2 frases curtas). Sem erro, \"explicacao\" fica vazio.",
+    pt: "Idioma: o aluno é iniciante. \"bronca\" e \"explicacao\" são EM PORTUGUÊS do Brasil (rabugento, pode soltar um \"Mon Dieu\"). \"explicacao\" explica o erro de forma simples. \"resposta\" continua em francês bem simples.",
+  }[S.lang]}
 Aluno: brasileiro, nível ${S.level} (CEFR). Tema da aula: ${S.topic}. Use francês adequado ao nível ${S.level} (A1/A2: frases curtas, vocabulário básico, presente e passé composé).`;
 }
 const VOICE_RULE = `Esta aula é uma CHAMADA DE VOZ: tudo o que você escreve em francês será lido em voz alta. Seja curto: "bronca" com no máximo 12 palavras e "resposta" com no máximo 25 palavras. Sem emojis, sem markdown, sem parênteses, sem listas.`;
 const JSON_SPEC = `Responda SOMENTE com um objeto JSON válido, sem texto fora dele, no formato:
 {"erros":[{"errado":"trecho errado do aluno","certo":"trecho corrigido","porque":"explicação curta em português (1 frase)"}],
- "bronca":"reação em francês ao que o aluno disse (1 a 2 frases curtas)",
+ "bronca":"reação ao que o aluno disse (1 a 2 frases curtas), no idioma pedido",
+ "explicacao":"explicação falada em português do Brasil, ou \"\" (veja a regra de idioma)",
  "bronca_pt":"tradução da bronca em português",
  "corrigida":"frase inteira do aluno corrigida, ou \\"\\" se não houve erro",
  "resposta":"sua continuação da conversa em francês: 1 a 2 frases e termine com UMA pergunta (máximo 35 palavras)",
@@ -794,17 +825,17 @@ const JSON_SPEC = `Responda SOMENTE com um objeto JSON válido, sem texto fora d
 function history() {
   return chat.slice(-12).map((m) => m.who === "me" ? `Aluno: ${m.text}` : m.who === "prof" ? `Professor: ${m.fr}` : "").filter(Boolean).join("\n");
 }
-function promptTurn(text, viaVoz, voice) {
+function promptTurn(text, viaVoz, voice, spokenPt) {
   return `${persona()}
 ${voice ? VOICE_RULE : ""}
 
 Conversa até agora:
 ${history() || "(início)"}
 
-Última fala do aluno (${viaVoz ? "transcrita do microfone: ignore pontuação, maiúsculas e acentos, eles podem faltar por causa da transcrição; palavras parecidas no som podem ter sido mal transcritas, então só aponte erro quando for claramente do aluno" : "digitada: corrija também acentos e ortografia"}):
+${spokenPt ? "ATENÇÃO: o aluno ligou o botão \"falar em português\" de propósito. A fala abaixo é uma pergunta ou comentário em português. NÃO é erro: erros=[], corrigida=\"\". Responda à pergunta em \"explicacao\" (português, curto, rabugento mas útil, com o exemplo em francês) e em \"resposta\" volte ao francês com uma pergunta.\n" : ""}Última fala do aluno (${spokenPt ? "transcrita do microfone, em português" : viaVoz ? "transcrita do microfone: ignore pontuação, maiúsculas e acentos, eles podem faltar por causa da transcrição; palavras parecidas no som podem ter sido mal transcritas, então só aponte erro quando for claramente do aluno" : "digitada: corrija também acentos e ortografia"}):
 """${text}"""
 
-Tarefa: encontre erros de gramática, conjugação, concordância, gênero, artigos, preposições, vocabulário e construções não naturais. Se o aluno respondeu em português ou misturou idiomas, isso é um erro: dê bronca e mostre em "corrigida" como dizer em francês. Ignore pontuação e maiúsculas. Não invente erros: se a frase está correta, erros=[].
+Tarefa: encontre erros de gramática, conjugação, concordância, gênero, artigos, preposições, vocabulário e construções não naturais. Se o aluno PERGUNTAR algo em português sobre o francês (ex.: "como se diz…?", "o que significa…?", "não entendi"), responda em "explicacao" (português) e isso não é erro. Se ele só respondeu em português para fugir do francês ou misturou idiomas, isso é um erro: dê bronca e mostre em "corrigida" como dizer em francês. Ignore pontuação e maiúsculas. Não invente erros: se a frase está correta, erros=[].
 Se o aluno disser que não sabe, pedir ajuda ou ficar sem resposta: dê bronca, coloque em "corrigida" uma resposta-modelo curta para ele repetir e em "erros" um item com "errado":"(sem resposta)".
 Se houver erro: "bronca" é grossa, no seu temperamento. Se não houver erro: "bronca" é um elogio relutante e seco (ex.: "Pas mal… pour une fois.") e "corrigida" é "".
 "nota" de 0 a 10 para a fala do aluno.
@@ -815,14 +846,14 @@ function promptStart(voice) {
   return `${persona()}
 ${voice ? VOICE_RULE : ""}
 
-Comece a aula agora. Em "resposta": apresente-se de forma grossa e impaciente (1 frase curta) e faça a primeira pergunta sobre o tema "${S.topic}", no nível ${S.level}. Deixe "erros" = [], "bronca" = "", "bronca_pt" = "", "corrigida" = "", "nota" = 0.
+Comece a aula agora. ${S.lang === "fr" ? "" : "Em \"explicacao\": diga em português, rabugento, o que vai acontecer na aula (1 frase curta). "}Em "resposta": apresente-se de forma grossa e impaciente (1 frase curta) e faça a primeira pergunta sobre o tema "${S.topic}", no nível ${S.level}. Deixe "erros" = [], "bronca" = "", "bronca_pt" = "", "corrigida" = "", "nota" = 0${S.lang === "fr" ? ', "explicacao" = ""' : ""}.
 
 ${JSON_SPEC}`;
 }
 function clean(r) {
   const s = (v) => (typeof v === "string" ? v.trim() : "");
   const erros = Array.isArray(r && r.erros) ? r.erros.filter((e) => e && s(e.errado) && s(e.certo)).slice(0, 6).map((e) => ({ errado: s(e.errado), certo: s(e.certo), porque: s(e.porque) })) : [];
-  return { erros, bronca: s(r && r.bronca), bronca_pt: s(r && r.bronca_pt), corrigida: erros.length ? s(r && r.corrigida) : "", fr: s(r && r.resposta), pt: s(r && r.resposta_pt), nota: Number(r && r.nota) || 0 };
+  return { erros, explicacao: s(r && r.explicacao), bronca: s(r && r.bronca), bronca_pt: s(r && r.bronca_pt), corrigida: erros.length ? s(r && r.corrigida) : "", fr: s(r && r.resposta), pt: s(r && r.resposta_pt), nota: Number(r && r.nota) || 0 };
 }
 async function askAI(prompt) {
   if (!CAP.sample) throw { code: "offline" };
@@ -842,30 +873,33 @@ async function opening(voice) {
   let lines = [];
   try {
     const m = await askAI(promptStart(voice));
-    chat.push({ who: "prof", ...m, bronca: "" }); pendingQ = m.fr; lines = [m.fr];
+    chat.push({ who: "prof", ...m, bronca: "" }); pendingQ = m.fr;
+    lines = [m.explicacao && S.lang !== "fr" ? PT(m.explicacao) : "", m.fr, S.lang === "pt" ? PT(m.pt) : ""];
   } catch (e) { chat.push({ who: "sys", text: aiErrorText(e) }); lines = null; }
   busy = false; saveChat(); renderChat(); scrollEnd();
   return lines;
 }
 /* Um turno do aluno: devolve { lines, msg } com o que o professor vai dizer. */
-async function turn(text, viaVoz, voice) {
-  chat.push({ who: "me", text });
-  if (repeatTarget) {
+const qLines = () => [pendingQ, S.lang === "pt" ? PT(lastPt()) : ""];
+function lastPt() { for (let i = chat.length - 1; i >= 0; i--) if (chat[i].who === "prof" && chat[i].fr === pendingQ) return chat[i].pt || ""; return ""; }
+async function turn(text, viaVoz, voice, spokenPt) {
+  chat.push({ who: "me", text, pt: !!spokenPt });
+  if (repeatTarget && !spokenPt) {
     const g = grade(text, [repeatTarget], viaVoz);
     let msg, lines;
     if (g.ok || g.accent) {
       const r = react("right");
       msg = { who: "prof", fr: r[0] + (pendingQ ? " " + pendingQ : ""), pt: r[1] };
-      lines = [r[0], pendingQ]; patience(+6); endRepeat();
+      lines = [rline(r), ...qLines()]; patience(+6); endRepeat();
     } else {
       repeatTries++;
       const r = react("wrong"); patience(-6);
       if (voice && repeatTries >= 2) {
         msg = { who: "prof", fr: `${r[0]} Laisse tomber. On continue. ${pendingQ}`, pt: r[1] + " Deixa pra lá. Vamos continuar." };
-        lines = [r[0], "Laisse tomber. On continue.", pendingQ]; endRepeat();
+        lines = [rline(r), S.lang === "pt" ? PT("Deixa pra lá. Vamos continuar.") : "Laisse tomber. On continue.", ...qLines()]; endRepeat();
       } else {
         msg = { who: "prof", fr: `${r[0]} Répète : ${repeatTarget}`, pt: r[1] + " Repita: " + repeatTarget };
-        lines = [r[0], "Répète : " + repeatTarget];
+        lines = [rline(r), S.lang === "pt" ? PT("Repita:") : "Répète :", repeatTarget];
       }
     }
     chat.push(msg); saveChat(); renderChat(); scrollEnd();
@@ -874,19 +908,23 @@ async function turn(text, viaVoz, voice) {
   busy = true; renderChat(); scrollEnd();
   let lines = [], msg = null;
   try {
-    const m = await askAI(promptTurn(text, viaVoz, voice));
+    const m = await askAI(promptTurn(text, viaVoz, voice, spokenPt));
+    if (spokenPt) { m.erros = []; m.corrigida = ""; }
     msg = { who: "prof", ...m }; chat.push(msg);
     if (m.fr) pendingQ = m.fr;
+    const brLang = (t) => S.lang === "pt" ? PT(t) : t;
+    const expl = m.explicacao && (S.lang !== "fr" || spokenPt) ? PT(m.explicacao) : "";
+    const ask = [m.fr, S.lang === "pt" ? PT(m.pt) : ""];
     if (m.erros.length) {
       patience(-Math.min(20, 6 + m.erros.length * 4));
       addErrors(m.erros);
-      lines = [m.bronca];
+      lines = [brLang(m.bronca), expl];
       if (m.corrigida) {
-        lines.push("On dit : " + m.corrigida);
-        if (voice) { lines.push("Répète !"); startRepeat(m.corrigida); }
-        else lines.push(m.fr);
-      } else lines.push(m.fr);
-    } else { patience(+5); lines = [m.bronca, m.fr]; }
+        lines.push(S.lang === "pt" ? PT("O certo é:") : "On dit :", m.corrigida);
+        if (voice) { lines.push(S.lang === "pt" ? PT("Repita!") : "Répète !"); startRepeat(m.corrigida); }
+        else lines.push(...ask);
+      } else lines.push(...ask);
+    } else { if (!spokenPt) patience(+5); lines = [spokenPt ? "" : brLang(m.bronca), expl, ...ask]; }
   } catch (e) { const t = aiErrorText(e); chat.push({ who: "sys", text: t }); msg = { who: "sys", text: t }; lines = null; }
   busy = false; saveChat(); renderChat(); scrollEnd();
   return { lines, msg };
@@ -903,14 +941,22 @@ async function sendChat() {
   const text = inp.value.trim();
   if (!text || busy) return;
   const viaVoz = inp.dataset.voz === "1";
-  inp.value = ""; delete inp.dataset.voz;
+  const spokenPt = viaVoz && inp.dataset.lang === "pt";
+  inp.value = ""; delete inp.dataset.voz; delete inp.dataset.lang;
   Voice.stop();
-  const { lines } = await turn(text, viaVoz, false);
+  const { lines } = await turn(text, viaVoz, false, spokenPt);
   if (lines) Voice.say(lines);
 }
 $("#chatForm").addEventListener("submit", (e) => { e.preventDefault(); sendChat(); });
 $("#chatIn").addEventListener("input", (e) => { if (!Mic.cur) delete e.target.dataset.voz; });
 $("#chatMic").innerHTML = MIC_SVG;
+function setMicLang(l) {
+  micLang = l;
+  ["#chatLang"].forEach((id) => { const b = $(id); b.textContent = l === "pt" ? "PT" : "FR"; b.setAttribute("aria-pressed", String(l === "pt")); });
+  const c = $("#cMicLang"); c.setAttribute("aria-pressed", String(l === "pt")); c.firstElementChild.innerHTML = `<b style="font:700 15px var(--f-display)">${l === "pt" ? "PT" : "FR"}</b>`; c.lastElementChild.textContent = l === "pt" ? "Eu falo PT" : "Eu falo FR";
+  $("#chatIn").placeholder = l === "pt" ? "Pergunte em português…" : repeatTarget ? "Répète la phrase correcte…" : "Réponds en français…";
+}
+$("#chatLang").addEventListener("click", () => { if (Mic.cur) Mic.finish(); setMicLang(micLang === "pt" ? "fr" : "pt"); });
 $("#chatMic").addEventListener("click", () => Mic.toggle($("#chatIn"), $("#chatMic"), sendChat));
 
 /* ---------- AULA POR VOZ (mãos livres) ---------- */
@@ -939,7 +985,7 @@ const Call = {
     Voice.stop();
     Object.assign(this, { on: true, muted: false, paused: false, errors: 0, buf: "", partial: "", gen: this.gen + 1 });
     document.body.classList.add("in-call");
-    $("#call").hidden = false; $("#callTopic").textContent = S.topic;
+    $("#call").hidden = false; $("#callTopic").textContent = S.topic; renderCallLang();
     $("#capProf").textContent = ""; $("#capMe").textContent = ""; $("#capPt").hidden = true; $("#callFix").hidden = true; $("#callResume").hidden = true;
     $("#cMute").setAttribute("aria-pressed", "false");
     $("#patBar2").style.width = S.patience + "%";
@@ -952,7 +998,7 @@ const Call = {
     $("#callForm").hidden = true;
     if (CAP.dict && !dictBlocked) {
       this.engine = "dict";
-      CAP.dict.start({ language: "fr" }).catch((e) => this.engineFail(e && e.code));
+      CAP.dict.start({ language: micLang === "pt" ? "pt-BR" : "fr" }).catch((e) => this.engineFail(e && e.code));
       return;
     }
     if (SR) { this.engine = "sr"; this.startSR(); return; }
@@ -960,7 +1006,7 @@ const Call = {
   },
   noMic() { this.engine = null; $("#callForm").hidden = false; },
   startSR() {
-    const r = new SR(); r.lang = "fr-FR"; r.interimResults = true; r.continuous = true;
+    const r = new SR(); r.lang = micLang === "pt" ? "pt-BR" : "fr-FR"; r.interimResults = true; r.continuous = true;
     r.onresult = (ev) => {
       let interim = "";
       for (let i = ev.resultIndex; i < ev.results.length; i++) { const res = ev.results[i]; if (res.isFinal) this.onFinal(res[0].transcript); else interim += res[0].transcript; }
@@ -990,15 +1036,25 @@ const Call = {
   resumeMic() { // toque no botão
     if (!this.on) return;
     this.paused = false; $("#callResume").hidden = true;
-    if (this.engine === "dict") CAP.dict.start({ language: "fr" }).catch((e) => this.engineFail(e && e.code));
+    if (this.engine === "dict") CAP.dict.start({ language: micLang === "pt" ? "pt-BR" : "fr" }).catch((e) => this.engineFail(e && e.code));
     else if (this.engine === "sr") this.startSR();
     if (this.phase === "listening") this.listen(); else this.setPhase(this.phase);
+  },
+  switchMicLang() { // toque no botão "Eu falo": reinicia o microfone no outro idioma
+    setMicLang(micLang === "pt" ? "fr" : "pt");
+    if (!this.on) return;
+    this.buf = ""; this.partial = ""; clearTimeout(this.silT); $("#capMe").textContent = "";
+    if (this.engine === "dict" && !this.paused) {
+      try { CAP.dict.stop(); } catch {}
+      CAP.dict.start({ language: micLang === "pt" ? "pt-BR" : "fr" }).catch((e) => { if (e && e.code === "unavailable" && micLang === "pt") { toast("Ditado em português indisponível aqui."); setMicLang("fr"); CAP.dict.start({ language: "fr" }).catch((er) => this.engineFail(er && er.code)); } else this.engineFail(e && e.code); });
+    } else if (this.engine === "sr" && this.rec) { const r = this.rec; this.rec = null; r.onend = null; try { r.abort(); } catch {} this.startSR(); }
+    this.setPhase(this.phase);
   },
   setPhase(p) {
     this.phase = p;
     const shown = p === "listening" && this.paused ? "paused" : p === "listening" && this.muted ? "muted" : p;
     $("#call").dataset.phase = shown === "listening" ? "listening" : p;
-    $("#callState").textContent = this.engine === null && p === "listening" ? "Sua vez: digite em francês" : PHASE_TXT[shown] || "";
+    $("#callState").textContent = this.engine === null && p === "listening" ? "Sua vez: digite (microfone indisponível aqui)" : shown === "listening" && micLang === "pt" ? "Sua vez: pergunte em português" : PHASE_TXT[shown] || "";
     $("#think").hidden = p !== "thinking";
     AV.state = p === "listening" ? "listening" : p === "thinking" ? "thinking" : "idle";
     $("#cSkip").disabled = p !== "speaking";
@@ -1050,12 +1106,12 @@ const Call = {
     clearTimeout(this.silT);
     this.buf = ""; this.partial = "";
     $("#capMe").textContent = text;
-    const cmd = voiceCmd(text);
+    const cmd = micLang === "pt" ? null : voiceCmd(text);
     if (cmd) return this.command(cmd);
     this.setPhase("thinking");
     $("#capPt").hidden = true;
     const g = this.gen;
-    const { lines, msg } = await turn(text, this.engine !== null, true);
+    const { lines, msg } = await turn(text, this.engine !== null, true, this.engine !== null && micLang === "pt");
     if (!this.on || g !== this.gen) return;
     this.showFix(msg);
     if (!lines) { this.caption({ text: aiErrorText({}), lang: "pt" }); this.listen(); return; }
@@ -1064,10 +1120,12 @@ const Call = {
   },
   showFix(m) {
     const box = $("#callFix");
+    if (m && m.explicacao && (!m.erros || !m.erros.length) && (S.lang !== "fr" || chat.length > 1 && chat[chat.length - 2].pt)) { box.hidden = false; box.innerHTML = `<div class="call-expl">${esc(m.explicacao)}</div>`; return; }
     if (!m || !m.erros || !m.erros.length) { box.hidden = true; return; }
     box.hidden = false;
     box.innerHTML = m.erros.slice(0, 3).map((e) => `<div><s>${esc(e.errado)}</s> → <span class="right">${esc(e.certo)}</span> <span class="why">· ${esc(e.porque)}</span></div>`).join("")
-      + (m.corrigida ? `<div><span class="why">Repita:</span> <b>${esc(m.corrigida)}</b></div>` : "");
+      + (m.corrigida ? `<div><span class="why">Repita:</span> <b>${esc(m.corrigida)}</b></div>` : "")
+      + (m.explicacao && S.lang !== "fr" ? `<div class="call-expl">${esc(m.explicacao)}</div>` : "");
   },
   lastProf() { for (let i = chat.length - 1; i >= 0; i--) if (chat[i].who === "prof") return chat[i]; return null; },
   async command(c) {
@@ -1085,7 +1143,7 @@ const Call = {
     }
     if (c === "topic") {
       const i = TOPICS.indexOf(S.topic); S.topic = TOPICS[(i + 1) % TOPICS.length]; saveS(); renderTopics();
-      $("#callTopic").textContent = S.topic; $("#callFix").hidden = true;
+      $("#callTopic").textContent = S.topic; renderCallLang(); $("#callFix").hidden = true;
       this.setPhase("thinking");
       const g = this.gen;
       const lines = await opening(true);
@@ -1145,6 +1203,9 @@ $("#cRepeat").addEventListener("click", () => { if (Call.phase !== "thinking") C
 $("#cSlow").addEventListener("click", () => { if (Call.phase !== "thinking") Call.command("slow"); });
 $("#cPt").addEventListener("click", () => { if (Call.phase !== "thinking") Call.command("translate"); });
 $("#callResume").addEventListener("click", () => Call.resumeMic());
+$("#cMicLang").addEventListener("click", () => Call.switchMicLang());
+function renderCallLang() { $("#callLang").textContent = "Ele fala: " + { fr: "só francês", mix: "francês + PT", pt: "mais português" }[S.lang] + " ▸"; }
+$("#callLang").addEventListener("click", () => { const i = LANGS.findIndex((l) => l[0] === S.lang); S.lang = LANGS[(i + 1) % LANGS.length][0]; saveS(); renderCallLang(); renderSettings(); toast("Na próxima fala: " + LANGS.find((l) => l[0] === S.lang)[1]); });
 $("#callForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const t = $("#callIn").value.trim();
@@ -1240,7 +1301,7 @@ function checkCard(answer, viaVoz, idk) {
   boxes[c.id] = b; store.set("boxes", boxes);
   session.answered = { ok: g.ok, answer, react: rx };
   renderReview();
-  Voice.say([rx[0], g.ok ? "" : c.a[0]]);
+  Voice.say([rline(rx), g.ok ? "" : c.a[0]]);
 }
 
 /* ---------- DITADO ---------- */
@@ -1269,7 +1330,7 @@ $("#dicNew").onclick = () => { newDictee(); Voice.say([dic]); };
 $("#dicShow").onclick = () => { const o = $("#dicOut"); o.innerHTML = `<p class="pen" lang="fr">${esc(dic)}</p>`; setTimeout(() => { if (o.querySelector(".pen")) o.innerHTML = ""; }, 4000); };
 $("#dicCheck").onclick = () => {
   const u = $("#dicIn").value.trim();
-  if (!u) { const r = react("idk"); $("#dicOut").innerHTML = `<div class="result bad"><div class="pen">${esc(r[0])}</div><div class="small">${esc(r[1])}</div><div>Frase: <b lang="fr">${esc(dic)}</b></div></div>`; patience(-5); Voice.say([r[0], dic]); return; }
+  if (!u) { const r = react("idk"); $("#dicOut").innerHTML = `<div class="result bad"><div class="pen">${esc(r[0])}</div><div class="small">${esc(r[1])}</div><div>Frase: <b lang="fr">${esc(dic)}</b></div></div>`; patience(-5); Voice.say([rline(r), dic]); return; }
   const exact = norm(u) === norm(dic);
   const d = diffHtml(u, dic);
   const pct = Math.round(d.score * 100);
@@ -1282,13 +1343,15 @@ $("#dicCheck").onclick = () => {
     <div class="small">Vermelho riscado: palavra errada. Sublinhado pontilhado: palavra que faltou.</div>
     <div class="row"><button class="btn" id="dicNext" type="button">Próxima frase</button></div></div>`;
   $("#dicNext").onclick = () => { newDictee(); Voice.say([dic]); };
-  Voice.say([r[0]]);
+  Voice.say([rline(r)]);
 };
 
 /* ---------- AJUSTES ---------- */
 function renderSettings() {
   $("#levels").innerHTML = LEVELS.map((l) => `<button class="chip" type="button" aria-pressed="${l === S.level}" data-l="${l}">${l}</button>`).join("");
   $("#moods").innerHTML = MOODS.map(([n, name]) => `<button class="chip" type="button" aria-pressed="${n === S.intensity}" data-m="${n}">${esc(name)}</button>`).join("");
+  $("#langs").innerHTML = LANGS.map(([k, name]) => `<button class="chip" type="button" aria-pressed="${k === S.lang}" data-lg="${k}">${esc(name)}</button>`).join("");
+  $("#langDesc").textContent = LANGS.find((l) => l[0] === S.lang)[2];
   $("#moodDesc").textContent = MOODS.find((m) => m[0] === S.intensity)[2];
   $("#rate").value = S.rate; $("#rateTxt").textContent = S.rate.toFixed(2) + "×";
   $("#pause").value = S.pause; $("#pauseTxt").textContent = S.pause.toFixed(1) + " s";
@@ -1303,8 +1366,10 @@ function renderStatus() {
   const noVoice = !Voice.available();
   $("#dicNoVoice").hidden = !noVoice; $("#dicShow").hidden = !noVoice;
   document.querySelectorAll(".mic").forEach((b) => { b.style.opacity = Mic.available() ? "" : ".45"; });
+  if (CAP.ready && !Mic.available()) $("#micHint").innerHTML = "<b>Microfone indisponível nesta tela.</b> O Safari, o Firefox e os apps de celular do Claude não oferecem o microfone para páginas. Abra este link no Chrome ou no app do Claude para computador. Aqui você pode digitar.";
 }
 $("#levels").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (!b) return; S.level = b.dataset.l; saveS(); renderSettings(); newDictee(); });
+$("#langs").addEventListener("click", (e) => { const b = e.target.closest("[data-lg]"); if (!b) return; S.lang = b.dataset.lg; saveS(); renderSettings(); });
 $("#moods").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; S.intensity = +b.dataset.m; saveS(); renderSettings(); });
 $("#rate").addEventListener("input", (e) => { S.rate = +e.target.value; saveS(); $("#rateTxt").textContent = S.rate.toFixed(2) + "×"; });
 $("#pause").addEventListener("input", (e) => { S.pause = +e.target.value; saveS(); $("#pauseTxt").textContent = S.pause.toFixed(1) + " s"; });
