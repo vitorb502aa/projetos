@@ -1,0 +1,837 @@
+<title>Monsieur Grognon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: um caderno escolar francês (papel Seyès com margem vermelha). O professor corrige com caneta vermelha. Coluna única, abas no topo. */
+:root {
+  --paper: #fbfbfe;
+  --rule: #e3e5f6;
+  --rule-strong: #bfc4ea;
+  --margin: #e3575a;
+  --ink: #1f2a5c;
+  --muted: #5d6488;
+  --red: #c4232a;
+  --red-soft: #fde8e8;
+  --ok: #17784b;
+  --ok-soft: #e2f4ea;
+  --card: #ffffff;
+  --line: #d6d9ef;
+  --shadow: 0 1px 0 #d6d9ef, 0 8px 24px -16px rgba(31, 42, 92, .35);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-pen: "Caveat", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121731; --rule: #1b2245; --rule-strong: #29336a; --margin: #a8414a;
+    --ink: #e4e7ff; --muted: #9aa1c7; --red: #ff7272; --red-soft: #3a1c2a;
+    --ok: #5fd39a; --ok-soft: #15322a; --card: #1a2146; --line: #2b3466;
+    --shadow: 0 1px 0 #2b3466, 0 8px 24px -16px rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121731; --rule: #1b2245; --rule-strong: #29336a; --margin: #a8414a;
+  --ink: #e4e7ff; --muted: #9aa1c7; --red: #ff7272; --red-soft: #3a1c2a;
+  --ok: #5fd39a; --ok-soft: #15322a; --card: #1a2146; --line: #2b3466;
+  --shadow: 0 1px 0 #2b3466, 0 8px 24px -16px rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0; color: var(--ink); font: 16px/1.5 var(--f-body);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent calc(max(16px, env(safe-area-inset-left, 0px)) + 30px), var(--margin) calc(max(16px, env(safe-area-inset-left, 0px)) + 30px), var(--margin) calc(max(16px, env(safe-area-inset-left, 0px)) + 32px), transparent calc(max(16px, env(safe-area-inset-left, 0px)) + 32px)),
+    repeating-linear-gradient(0deg, var(--rule-strong) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(0deg, var(--rule) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 32px);
+  background-attachment: local;
+}
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 18px 64px;
+  padding-inline-start: calc(max(16px, env(safe-area-inset-left, 0px)) + 44px);
+}
+@media (min-width: 900px) { .wrap { padding-inline-start: max(16px, env(safe-area-inset-left, 0px)); } body { background-position: calc(50% - 400px) 0, 0 0, 0 0, 0 0; } }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--margin); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* Cabeçalho */
+.head { display: flex; align-items: center; gap: 14px; }
+.avatar { width: 76px; height: 76px; flex: none; }
+.avatar .brow { transition: transform .35s ease; transform-box: fill-box; transform-origin: center; }
+.mood-calm .brow.l { transform: rotate(-4deg); } .mood-calm .brow.r { transform: rotate(4deg); }
+.mood-angry .brow.l { transform: rotate(18deg) translateY(3px); } .mood-angry .brow.r { transform: rotate(-18deg) translateY(3px); }
+.mood-furious .brow.l { transform: rotate(28deg) translateY(5px); } .mood-furious .brow.r { transform: rotate(-28deg) translateY(5px); }
+.mood-furious .face { fill: #f2a08f; }
+.avatar .mouth { transition: d .3s; }
+.mood-furious .prof-svg { animation: shake .4s 2; }
+@keyframes shake { 25% { transform: translateX(-3px) rotate(-2deg); } 75% { transform: translateX(3px) rotate(2deg); } }
+.head h1 { font: 800 clamp(1.5rem, 4.6vw, 2.1rem)/1 var(--f-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.head p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+.patience { margin-top: 8px; display: flex; align-items: center; gap: 8px; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.bar { flex: 1; max-width: 220px; height: 8px; border-radius: 99px; background: var(--rule-strong); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--red); border-radius: 99px; transition: width .4s; }
+
+/* Abas */
+.tabs { display: flex; gap: 4px; margin: 18px 0 16px; border-bottom: 2px solid var(--ink); overflow-x: auto; }
+.tabs a { padding: 8px 12px 6px; text-decoration: none; color: var(--muted); font: 600 .95rem var(--f-display); border-radius: 8px 8px 0 0; white-space: nowrap; }
+.tabs a[aria-current="page"] { background: var(--ink); color: var(--paper); }
+
+.panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); min-width: 0; }
+.label { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 5px 12px; font-size: .88rem; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn { border: 2px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 8px; padding: 9px 16px; font-weight: 600; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.red { background: var(--red); border-color: var(--red); color: #fff; }
+.btn:disabled { opacity: .5; cursor: default; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.pen { font-family: var(--f-pen); color: var(--red); font-size: 1.45rem; line-height: 1.15; }
+.small { font-size: .85rem; color: var(--muted); }
+
+/* Chat */
+.chat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.msg.prof { justify-self: stretch; }
+.msg { display: grid; gap: 6px; max-width: 92%; }
+.msg.me { justify-self: end; }
+.msg.me .bubble { background: var(--ink); color: var(--paper); border-radius: 14px 14px 4px 14px; padding: 9px 14px; }
+.msg.prof .bubble { background: var(--card); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 10px 14px; box-shadow: var(--shadow); }
+.bubble .fr { font-size: 1.04rem; }
+.bubble .pt { color: var(--muted); font-size: .88rem; border-top: 1px dashed var(--line); margin-top: 6px; padding-top: 6px; }
+.tools { display: flex; gap: 6px; margin-top: 6px; }
+.tool { border: 0; background: transparent; color: var(--muted); font-size: .82rem; padding: 2px 4px; border-radius: 4px; }
+.tool:hover { color: var(--ink); background: var(--rule); }
+.fix { background: var(--red-soft); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+.fix .err { display: grid; gap: 2px; }
+.fix s { color: var(--red); text-decoration-thickness: 2px; }
+.fix .right { color: var(--ok); font-weight: 600; }
+.fix .why { font-size: .88rem; color: var(--muted); }
+.fix .full { font-weight: 600; }
+.typing { display: inline-flex; gap: 4px; padding: 6px 2px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: dot 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 50% { opacity: .2; transform: translateY(-3px); } }
+.composer { position: sticky; bottom: 0; padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--paper) 30%); }
+.composer form { display: flex; gap: 8px; align-items: center; }
+.field { flex: 1; min-width: 0; border: 2px solid var(--ink); background: var(--card); border-radius: 10px; padding: 10px 12px; }
+.mic { width: 48px; height: 48px; flex: none; border-radius: 50%; border: 2px solid var(--red); background: var(--card); color: var(--red); display: grid; place-items: center; }
+.mic svg { width: 22px; height: 22px; }
+.mic.rec { background: var(--red); color: #fff; animation: pulse 1.2s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--red) 25%, transparent); } }
+.repeat-banner { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--red-soft); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: .9rem; }
+
+/* Revisão */
+.flash { display: grid; gap: 12px; text-align: center; padding: 22px 16px; }
+.flash .q { font: 600 clamp(1.25rem, 4vw, 1.6rem)/1.25 var(--f-display); text-wrap: balance; }
+.flash .kind { justify-self: center; }
+.result { border-radius: 10px; padding: 12px; display: grid; gap: 6px; text-align: left; }
+.result.bad { background: var(--red-soft); }
+.result.good { background: var(--ok-soft); }
+.stats { display: flex; gap: 18px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.stats b { font: 800 1.4rem var(--f-display); display: block; }
+.diff span { padding: 0 2px; border-radius: 3px; }
+.diff .x { color: var(--red); text-decoration: line-through; }
+.diff .m { color: var(--red); border-bottom: 2px dotted var(--red); }
+.diff .y { color: var(--ok); }
+
+/* Ajustes */
+.set { display: grid; gap: 8px; }
+.set + .set { border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 4px; }
+input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
+.status li { margin: 2px 0; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; font-size: .9rem; max-width: calc(100% - 32px); z-index: 20; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="head mood-calm" id="head">
+    <svg class="avatar" viewBox="0 0 100 100" aria-hidden="true">
+      <g class="prof-svg">
+        <ellipse cx="50" cy="20" rx="30" ry="9" fill="var(--ink)"/>
+        <circle cx="50" cy="11" r="3.5" fill="var(--ink)"/>
+        <circle class="face" cx="50" cy="55" r="32" fill="#f6c9a8"/>
+        <circle cx="38" cy="50" r="4" fill="#1f2a5c"/>
+        <circle cx="62" cy="50" r="4" fill="#1f2a5c"/>
+        <rect class="brow l" x="28" y="38" width="18" height="5" rx="2.5" fill="#3b2b23"/>
+        <rect class="brow r" x="54" y="38" width="18" height="5" rx="2.5" fill="#3b2b23"/>
+        <path d="M30 66 Q40 58 50 64 Q60 58 70 66 Q60 70 50 67 Q40 70 30 66Z" fill="#3b2b23"/>
+        <path class="mouth" id="mouth" d="M41 76 Q50 72 59 76" stroke="#7a2b26" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div style="min-width:0">
+      <h1>Monsieur Grognon</h1>
+      <p>Professor de francês. Paciente ele não é.</p>
+      <div class="patience"><span>Paciência</span><div class="bar"><i id="patBar"></i></div><span id="patTxt"></span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Seções">
+    <a href="#conversa" data-tab="conversa">Conversa</a>
+    <a href="#revisao" data-tab="revisao">Revisão</a>
+    <a href="#ditado" data-tab="ditado">Ditado</a>
+    <a href="#ajustes" data-tab="ajustes">Ajustes</a>
+  </nav>
+
+  <!-- CONVERSA -->
+  <section class="panel" id="tab-conversa">
+    <div class="card set">
+      <span class="label">Tema da aula</span>
+      <div class="chips" id="topics"></div>
+      <div class="row">
+        <button class="btn" id="startBtn">Começar aula</button>
+        <span class="small" id="aiStatus">Conectando a IA…</span>
+      </div>
+    </div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="composer">
+      <div class="repeat-banner" id="repeatBanner" hidden>
+        <span>Repita a frase certa: <b id="repeatTxt"></b></span>
+        <button class="btn ghost" id="repeatSkip" type="button">Pular</button>
+      </div>
+      <form id="chatForm" autocomplete="off">
+        <button class="mic" id="chatMic" type="button" aria-label="Falar em francês"></button>
+        <input class="field" id="chatIn" placeholder="Réponds en français…" aria-label="Sua resposta em francês">
+        <button class="btn" id="sendBtn" type="submit">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- REVISÃO -->
+  <section class="panel" id="tab-revisao" hidden>
+    <div class="card stats" id="revStats"></div>
+    <div class="card flash" id="flash"></div>
+  </section>
+
+  <!-- DITADO -->
+  <section class="panel" id="tab-ditado" hidden>
+    <div class="card set">
+      <span class="label">Ditado</span>
+      <p style="margin:0">Monsieur Grognon lê uma frase. Você escreve exatamente o que ouviu, com acentos. Ele corrige com caneta vermelha.</p>
+      <div class="row">
+        <button class="btn" id="dicPlay">Ouvir frase</button>
+        <button class="btn ghost" id="dicSlow">Ouvir devagar</button>
+        <button class="btn ghost" id="dicNew">Outra frase</button>
+      </div>
+      <p class="small" id="dicNoVoice" hidden>Este navegador não tem voz. Toque em “Mostrar frase” para ver a frase por 4 segundos.</p>
+    </div>
+    <div class="card set">
+      <label class="label" for="dicIn">O que você ouviu</label>
+      <textarea class="field" id="dicIn" rows="2" placeholder="Écris la phrase ici…"></textarea>
+      <div class="row">
+        <button class="btn red" id="dicCheck">Corrigir</button>
+        <button class="btn ghost" id="dicShow" hidden>Mostrar frase</button>
+      </div>
+      <div id="dicOut"></div>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="panel" id="tab-ajustes" hidden>
+    <div class="card">
+      <div class="set">
+        <span class="label">Seu nível</span>
+        <div class="chips" id="levels"></div>
+      </div>
+      <div class="set">
+        <span class="label">Temperamento do professor</span>
+        <div class="chips" id="moods"></div>
+        <span class="small" id="moodDesc"></span>
+      </div>
+      <div class="set">
+        <label class="label" for="rate">Velocidade da voz: <span id="rateTxt"></span></label>
+        <input type="range" id="rate" min="0.7" max="1.3" step="0.05">
+        <div class="row">
+          <label class="row" style="gap:6px"><input type="checkbox" id="voiceOn"> Professor fala em voz alta</label>
+          <button class="btn ghost" id="testVoice">Testar voz</button>
+        </div>
+      </div>
+      <div class="set">
+        <span class="label">O que está funcionando aqui</span>
+        <ul class="status small" id="capList"></ul>
+      </div>
+      <div class="set">
+        <span class="label">Progresso</span>
+        <div class="row">
+          <button class="btn ghost" id="resetBtn">Apagar progresso</button>
+          <span class="small" id="resetHint"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+"use strict";
+/* ---------- utilidades ---------- */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const DAY = 86400000;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("grognon:" + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("grognon:" + k, JSON.stringify(v)); } catch {} },
+};
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 3800); }
+const MIC_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+
+/* ---------- estado ---------- */
+const S = Object.assign({ level: "A2", intensity: 2, rate: 1, voiceOn: true, patience: 60, topic: "Apresentação" }, store.get("settings", {}));
+function saveS() { store.set("settings", S); }
+let chat = store.get("chat", []);
+let errs = store.get("errs", []);
+let boxes = store.get("boxes", {});
+
+/* ---------- conteúdo ---------- */
+const TOPICS = ["Apresentação", "No café em Paris", "Viagem", "Rotina", "Trabalho", "Restaurante", "Fim de semana", "Conversa livre"];
+const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+const MOODS = [
+  [1, "Rabugento", "Seco e impaciente. Corrige com poucas palavras."],
+  [2, "Furioso", "Sarcástico, dramático, revira os olhos a cada erro."],
+  [3, "Sargento", "Grita, faz teatro, ameaça abrir uma padaria. Exagerado."],
+];
+const VOCAB = [
+  ["olá / bom dia", ["bonjour"]], ["obrigado", ["merci"]], ["por favor (formal)", ["s'il vous plaît"]],
+  ["com licença / desculpe", ["excusez-moi", "pardon"]], ["eu não entendo", ["je ne comprends pas"]],
+  ["quanto custa?", ["combien ça coûte", "ça coûte combien", "c'est combien"]], ["onde fica o banheiro?", ["où sont les toilettes"]],
+  ["eu gostaria de um café", ["je voudrais un café"]], ["a conta, por favor", ["l'addition s'il vous plaît"]],
+  ["eu sou brasileiro(a)", ["je suis brésilien", "je suis brésilienne"]], ["eu moro em São Paulo", ["j'habite à são paulo"]],
+  ["eu tenho trinta anos", ["j'ai trente ans"]], ["estou cansado(a)", ["je suis fatigué", "je suis fatiguée"]],
+  ["está chovendo", ["il pleut"]], ["está frio", ["il fait froid"]], ["ontem eu fui ao cinema", ["hier je suis allé au cinéma", "hier je suis allée au cinéma"]],
+  ["amanhã eu vou trabalhar", ["demain je vais travailler"]], ["eu preciso de ajuda", ["j'ai besoin d'aide"]],
+  ["o trem está atrasado", ["le train est en retard"]], ["que horas são?", ["quelle heure est-il", "il est quelle heure"]],
+  ["eu adoro ler", ["j'adore lire"]], ["você fala inglês? (formal)", ["parlez-vous anglais", "vous parlez anglais", "est-ce que vous parlez anglais"]],
+  ["eu aprendo francês", ["j'apprends le français"]], ["a estação de trem", ["la gare"]], ["a biblioteca", ["la bibliothèque"]],
+  ["o café da manhã", ["le petit-déjeuner", "le petit déjeuner"]], ["o almoço", ["le déjeuner"]], ["o jantar", ["le dîner"]],
+  ["a semana que vem", ["la semaine prochaine"]], ["eu estou com fome", ["j'ai faim"]], ["eu estou com sede", ["j'ai soif"]],
+  ["estou com pressa", ["je suis pressé", "je suis pressée"]], ["não se preocupe (informal)", ["ne t'inquiète pas", "t'inquiète pas"]],
+  ["claro / com certeza", ["bien sûr"]], ["eu acho que sim", ["je pense que oui", "je crois que oui"]],
+  ["eu me levanto às sete horas", ["je me lève à sept heures"]], ["nós vamos à praia", ["nous allons à la plage", "on va à la plage"]],
+  ["eles não sabem", ["ils ne savent pas"]], ["eu nunca fui a Paris", ["je ne suis jamais allé à paris", "je ne suis jamais allée à paris"]],
+  ["se eu tivesse dinheiro, eu viajaria", ["si j'avais de l'argent je voyagerais"]], ["é preciso que você venha (informal)", ["il faut que tu viennes"]],
+  ["sinto sua falta (informal)", ["tu me manques"]], ["ainda não", ["pas encore"]], ["o dia todo", ["toute la journée"]],
+  ["a gente se vê amanhã", ["on se voit demain", "à demain"]], ["onde você mora? (informal)", ["où est-ce que tu habites", "où habites-tu", "tu habites où"]],
+  ["minha irmã é mais velha que eu", ["ma sœur est plus âgée que moi"]], ["eu trabalho como engenheiro", ["je travaille comme ingénieur"]],
+  ["vamos lá! / vamos!", ["allons-y", "on y va"]], ["tanto faz", ["ça m'est égal", "peu importe"]],
+];
+const DICTEES = {
+  A1: ["Je m'appelle Paul et j'habite à Lyon.", "Il fait beau aujourd'hui.", "Nous avons deux enfants.", "Elle aime le chocolat noir.", "Le magasin ouvre à neuf heures.", "Je bois un café tous les matins.", "Mon frère est très grand.", "Où est la gare, s'il vous plaît ?"],
+  A2: ["Hier soir, nous sommes allés au restaurant.", "Je n'ai pas encore fini mes devoirs.", "Elle s'est levée très tôt ce matin.", "Quand j'étais petit, j'habitais à la campagne.", "Tu peux me passer le sel ?", "Ils vont partir en vacances la semaine prochaine.", "J'ai acheté une robe pour ma sœur.", "Il pleuvait quand je suis sorti."],
+  B1: ["Si j'avais plus de temps, j'apprendrais le piano.", "Il faut que tu fasses attention à l'orthographe.", "Je pense qu'il viendra demain, mais je n'en suis pas sûr.", "Les enfants que nous avons rencontrés étaient adorables.", "Bien qu'il soit fatigué, il continue à travailler.", "C'est le livre dont je t'ai parlé.", "Elle m'a demandé si je voulais l'accompagner.", "Nous nous sommes promenés le long de la Seine."],
+  B2: ["Il aurait fallu prévenir les voisins avant de commencer les travaux.", "Quoi qu'il arrive, je ne changerai pas d'avis.", "Les lettres qu'il m'a envoyées sont restées sans réponse.", "À peine était-il arrivé qu'il fallait déjà repartir.", "Je doute qu'elle ait compris l'enjeu de la réunion.", "Pour peu qu'on s'y prenne à l'avance, tout se passera bien."],
+};
+DICTEES.C1 = DICTEES.B2;
+const REACT = {
+  wrong: {
+    1: [["Non. Faux. Recommence.", "Não. Errado. De novo."], ["Ce n'est pas ça du tout.", "Não é nada disso."], ["Tu n'as pas écouté, hein ?", "Você não prestou atenção, né?"], ["Mauvais. Concentre-toi.", "Ruim. Concentre-se."]],
+    2: [["Mon Dieu… Mes oreilles saignent.", "Meu Deus… Meus ouvidos estão sangrando."], ["C'est une blague ? Dis-moi que c'est une blague.", "É piada? Diga que é piada."], ["Même mon chat parle mieux français que ça.", "Até meu gato fala francês melhor que isso."], ["Quelle horreur. Et cette fois, tu réfléchis.", "Que horror. E dessa vez, pense."]],
+    3: [["C'est une catastrophe nationale ! Victor Hugo se retourne dans sa tombe !", "É uma catástrofe nacional! Victor Hugo está se revirando no túmulo!"], ["Arrête tout ! Tu massacres la langue de Molière !", "Pare tudo! Você está massacrando a língua de Molière!"], ["Je démissionne. Je vais ouvrir une boulangerie !", "Eu me demito. Vou abrir uma padaria!"], ["Même Google Traduction a honte de toi !", "Até o Google Tradutor tem vergonha de você!"]],
+  },
+  right: {
+    1: [["Correct. Suivant.", "Correto. Próximo."], ["Bon. C'est juste.", "Bom. Está certo."]],
+    2: [["Pas mal… pour une fois.", "Nada mal… pra variar."], ["Enfin ! J'ai failli attendre.", "Finalmente! Quase morri esperando."]],
+    3: [["Un miracle ! Appelez la presse !", "Um milagre! Chamem a imprensa!"], ["Ne prends pas la grosse tête. C'était facile.", "Não fique se achando. Era fácil."]],
+  },
+  idk: [["Tu ne sais pas ? Alors écoute bien, je ne répéterai pas.", "Não sabe? Então escute bem, não vou repetir."], ["Rien ? Le vide total ? Magnifique.", "Nada? O vazio total? Magnífico."]],
+  accent: [["Presque. Les accents, ce n'est pas de la décoration !", "Quase. Acento não é enfeite!"]],
+};
+
+/* ---------- capacidades (IA, voz, microfone) ---------- */
+const CAP = { sample: null, tts: null, dict: null, ready: false };
+let ttsBlocked = false, dictBlocked = false;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+async function initCaps() {
+  if (window.claude && typeof window.claude.use === "function") {
+    const [s, t, d] = await Promise.all(["sample", "tts", "dictation"].map((n) => window.claude.use(n).catch(() => null)));
+    CAP.sample = s; CAP.tts = t; CAP.dict = d;
+    if (d) wireDictation(d);
+  }
+  CAP.ready = true;
+  renderStatus();
+}
+
+/* ---------- voz ---------- */
+let frVoiceCache = null;
+function frVoice() {
+  if (frVoiceCache) return frVoiceCache;
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  frVoiceCache = vs.find((v) => /^fr(-|_)FR/i.test(v.lang) && /google|thomas|daniel|male|homme/i.test(v.name)) || vs.find((v) => /^fr/i.test(v.lang)) || null;
+  return frVoiceCache;
+}
+const Voice = {
+  hasClaude() { return !!(CAP.tts && !ttsBlocked); },
+  hasBrowser() { return "speechSynthesis" in window && !!frVoice(); },
+  available() { return this.hasClaude() || "speechSynthesis" in window; },
+  async say(lines, slow) {
+    if (!S.voiceOn) return;
+    lines = lines.filter((x) => x && String(x).trim()).map((x) => String(x).slice(0, 1800));
+    if (!lines.length) return;
+    const rate = Math.max(0.7, Math.min(1.5, (slow ? 0.72 : 1) * S.rate));
+    if (this.hasClaude()) {
+      try { await CAP.tts.speak(lines.map((text) => ({ text, language: "fr" })), { rate, voice: "rounded" }); return; }
+      catch (e) {
+        const c = e && e.code;
+        if (c === "not_granted") { ttsBlocked = true; renderStatus(); toast("A voz foi desligada nas permissões desta página."); return; }
+        if (c !== "unavailable") return;
+        ttsBlocked = true; renderStatus();
+      }
+    }
+    if ("speechSynthesis" in window) {
+      speechSynthesis.cancel();
+      const v = frVoice();
+      lines.forEach((text) => { const u = new SpeechSynthesisUtterance(text); u.lang = "fr-FR"; if (v) u.voice = v; u.rate = rate; speechSynthesis.speak(u); });
+    }
+  },
+  stop() { try { CAP.tts && CAP.tts.stop(); } catch {} try { window.speechSynthesis && speechSynthesis.cancel(); } catch {} },
+};
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { frVoiceCache = null; renderStatus(); };
+
+/* ---------- microfone ---------- */
+const Mic = {
+  cur: null, rec: null,
+  available() { return !!(CAP.dict && !dictBlocked) || !!SR; },
+  toggle(input, btn, onDone) {
+    if (this.cur) { this.finish(); return; }
+    if (!this.available()) { toast("Microfone indisponível aqui. Digite a resposta."); return; }
+    this.cur = { input, btn, onDone, base: input.value.trim(), fin: "" };
+    btn.classList.add("rec");
+    input.dataset.voz = "1";
+    if (CAP.dict && !dictBlocked) {
+      CAP.dict.start({ language: "fr" }).catch((e) => {
+        const c = e && e.code;
+        if (c === "unavailable" || c === "not_granted") { dictBlocked = true; renderStatus(); toast(c === "not_granted" ? "Microfone recusado. Você pode digitar." : "Ditado em francês indisponível nesta conta."); }
+        else if (c === "dismissed") toast("Permita o microfone para falar com o professor.");
+        else if (c !== "stopped") toast("O microfone falhou. Tente de novo.");
+        this.reset();
+      });
+      return;
+    }
+    const r = new SR(); r.lang = "fr-FR"; r.interimResults = true; r.continuous = true;
+    r.onresult = (ev) => {
+      if (!this.cur) return;
+      let interim = "";
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const res = ev.results[i];
+        if (res.isFinal) this.cur.fin += res[0].transcript + " "; else interim += res[0].transcript;
+      }
+      this.show(interim);
+    };
+    r.onerror = (ev) => { if (ev.error === "not-allowed") toast("Microfone bloqueado neste navegador."); };
+    r.onend = () => this.done();
+    this.rec = r;
+    try { r.start(); } catch { this.reset(); }
+  },
+  show(partial) { const c = this.cur; if (!c) return; c.input.value = [c.base, c.fin.trim(), partial].filter(Boolean).join(" "); },
+  finish() { if (CAP.dict && !dictBlocked && CAP.dict.active()) CAP.dict.stop(); else if (this.rec) this.rec.stop(); else this.done(); },
+  done() { const c = this.cur; this.reset(); if (c && c.input.value.trim() && c.onDone) c.onDone(); },
+  reset() { if (this.cur) this.cur.btn.classList.remove("rec"); this.cur = null; this.rec = null; },
+};
+function wireDictation(d) {
+  d.onPartial(({ text }) => Mic.show(text));
+  d.onFinal(({ text }) => { if (Mic.cur) { Mic.cur.fin += text; Mic.show(""); } });
+  d.onState(({ state, reason }) => {
+    if (state !== "idle" || !Mic.cur) return;
+    if (reason === "stopped" || reason === "viewer_stopped") Mic.done();
+    else { if (reason === "unavailable" || reason === "not_granted") { dictBlocked = true; renderStatus(); } Mic.reset(); }
+  });
+}
+
+/* ---------- comparação de respostas ---------- */
+function norm(s) { return String(s).toLowerCase().replace(/[’`´]/g, "'").replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[.,!?;:«»"()\-–—]/g, " ").replace(/\s*'\s*/g, "'").replace(/\s+/g, " ").trim(); }
+function noAcc(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+function lev(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[n];
+}
+const sim = (a, b) => { const x = norm(a), y = norm(b); return 1 - lev(x, y) / Math.max(x.length, y.length, 1); };
+const simLoose = (a, b) => { const x = noAcc(norm(a)), y = noAcc(norm(b)); return 1 - lev(x, y) / Math.max(x.length, y.length, 1); };
+function grade(answer, options, viaVoz) {
+  let best = { strict: 0, loose: 0, target: options[0] };
+  options.forEach((o) => { const st = sim(answer, o), lo = simLoose(answer, o); if (lo > best.loose || (lo === best.loose && st > best.strict)) best = { strict: st, loose: lo, target: o }; });
+  if (best.strict >= 0.97 || (viaVoz && best.loose >= 0.9)) return { ok: true, ...best };
+  if (best.loose >= 0.97) return { ok: false, accent: true, ...best };
+  return { ok: false, close: best.loose >= 0.8, ...best };
+}
+
+/* ---------- paciência e humor ---------- */
+function setMood(m) {
+  const h = $("#head");
+  h.classList.remove("mood-calm", "mood-angry", "mood-furious");
+  void h.offsetWidth;
+  h.classList.add("mood-" + m);
+  $("#mouth").setAttribute("d", m === "calm" ? "M41 76 Q50 72 59 76" : m === "angry" ? "M41 78 Q50 72 59 78" : "M40 80 Q50 68 60 80");
+}
+function patience(delta) {
+  S.patience = Math.max(0, Math.min(100, S.patience + delta)); saveS();
+  $("#patBar").style.width = S.patience + "%";
+  $("#patTxt").textContent = S.patience + "%";
+  if (delta < 0) setMood(S.patience < 30 || S.intensity === 3 ? "furious" : "angry");
+  else if (delta > 0) setMood("calm");
+}
+function react(kind) {
+  const list = kind === "idk" ? REACT.idk : kind === "accent" ? REACT.accent : REACT[kind][S.intensity];
+  return pick(list);
+}
+
+/* ---------- abas ---------- */
+const TABS = ["conversa", "revisao", "ditado", "ajustes"];
+function showTab() {
+  const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "conversa";
+  TABS.forEach((x) => { $("#tab-" + x).hidden = x !== t; });
+  document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (t === "revisao") renderReview();
+  Voice.stop();
+}
+window.addEventListener("hashchange", showTab);
+
+/* ---------- CONVERSA ---------- */
+let busy = false, repeatTarget = null;
+const MAX_CHAT = 40;
+function saveChat() { chat = chat.slice(-MAX_CHAT); store.set("chat", chat); }
+
+function renderTopics() {
+  $("#topics").innerHTML = TOPICS.map((t) => `<button class="chip" type="button" aria-pressed="${t === S.topic}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+}
+$("#topics").addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (!b) return; S.topic = b.dataset.t; saveS(); renderTopics(); });
+
+function profHtml(m, i) {
+  const fix = m.erros && m.erros.length ? `<div class="fix">
+      <span class="pen">${esc(m.bronca)}</span>
+      ${m.erros.map((e) => `<div class="err"><div><s>${esc(e.errado)}</s> → <span class="right">${esc(e.certo)}</span></div><div class="why">${esc(e.porque)}</div></div>`).join("")}
+      ${m.corrigida ? `<div><span class="label">Frase certa</span><div class="full">${esc(m.corrigida)}</div></div>
+      <div class="row"><button class="btn red" type="button" data-repeat="${i}">Repetir a frase certa</button><button class="tool" type="button" data-say-fix="${i}">🔊 Ouvir</button></div>` : ""}
+    </div>` : m.bronca ? `<span class="pen" style="color:var(--ok)">${esc(m.bronca)}</span>` : "";
+  return `<div class="msg prof">
+    ${fix}
+    <div class="bubble"><div class="fr" lang="fr">${esc(m.fr)}</div>
+      <div class="pt" hidden id="pt${i}">${esc(m.pt || "")}${m.bronca_pt ? `<br><i>Bronca: ${esc(m.bronca_pt)}</i>` : ""}</div>
+      <div class="tools"><button class="tool" type="button" data-say="${i}">🔊 Ouvir de novo</button>${m.pt || m.bronca_pt ? `<button class="tool" type="button" data-pt="${i}">Ver em português</button>` : ""}</div>
+    </div></div>`;
+}
+function renderChat() {
+  const intro = !chat.length ? `<div class="msg prof"><div class="bubble"><div class="fr" lang="fr">Bonjour. Je suis Monsieur Grognon. Choisis un thème et clique sur « Commencer ». Et ne me fais pas perdre mon temps.</div>
+    <div class="pt">Bom dia. Sou o Monsieur Grognon. Escolha um tema e clique em “Começar aula”. E não me faça perder tempo. <br><br>Como funciona: ele fala em francês, você responde falando (botão vermelho do microfone) ou digitando. Cada erro leva bronca, correção e vai para a sua Revisão.</div></div></div>` : "";
+  $("#chat").innerHTML = intro + chat.map((m, i) => m.who === "me" ? `<div class="msg me"><div class="bubble" lang="fr">${esc(m.text)}</div></div>` : m.who === "sys" ? `<div class="msg prof"><div class="bubble"><div class="pt" style="border:0;margin:0;padding:0">${esc(m.text)}</div></div></div>` : profHtml(m, i)).join("")
+    + (busy ? `<div class="msg prof"><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div></div>` : "");
+  $("#sendBtn").disabled = busy;
+  $("#startBtn").textContent = chat.length ? "Nova aula" : "Começar aula";
+}
+function scrollEnd() { requestAnimationFrame(() => { const c = $("#chat"); const last = c.lastElementChild; if (last) last.scrollIntoView({ block: "nearest", behavior: "smooth" }); }); }
+
+$("#chat").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.say) { const m = chat[+b.dataset.say]; Voice.say([m.bronca, m.fr]); }
+  if (b.dataset.sayFix) { Voice.say([chat[+b.dataset.sayFix].corrigida]); }
+  if (b.dataset.pt) { const p = $("#pt" + b.dataset.pt); p.hidden = !p.hidden; b.textContent = p.hidden ? "Ver em português" : "Esconder português"; }
+  if (b.dataset.repeat) startRepeat(chat[+b.dataset.repeat].corrigida);
+});
+
+function startRepeat(text) {
+  repeatTarget = text;
+  $("#repeatTxt").textContent = text;
+  $("#repeatBanner").hidden = false;
+  $("#chatIn").placeholder = "Répète la phrase correcte…";
+  Voice.say([text]);
+  $("#chatIn").focus();
+}
+function endRepeat() { repeatTarget = null; $("#repeatBanner").hidden = true; $("#chatIn").placeholder = "Réponds en français…"; }
+$("#repeatSkip").addEventListener("click", () => { endRepeat(); const r = react("wrong"); chat.push({ who: "prof", fr: "Tu abandonnes ? " + r[0], pt: "Desistiu? " + r[1] }); patience(-4); saveChat(); renderChat(); scrollEnd(); });
+
+function persona() {
+  const tone = { 1: "rabugento e seco: frases curtas, impaciente, sem drama", 2: "furioso e sarcástico: dramático, ironias, revira os olhos", 3: "sargento teatral: exagerado, grita (use exclamações), ameaças cômicas como abrir uma padaria ou pedir demissão" }[S.intensity];
+  return `Você é "Monsieur Grognon", professor de francês parisiense que ensina na base da bronca. Temperamento: ${tone}.
+Limites do personagem: a grosseria é sobre O ERRO e o francês do aluno, em tom cômico de professor exigente. Nada de palavrões pesados, preconceito, ataques à aparência, à inteligência de forma cruel, ou ameaças reais.
+Por trás da grosseria, você é um professor excelente: corrige com precisão e explica de forma clara e curta.
+Aluno: brasileiro, nível ${S.level} (CEFR). Tema da aula: ${S.topic}. Use francês adequado ao nível ${S.level} (A1/A2: frases curtas, vocabulário básico, presente e passé composé).`;
+}
+const JSON_SPEC = `Responda SOMENTE com um objeto JSON válido, sem texto fora dele, no formato:
+{"erros":[{"errado":"trecho errado do aluno","certo":"trecho corrigido","porque":"explicação curta em português (1 frase)"}],
+ "bronca":"reação em francês ao que o aluno disse (1 a 2 frases curtas)",
+ "bronca_pt":"tradução da bronca em português",
+ "corrigida":"frase inteira do aluno corrigida, ou \\"\\" se não houve erro",
+ "resposta":"sua continuação da conversa em francês: 1 a 2 frases e termine com UMA pergunta (máximo 35 palavras)",
+ "resposta_pt":"tradução da resposta em português",
+ "nota":0}`;
+
+function history() {
+  return chat.slice(-12).map((m) => m.who === "me" ? `Aluno: ${m.text}` : m.who === "prof" ? `Professor: ${m.fr}` : "").filter(Boolean).join("\n");
+}
+function promptTurn(text, viaVoz) {
+  return `${persona()}
+
+Conversa até agora:
+${history() || "(início)"}
+
+Última fala do aluno (${viaVoz ? "transcrita do microfone: ignore pontuação, maiúsculas e acentos, eles podem faltar por causa da transcrição" : "digitada: corrija também acentos e ortografia"}):
+"""${text}"""
+
+Tarefa: encontre erros de gramática, conjugação, concordância, gênero, artigos, preposições, vocabulário e construções não naturais. Se o aluno respondeu em português ou misturou idiomas, isso é um erro: dê bronca e mostre como dizer em francês. Ignore pontuação e maiúsculas. Não invente erros: se a frase está correta, erros=[].
+Se houver erro: "bronca" é grossa, no seu temperamento. Se não houver erro: "bronca" é um elogio relutante e seco (ex.: "Pas mal… pour une fois.") e "corrigida" é "".
+"nota" de 0 a 10 para a fala do aluno.
+
+${JSON_SPEC}`;
+}
+function promptStart() {
+  return `${persona()}
+
+Comece a aula agora. Em "resposta": apresente-se de forma grossa e impaciente (1 frase) e faça a primeira pergunta sobre o tema "${S.topic}", no nível ${S.level}. Deixe "erros" = [], "bronca" = "", "bronca_pt" = "", "corrigida" = "", "nota" = 0.
+
+${JSON_SPEC}`;
+}
+function clean(r) {
+  const s = (v) => (typeof v === "string" ? v.trim() : "");
+  const erros = Array.isArray(r && r.erros) ? r.erros.filter((e) => e && s(e.errado) && s(e.certo)).slice(0, 6).map((e) => ({ errado: s(e.errado), certo: s(e.certo), porque: s(e.porque) })) : [];
+  return { erros, bronca: s(r && r.bronca), bronca_pt: s(r && r.bronca_pt), corrigida: erros.length ? s(r && r.corrigida) : "", fr: s(r && r.resposta), pt: s(r && r.resposta_pt), nota: Number(r && r.nota) || 0 };
+}
+async function askAI(prompt) {
+  if (!CAP.sample) throw { code: "offline" };
+  return clean(await CAP.sample.json(prompt, { modelTier: "default", cache: false }));
+}
+function aiError(e) {
+  const c = e && e.code;
+  const msg = c === "offline" ? "A conversa precisa da IA, que só funciona na versão publicada no claude.ai. A Revisão e o Ditado funcionam aqui." :
+    c === "not_granted" ? "Você não autorizou a IA nesta página. Libere em Permissões da página para conversar. A Revisão e o Ditado funcionam sem ela." :
+    c === "rate_limited" ? "Muitas mensagens seguidas. Espere um minuto e envie de novo." : "O professor não respondeu agora. Envie de novo.";
+  chat.push({ who: "sys", text: msg });
+}
+
+$("#startBtn").addEventListener("click", async () => {
+  if (busy) return;
+  endRepeat(); Voice.stop();
+  chat = []; busy = true; renderChat();
+  try {
+    const m = await askAI(promptStart());
+    chat.push({ who: "prof", ...m, bronca: "" });
+    Voice.say([m.fr]);
+  } catch (e) { aiError(e); }
+  busy = false; saveChat(); renderChat(); scrollEnd();
+});
+
+async function sendChat() {
+  const inp = $("#chatIn");
+  const text = inp.value.trim();
+  if (!text || busy) return;
+  const viaVoz = inp.dataset.voz === "1";
+  inp.value = ""; delete inp.dataset.voz;
+  Voice.stop();
+  chat.push({ who: "me", text });
+
+  if (repeatTarget) {
+    const g = grade(text, [repeatTarget], viaVoz);
+    if (g.ok || g.accent) {
+      const r = react("right");
+      chat.push({ who: "prof", fr: r[0] + " Maintenant, réponds à ma question.", pt: r[1] + " Agora responda a minha pergunta." });
+      patience(+6); endRepeat(); Voice.say([r[0]]);
+    } else {
+      const r = react("wrong");
+      chat.push({ who: "prof", fr: r[0] + " Répète : " + repeatTarget, pt: r[1] + " Repita: " + repeatTarget });
+      patience(-6); Voice.say([r[0], "Répète : " + repeatTarget]);
+    }
+    saveChat(); renderChat(); scrollEnd();
+    return;
+  }
+
+  busy = true; renderChat(); scrollEnd();
+  try {
+    const m = await askAI(promptTurn(text, viaVoz));
+    chat.push({ who: "prof", ...m });
+    if (m.erros.length) {
+      patience(-Math.min(20, 6 + m.erros.length * 4));
+      addErrors(m.erros);
+      Voice.say([m.bronca, m.corrigida ? "On dit : " + m.corrigida : "", m.fr]);
+    } else {
+      patience(+5);
+      Voice.say([m.bronca, m.fr]);
+    }
+  } catch (e) { aiError(e); }
+  busy = false; saveChat(); renderChat(); scrollEnd();
+}
+$("#chatForm").addEventListener("submit", (e) => { e.preventDefault(); sendChat(); });
+$("#chatIn").addEventListener("input", (e) => { if (!Mic.cur) delete e.target.dataset.voz; });
+$("#chatMic").innerHTML = MIC_SVG;
+$("#chatMic").addEventListener("click", () => Mic.toggle($("#chatIn"), $("#chatMic"), sendChat));
+
+/* ---------- erros viram cartões ---------- */
+function addErrors(list) {
+  list.forEach((e) => {
+    const id = "e:" + norm(e.certo).slice(0, 60);
+    const i = errs.findIndex((x) => x.id === id);
+    const card = { id, errado: e.errado, certo: e.certo, porque: e.porque, t: Date.now() };
+    if (i >= 0) errs[i] = card; else errs.unshift(card);
+    boxes[id] = { box: 0, due: 0 };
+  });
+  errs = errs.slice(0, 200);
+  store.set("errs", errs); store.set("boxes", boxes);
+}
+
+/* ---------- REVISÃO (repetição espaçada) ---------- */
+const INTERVALS = [0, 1, 2, 4, 8, 16];
+let session = null;
+function allCards() {
+  const e = errs.map((x) => ({ id: x.id, kind: "erro", q: x.errado, a: [x.certo], why: x.porque }));
+  const v = VOCAB.map(([pt, fr], i) => ({ id: "v:" + i, kind: "vocab", q: pt, a: fr }));
+  return e.concat(v);
+}
+function dueCards() {
+  const now = Date.now();
+  return allCards().filter((c) => boxes[c.id] && boxes[c.id].due <= now);
+}
+function newSession() {
+  const due = dueCards().sort((a, b) => (a.kind === b.kind ? boxes[a.id].box - boxes[b.id].box : a.kind === "erro" ? -1 : 1));
+  const fresh = allCards().filter((c) => !boxes[c.id] && c.kind === "vocab");
+  const list = due.slice(0, 10).concat(fresh.slice(0, Math.max(0, 10 - due.length)));
+  session = { list, i: 0, ok: 0, bad: 0, answered: null };
+}
+function renderStats() {
+  const due = dueCards().length;
+  const learned = Object.values(boxes).filter((b) => b.box >= 3).length;
+  $("#revStats").innerHTML = `<div><b>${due}</b><span class="small">para revisar hoje</span></div><div><b>${errs.length}</b><span class="small">erros seus salvos</span></div><div><b>${learned}</b><span class="small">bem fixados</span></div>`;
+}
+function renderReview() {
+  renderStats();
+  if (!session) newSession();
+  const f = $("#flash");
+  if (session.i >= session.list.length) {
+    const total = session.ok + session.bad;
+    const r = total && session.ok / total >= 0.8 ? react("right") : react("wrong");
+    f.innerHTML = total ? `<div class="label">Fim da rodada</div><div class="q">${session.ok} de ${total} certas</div>
+      <div class="pen">${esc(r[0])}</div><div class="small">${esc(r[1])}</div>
+      <div class="row" style="justify-content:center"><button class="btn" id="revAgain" type="button">Mais uma rodada</button></div>`
+      : `<div class="q">Nada para revisar agora.</div><div class="small">Converse com o professor: cada erro vira um cartão aqui.</div>
+      <div class="row" style="justify-content:center"><button class="btn" id="revAgain" type="button">Revisar mesmo assim</button></div>`;
+    $("#revAgain").onclick = () => { newSession(); if (!session.list.length) session.list = allCards().sort(() => Math.random() - .5).slice(0, 10); renderReview(); };
+    return;
+  }
+  const c = session.list[session.i];
+  const ans = session.answered;
+  f.innerHTML = `
+    <span class="chip kind">${c.kind === "erro" ? "Seu erro: corrija a frase" : "Diga em francês"} · ${session.i + 1}/${session.list.length}</span>
+    <div class="q" ${c.kind === "erro" ? 'lang="fr"' : ""}>${c.kind === "erro" ? `<s style="text-decoration-color:var(--red)">${esc(c.q)}</s>` : esc(c.q)}</div>
+    ${ans ? resultHtml(c, ans) : `
+    <form class="row" id="revForm" style="justify-content:center" autocomplete="off">
+      <button class="mic" id="revMic" type="button" aria-label="Responder falando">${MIC_SVG}</button>
+      <input class="field" id="revIn" lang="fr" placeholder="En français…" aria-label="Sua resposta" style="max-width:360px">
+      <button class="btn" type="submit">Verificar</button>
+    </form>
+    <div><button class="tool" id="revIdk" type="button">Não sei</button></div>`}`;
+  if (ans) { $("#revNext").onclick = () => { session.i++; session.answered = null; renderReview(); }; $("#revNext").focus(); $("#revSay").onclick = () => Voice.say([c.a[0]]); return; }
+  const inp = $("#revIn"); inp.focus();
+  $("#revForm").onsubmit = (e) => { e.preventDefault(); checkCard(inp.value, inp.dataset.voz === "1"); };
+  $("#revMic").onclick = () => Mic.toggle(inp, $("#revMic"), () => checkCard(inp.value, true));
+  $("#revIdk").onclick = () => checkCard("", false, true);
+}
+function resultHtml(c, a) {
+  return `<div class="result ${a.ok ? "good" : "bad"}">
+    <div class="pen" ${a.ok ? 'style="color:var(--ok)"' : ""}>${esc(a.react[0])}</div>
+    <div class="small">${esc(a.react[1])}</div>
+    ${a.answer && !a.ok ? `<div>Você: <s>${esc(a.answer)}</s></div>` : ""}
+    <div>Certo: <b lang="fr">${esc(c.a[0])}</b>${c.a.length > 1 ? ` <span class="small">(também: ${esc(c.a.slice(1).join(" · "))})</span>` : ""}</div>
+    ${c.why ? `<div class="small">${esc(c.why)}</div>` : ""}
+  </div>
+  <div class="row" style="justify-content:center"><button class="btn ghost" id="revSay" type="button">🔊 Ouvir</button><button class="btn" id="revNext" type="button">Próximo</button></div>`;
+}
+function checkCard(answer, viaVoz, idk) {
+  const c = session.list[session.i];
+  const g = idk || !answer.trim() ? { ok: false } : grade(answer, c.a, viaVoz);
+  const rx = idk ? react("idk") : g.ok ? react("right") : g.accent ? react("accent") : react("wrong");
+  const b = boxes[c.id] || { box: 0, due: 0 };
+  if (g.ok) { b.box = Math.min(5, b.box + 1); session.ok++; patience(+4); }
+  else if (g.accent) { session.bad++; patience(-3); }
+  else { b.box = 0; session.bad++; patience(idk ? -6 : -10); }
+  b.due = Date.now() + INTERVALS[b.box] * DAY + (g.ok ? 0 : 10 * 60000);
+  boxes[c.id] = b; store.set("boxes", boxes);
+  session.answered = { ok: g.ok, answer, react: rx };
+  renderReview();
+  Voice.say([rx[0], g.ok ? "" : c.a[0]]);
+}
+
+/* ---------- DITADO ---------- */
+let dic = null;
+function newDictee() {
+  const pool = DICTEES[S.level] || DICTEES.A2;
+  let s; do { s = pick(pool); } while (dic && pool.length > 1 && s === dic);
+  dic = s; $("#dicIn").value = ""; $("#dicOut").innerHTML = "";
+}
+function diffHtml(user, target) {
+  const tw = norm(target).split(" "), uw = norm(user).split(" ").filter(Boolean);
+  const m = tw.length, n = uw.length;
+  const L = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) L[i][j] = tw[i] === uw[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0; const out = [];
+  while (i < m || j < n) {
+    if (i < m && j < n && tw[i] === uw[j]) { out.push(`<span class="y">${esc(uw[j])}</span>`); i++; j++; }
+    else if (j < n && (i >= m || L[i][j + 1] >= L[i + 1][j])) { out.push(`<span class="x">${esc(uw[j])}</span>`); j++; }
+    else { out.push(`<span class="m" title="faltou">${esc(tw[i])}</span>`); i++; }
+  }
+  return { html: out.join(" "), score: m ? L[0][0] / Math.max(m, n) : 0 };
+}
+$("#dicPlay").onclick = () => Voice.say([dic]);
+$("#dicSlow").onclick = () => Voice.say([dic], true);
+$("#dicNew").onclick = () => { newDictee(); Voice.say([dic]); };
+$("#dicShow").onclick = () => { const o = $("#dicOut"); o.innerHTML = `<p class="pen" lang="fr">${esc(dic)}</p>`; setTimeout(() => { if (o.querySelector(".pen")) o.innerHTML = ""; }, 4000); };
+$("#dicCheck").onclick = () => {
+  const u = $("#dicIn").value.trim();
+  if (!u) { const r = react("idk"); $("#dicOut").innerHTML = `<div class="result bad"><div class="pen">${esc(r[0])}</div><div class="small">${esc(r[1])}</div><div>Frase: <b lang="fr">${esc(dic)}</b></div></div>`; patience(-5); Voice.say([r[0], dic]); return; }
+  const exact = norm(u) === norm(dic);
+  const d = diffHtml(u, dic);
+  const pct = Math.round(d.score * 100);
+  const r = exact ? react("right") : react("wrong");
+  patience(exact ? +6 : pct >= 70 ? -4 : -10);
+  $("#dicOut").innerHTML = `<div class="result ${exact ? "good" : "bad"}">
+    <div class="pen" ${exact ? 'style="color:var(--ok)"' : ""}>${esc(r[0])}</div><div class="small">${esc(r[1])}</div>
+    <div class="label">Sua frase · ${pct}% das palavras certas</div><div class="diff" lang="fr">${d.html}</div>
+    <div class="label">Frase original</div><div lang="fr"><b>${esc(dic)}</b></div>
+    <div class="small">Vermelho riscado: palavra errada. Sublinhado pontilhado: palavra que faltou.</div>
+    <div class="row"><button class="btn" id="dicNext" type="button">Próxima frase</button></div></div>`;
+  $("#dicNext").onclick = () => { newDictee(); Voice.say([dic]); };
+  Voice.say([r[0]]);
+};
+
+/* ---------- AJUSTES ---------- */
+function renderSettings() {
+  $("#levels").innerHTML = LEVELS.map((l) => `<button class="chip" type="button" aria-pressed="${l === S.level}" data-l="${l}">${l}</button>`).join("");
+  $("#moods").innerHTML = MOODS.map(([n, name]) => `<button class="chip" type="button" aria-pressed="${n === S.intensity}" data-m="${n}">${esc(name)}</button>`).join("");
+  $("#moodDesc").textContent = MOODS.find((m) => m[0] === S.intensity)[2];
+  $("#rate").value = S.rate; $("#rateTxt").textContent = S.rate.toFixed(2) + "×";
+  $("#voiceOn").checked = S.voiceOn;
+}
+function renderStatus() {
+  const ai = !!CAP.sample;
+  $("#aiStatus").textContent = !CAP.ready ? "Conectando a IA…" : ai ? "IA conectada" : "Sem IA aqui: a conversa só funciona na versão publicada no claude.ai";
+  const voice = Voice.hasClaude() ? "Voz: Claude (francês)" : "speechSynthesis" in window ? (frVoice() ? "Voz: do navegador (francês)" : "Voz: do navegador, sem voz francesa instalada") : "Voz: indisponível neste navegador";
+  const mic = CAP.dict && !dictBlocked ? "Microfone: ditado do Claude (francês)" : SR ? "Microfone: reconhecimento do navegador" : "Microfone: indisponível aqui, digite as respostas";
+  $("#capList").innerHTML = [ai ? "IA: conectada" : "IA: indisponível", voice, mic].map((x) => `<li>${esc(x)}</li>`).join("");
+  const noVoice = !Voice.available();
+  $("#dicNoVoice").hidden = !noVoice; $("#dicShow").hidden = !noVoice;
+  document.querySelectorAll(".mic").forEach((b) => { b.style.opacity = Mic.available() ? "" : ".45"; });
+}
+$("#levels").addEventListener("click", (e) => { const b = e.target.closest("[data-l]"); if (!b) return; S.level = b.dataset.l; saveS(); renderSettings(); newDictee(); });
+$("#moods").addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; S.intensity = +b.dataset.m; saveS(); renderSettings(); });
+$("#rate").addEventListener("input", (e) => { S.rate = +e.target.value; saveS(); $("#rateTxt").textContent = S.rate.toFixed(2) + "×"; });
+$("#voiceOn").addEventListener("change", (e) => { S.voiceOn = e.target.checked; saveS(); if (!S.voiceOn) Voice.stop(); });
+$("#testVoice").onclick = () => { const was = S.voiceOn; S.voiceOn = true; Voice.say([pick(REACT.wrong[S.intensity])[0]]); S.voiceOn = was; };
+let resetArmed = false;
+$("#resetBtn").onclick = () => {
+  if (!resetArmed) { resetArmed = true; $("#resetBtn").textContent = "Confirmar: apagar tudo"; $("#resetBtn").classList.add("red"); $("#resetHint").textContent = "Apaga erros salvos, revisões e conversa."; setTimeout(() => { resetArmed = false; $("#resetBtn").textContent = "Apagar progresso"; $("#resetBtn").classList.remove("red"); $("#resetHint").textContent = ""; }, 5000); return; }
+  errs = []; boxes = {}; chat = []; S.patience = 60; store.set("errs", errs); store.set("boxes", boxes); saveChat(); saveS(); session = null;
+  resetArmed = false; $("#resetBtn").textContent = "Apagar progresso"; $("#resetBtn").classList.remove("red"); $("#resetHint").textContent = "";
+  patience(0); renderChat(); toast("Progresso apagado. Monsieur Grognon esqueceu você. Por enquanto.");
+};
+
+/* ---------- início ---------- */
+renderTopics(); renderSettings(); renderChat(); newDictee(); patience(0); showTab(); renderStatus();
+initCaps();
+</script>

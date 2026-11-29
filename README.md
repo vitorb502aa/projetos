@@ -115,3 +115,17 @@ O texto é lido no próprio navegador e vira um mundo com flashcards, quiz, V ou
 Para criar uma matéria, copie um objeto de `WORLDS` e preencha `flashcards`, `quiz`, `tf`, `pairs`, `seq` e `cases`.
 
 > Conteúdo para fins educacionais, não revisado por médicos. Sempre confira condutas em referências atualizadas.
+
+---
+
+# Monsieur Grognon 🇫🇷
+
+App para praticar francês com um professor de IA rabugento, na pasta `monsieur-grognon/`.
+
+- **Conversa (speaking):** o professor fala em francês, você responde pelo microfone ou digitando. Cada erro leva bronca, correção, explicação em português e a frase certa para repetir.
+- **Revisão:** repetição espaçada com ~50 frases do dia a dia e todos os erros que você cometeu na conversa.
+- **Ditado:** ele lê uma frase e você escreve. Palavras erradas aparecem riscadas em vermelho.
+- **Ajustes:** nível (A1 a C1), temperamento (Rabugento, Furioso, Sargento) e velocidade da voz.
+
+A conversa usa a IA da versão publicada no claude.ai. Fora dela, Revisão e Ditado funcionam com a voz e o reconhecimento de fala do navegador.
+Edite `app.html` e rode `python3 monsieur-grognon/build.py` para gerar o `index.html` que abre direto no navegador.
