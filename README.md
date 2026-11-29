@@ -133,5 +133,15 @@ App para praticar francês com um professor de IA rabugento, na pasta `monsieur-
 - **Perde a paciência:** os erros são contados por tipo. Quando você repete o mesmo tipo de erro, ele explode e explica a regra de forma agressiva e didática (regra, macete e exemplo), depois manda repetir. Na Revisão, errar o mesmo cartão várias vezes tem o mesmo efeito.
 - **Ajustes:** nível (A1 a C1), idioma, voz, temperamento (Rabugento, Furioso, Sargento), velocidade da voz e tempo de silêncio.
 
-A conversa usa a IA da versão publicada no claude.ai. Fora dela, Revisão e Ditado funcionam com a voz e o reconhecimento de fala do navegador.
+### Aula ao vivo com ElevenLabs (site, funciona no celular)
+
+Fora do claude.ai, o botão **Ligar para o professor** usa a ElevenLabs: conversa por voz ao vivo, com voz humana, microfone sempre aberto, em francês e português. O professor faz perguntas, se irrita, xinga de forma cômica, corrige e perde a paciência com erros repetidos. Os erros aparecem na tela e vão para a Revisão.
+
+1. Publique o site: no GitHub, **Settings › Pages › Build and deployment › Deploy from a branch**, escolha o branch com este código e a pasta **/ (root)**. O app fica em `https://vitorb502aa.github.io/projetos/monsieur-grognon/`.
+2. Abra o site no navegador do celular ou do computador, vá em **Ajustes › Aula ao vivo com ElevenLabs**, cole a sua chave da ElevenLabs e toque em **Criar professor**. O app cria o agente na sua conta (com as ferramentas de correção) e guarda a chave só naquele navegador.
+3. Em **Conversa**, toque em **Ligar para o professor**.
+
+Dentro do claude.ai, a página não pode se conectar a serviços externos, então lá a aula por voz usa a voz e o ditado do próprio Claude.
+
+A conversa por texto usa a IA da versão publicada no claude.ai. Fora dela, Revisão e Ditado funcionam com a voz e o reconhecimento de fala do navegador.
 Edite `app.html` e rode `python3 monsieur-grognon/build.py` para gerar o `index.html` que abre direto no navegador.

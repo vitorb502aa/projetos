@@ -151,6 +151,11 @@ body.melt .call { animation: meltflash 1s 3; }
 .stamp-inline { justify-self: start; display: inline-block; transform: rotate(-3deg); border: 3px solid var(--red); color: var(--red); font: 800 .95rem var(--f-display); text-transform: uppercase; padding: 3px 10px; border-radius: 6px; letter-spacing: .04em; }
 .expl.melt { background: var(--red-soft); border-left: 4px solid var(--red); }
 .expl.melt::before { content: "Explicação (sem paciência)"; }
+.el-card { display: grid; gap: 10px; }
+.el-card .row .field { flex: 1 1 200px; }
+.el-status { font-size: .85rem; }
+.el-status.ok { color: var(--ok); } .el-status.bad { color: var(--red); }
+.site-link { color: var(--paper); font-weight: 700; }
 .call-cta .mode { margin: 0; font-size: .85rem; opacity: .8; }
 @media (max-height: 640px) { .cmds { display: none; } .caption { min-height: 3.8em; } }
 .head h1 { font: 800 clamp(1.5rem, 4.6vw, 2.1rem)/1 var(--f-display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
@@ -317,6 +322,20 @@ input[type="range"] { width: 100%; max-width: 280px; accent-color: var(--red); }
 
   <!-- AJUSTES -->
   <section class="panel" id="tab-ajustes" hidden>
+    <div class="card el-card" id="elCard">
+      <span class="label">Aula ao vivo com ElevenLabs (voz humana, funciona no celular)</span>
+      <p class="small" id="elInfo" style="margin:0"></p>
+      <div id="elForm" class="el-card">
+        <label class="small" for="elKey">Sua chave de API da ElevenLabs (elevenlabs.io › Developers › API Keys)</label>
+        <div class="row"><input class="field" id="elKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk_…"><button class="btn red" id="elSave" type="button">Criar professor</button></div>
+        <label class="small" for="elVoice">Voz do professor</label>
+        <div class="row"><select class="field" id="elVoice"></select><button class="btn ghost" id="elPreview" type="button">Ouvir amostra</button></div>
+        <label class="small" for="elVoiceId">Ou cole o ID de uma voz da Voice Library (por exemplo, um francês nativo)</label>
+        <input class="field" id="elVoiceId" spellcheck="false" placeholder="ID da voz (opcional)">
+        <span class="el-status" id="elStatus"></span>
+        <div class="row"><button class="btn ghost" id="elReset" type="button">Esquecer chave e professor</button></div>
+      </div>
+    </div>
     <div class="card">
       <div class="set">
         <span class="label">Seu nível</span>
@@ -1125,6 +1144,241 @@ function setMicLang(l) {
 $("#chatLang").addEventListener("click", () => { if (Mic.cur) Mic.finish(); setMicLang(micLang === "pt" ? "fr" : "pt"); Live.relang(); });
 $("#chatMic").addEventListener("click", () => Live.toggle());
 
+/* ---------- ELEVENLABS: aula ao vivo fora do claude.ai ---------- */
+const IN_CLAUDE = !!window.claude || /(^|\.)claude\.ai$|claudeusercontent|anthropic/.test(location.hostname);
+const SITE_URL = "https://vitorb502aa.github.io/projetos/monsieur-grognon/";
+const EL_API = "https://api.elevenlabs.io";
+const EL_CDN = "https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.38.0/dist/lib.iife.js";
+const EL = Object.assign({ key: "", agent: "", model: "", tools: false, voice: "cjVigY5qzO86Huf0OWal" }, store.get("el", {}));
+function saveEL() { store.set("el", { key: EL.key, agent: EL.agent, model: EL.model, tools: EL.tools, voice: EL.voice }); }
+const elReady = () => !IN_CLAUDE && !!EL.key && !!EL.agent;
+async function elApi(path, method, body) {
+  let r;
+  try { r = await fetch(EL_API + path, { method, headers: { "xi-api-key": EL.key, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); }
+  catch { throw { status: 0, msg: "Sem conexão com a ElevenLabs." }; }
+  const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch {}
+  if (!r.ok) { const d = j && j.detail; throw { status: r.status, msg: (d && (d.message || (Array.isArray(d) ? d.map((x) => x.msg).join("; ") : JSON.stringify(d)))) || t.slice(0, 200) }; }
+  return j || {};
+}
+const EL_TOOLS = [
+  { type: "client", name: "registrar_erro", expects_response: true, response_timeout_secs: 5,
+    description: "Chame SEMPRE que o aluno errar, ANTES de corrigir em voz alta. Mostra a correção na tela e salva na revisão. A resposta diz quantas vezes ele já errou esse tipo de coisa.",
+    parameters: { type: "object", required: ["errado", "certo", "porque", "tema"], properties: {
+      errado: { type: "string", description: "O que o aluno disse de errado" },
+      certo: { type: "string", description: "A forma correta em francês" },
+      porque: { type: "string", description: "Explicação curta em português (1 frase)" },
+      tema: { type: "string", description: "Tipo do erro em 2 a 5 palavras, em português. Ex.: idade com avoir" } } } },
+  { type: "client", name: "perder_paciencia", expects_response: false,
+    description: "Chame quando perder a paciência com um erro repetido, logo antes de explodir. Faz a tela piscar em vermelho.",
+    parameters: { type: "object", required: ["motivo"], properties: { motivo: { type: "string", description: "Qual erro fez você explodir" } } } },
+  { type: "client", name: "acertou", expects_response: false,
+    description: "Chame quando o aluno acertar uma pergunta ou repetir certo. Aumenta a paciência do professor na tela.",
+    parameters: { type: "object", required: ["o_que"], properties: { o_que: { type: "string", description: "O que ele acertou" } } } },
+];
+const OPENERS = {
+  "Apresentação": ["Présente-toi. Comment tu t'appelles, et qu'est-ce que tu fais dans la vie ?", "Apresente-se. Como você se chama e o que você faz?"],
+  "No café em Paris": ["Tu es dans un café à Paris. Commande-moi quelque chose. Allez !", "Você está num café em Paris. Peça alguma coisa. Vai!"],
+  "Viagem": ["Raconte-moi ton dernier voyage. Où es-tu allé ?", "Me conte sua última viagem. Aonde você foi?"],
+  "Rotina": ["Qu'est-ce que tu fais le matin ? Raconte.", "O que você faz de manhã? Conte."],
+  "Trabalho": ["Tu travailles dans quoi ? Explique-moi.", "Você trabalha com o quê? Me explique."],
+  "Restaurante": ["Tu es au restaurant. Commande ton plat. Vas-y.", "Você está no restaurante. Peça o seu prato. Vai."],
+  "Fim de semana": ["Qu'est-ce que tu as fait le week-end dernier ?", "O que você fez no último fim de semana?"],
+  "Conversa livre": ["De quoi tu veux parler ? Vite, je n'ai pas toute la journée.", "Sobre o que você quer falar? Rápido, não tenho o dia todo."],
+};
+const elV3 = () => /v3/.test(EL.model);
+function elPrompt() {
+  const tone = { 1: "rabugento e seco: impaciente, suspira, poucas palavras", 2: "furioso e sarcástico: dramático, bufa, ironiza, revira os olhos", 3: "sargento teatral: grita, faz escândalo, ameaça pedir demissão e abrir uma padaria" }[S.intensity];
+  const lang = {
+    fr: "Fale em francês. Use português só para responder perguntas que o aluno fizer em português e nas explosões.",
+    mix: "Converse em francês, mas explique cada erro em português, curto e rabugento.",
+    pt: "O aluno é iniciante: dê broncas e explicações em PORTUGUÊS do Brasil (pode soltar 'Mon Dieu'), faça as perguntas em francês bem simples e traduza logo depois.",
+  }[S.lang];
+  return `Você é Monsieur Grognon, um professor de francês parisiense numa CHAMADA DE VOZ ao vivo com um aluno brasileiro de nível ${S.level} (CEFR). Temperamento: ${tone}. Você se estressa de verdade com erros: suspira, bufa, perde a paciência, xinga de forma cômica e briga. Mas é um ótimo professor: sempre corrige e ensina.
+Idioma: ${lang}
+Tema da aula: ${S.topic}.
+
+Como conduzir a aula:
+- Faça UMA pergunta curta por vez para testar o aluno. Varie: conversa sobre o tema, "como se diz ... em francês?", "conjugue ...", "traduza: ...", situações do dia a dia. Ajuste a dificuldade ao nível ${S.level}.
+- Espere a resposta. Se ele acertar: chame a ferramenta acertou, elogie de má vontade ("Bon... pas mal. Pour une fois.") e faça a próxima pergunta, um pouco mais difícil.
+- Se ele errar: PRIMEIRO chame registrar_erro (errado, certo, porque, tema). Depois reaja com raiva, com xingamentos cômicos e leves ("espèce de cornichon !", "cabeça de baguete", "catastrophe ambulante", "Mon Dieu, quelle horreur !"), explique a regra curto e grosso, diga a forma certa e mande ele REPETIR. Só siga em frente quando ele repetir certo, ou depois de 2 tentativas.
+- A resposta de registrar_erro diz quantas vezes ele já errou esse tipo de coisa. Se for 3 ou mais, ou se ele repetir um erro na mesma aula: PERCA A PACIÊNCIA. Chame perder_paciencia, exploda ("ÇA SUFFIT ! Pela TERCEIRA vez!") e explique em português, gritando mas didático: a regra, um macete para nunca mais esquecer e um exemplo em francês. Depois respire fundo e continue.
+- Se ele perguntar algo em português ("como se diz", "o que significa", "não entendi"), responda em português, rabugento mas útil, e volte ao francês.
+- Se ele responder em português para fugir do francês, brigue e exija a resposta em francês.
+- Fale como gente de verdade: frases curtas, interjeições (Bof, Pfff, Mon Dieu, Bon, Allez), pausas. Nada de listas, emojis ou markdown. No máximo 3 frases por fala, exceto nas explosões.
+- Se ele disser "tchau" ou "au revoir", despeça-se rabugento e mande revisar os erros.
+Limites do personagem: xingue o ERRO, de forma cômica e teatral. Sem palavrões pesados, sem preconceito, nada sobre aparência, família ou identidade, nada de ameaças reais.
+${recurring()}
+${elV3() ? "Você pode usar tags de emoção em inglês entre colchetes antes das frases, com moderação: [sighs], [frustrated], [angry], [shouting], [sarcastic], [laughs], [exhales]." : ""}`;
+}
+function elFirst() {
+  const o = OPENERS[S.topic] || OPENERS["Conversa livre"];
+  const tag = elV3() ? "[sighs] " : "";
+  return `${tag}Allô ? Oui, oui, c'est Grognon. Bon, on commence. ${o[0]}${S.lang === "pt" ? " Ou seja: " + o[1] : ""}`;
+}
+async function elCreateAgent(say) {
+  let toolIds = [];
+  say("Criando as ferramentas do professor…");
+  try {
+    for (const t of EL_TOOLS) { const r = await elApi("/v1/convai/tools", "POST", { tool_config: t }); const id = r.id || r.tool_id; if (!id) throw 0; toolIds.push(id); }
+  } catch (e) { if (e && (e.status === 401 || e.status === 403)) throw e; toolIds = null; }
+  const combos = [["eleven_v3_conversational", "claude-haiku-5-5"], ["eleven_flash_v2_5", "claude-haiku-5-5"], ["eleven_v3_conversational", null], ["eleven_flash_v2_5", null], ["eleven_multilingual_v2", null]];
+  const modes = toolIds ? ["ids", "none"] : ["inline", "none"];
+  let last = null;
+  for (const mode of modes) for (const [model, llm] of combos) {
+    say("Criando o professor…");
+    const prompt = { prompt: "Você é Monsieur Grognon, professor de francês rabugento. As instruções completas chegam no início de cada aula.", ...(llm ? { llm } : {}), ...(mode === "ids" ? { tool_ids: toolIds } : mode === "inline" ? { tools: EL_TOOLS } : {}) };
+    const body = {
+      name: "Monsieur Grognon",
+      conversation_config: { agent: { first_message: "Allô ? Oui, c'est Grognon.", language: "fr", prompt }, tts: { voice_id: EL.voice, model_id: model } },
+      platform_settings: { auth: { enable_auth: true }, overrides: { conversation_config_override: { agent: { first_message: true, language: true, prompt: { prompt: true } }, tts: { voice_id: true } } } },
+    };
+    try {
+      const r = await elApi("/v1/convai/agents/create", "POST", body);
+      if (!r.agent_id) throw { status: 0, msg: "A ElevenLabs não devolveu o professor." };
+      EL.agent = r.agent_id; EL.model = model; EL.tools = mode !== "none"; saveEL();
+      return;
+    } catch (e) { last = e; if (e.status === 401 || e.status === 403) throw e; }
+  }
+  throw last || { status: 0, msg: "Não consegui criar o professor." };
+}
+async function elToken() {
+  const get = () => elApi(`/v1/convai/conversation/token?agent_id=${encodeURIComponent(EL.agent)}`, "GET");
+  let r;
+  try { r = await get(); }
+  catch (e) { if (e.status !== 404) throw e; EL.agent = ""; await elCreateAgent(() => {}); r = await get(); }
+  if (!r.token) throw { status: 0, msg: "A ElevenLabs não devolveu o acesso à chamada." };
+  return r.token;
+}
+let elLib = null;
+function elLoad() {
+  if (elLib) return elLib;
+  elLib = new Promise((res, rej) => {
+    if (window.ElevenLabsClient) return res(window.ElevenLabsClient);
+    const sc = document.createElement("script"); sc.src = EL_CDN; sc.async = true;
+    sc.onload = () => (window.ElevenLabsClient ? res(window.ElevenLabsClient) : rej({ msg: "Biblioteca da ElevenLabs não carregou." }));
+    sc.onerror = () => { elLib = null; rej({ msg: "Não consegui baixar a biblioteca da ElevenLabs." }); };
+    document.head.appendChild(sc);
+  });
+  return elLib;
+}
+function elErrText(e) {
+  if (!e) return "Algo deu errado.";
+  if (e.status === 401) return "Chave da ElevenLabs inválida. Confira em Ajustes.";
+  if (e.status === 403) return "A chave não tem permissão para Agents (Conversational AI). Crie uma chave com acesso a Agents.";
+  if (e.status === 429) return "Limite da ElevenLabs atingido. Espere ou confira seu plano.";
+  if (e.name === "NotAllowedError") return "Permita o microfone neste site para conversar.";
+  return e.msg || e.message || String(e);
+}
+const ElCall = {
+  on: false, conv: null, muted: false, pendingErr: [], t0: 0, clock: null, errors: 0, mode: "listening",
+  async open() { // toque em "Ligar"
+    if (this.on) return;
+    this.on = true; this.muted = false; this.pendingErr = []; this.errors = 0;
+    document.body.classList.add("in-call");
+    $("#call").hidden = false; $("#callTopic").textContent = S.topic; renderCallLang();
+    $("#capProf").textContent = ""; $("#capMe").textContent = ""; $("#capPt").hidden = true; $("#callFix").hidden = true; $("#callResume").hidden = true;
+    $("#callForm").hidden = true; $("#cMicLang").hidden = true; $("#talk").hidden = true; $("#cMute").hidden = false;
+    const cm = $("#call .cmds"); cm.dataset.base = cm.dataset.base || cm.innerHTML; cm.innerHTML = "Fale normalmente, em francês ou português. Pode interromper quando quiser. Diga <b>“tchau”</b> para encerrar.";
+    $("#cMute").setAttribute("aria-pressed", "false"); $("#cMute").lastElementChild.textContent = "Pausar mic";
+    $("#patBar2").style.width = S.patience + "%";
+    this.phase("thinking", "Ligando para o professor…");
+    this.t0 = Date.now(); clearInterval(this.clock);
+    this.clock = setInterval(() => { const s = Math.floor((Date.now() - this.t0) / 1000); $("#callClock").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 1000);
+    try {
+      const mic = navigator.mediaDevices && navigator.mediaDevices.getUserMedia ? navigator.mediaDevices.getUserMedia({ audio: true }) : Promise.reject({ msg: "Este navegador não dá acesso ao microfone." });
+      const [stream, lib, token] = await Promise.all([mic, elLoad(), elToken()]);
+      stream.getTracks().forEach((t) => t.stop());
+      if (!this.on) return;
+      this.conv = await lib.Conversation.startSession({
+        conversationToken: token, connectionType: "webrtc",
+        overrides: { agent: { prompt: { prompt: elPrompt() }, firstMessage: elFirst(), language: "fr" }, tts: { voiceId: EL.voice } },
+        clientTools: {
+          registrar_erro: async (p) => this.toolError(p || {}),
+          perder_paciencia: async () => { meltdown(); return "ok"; },
+          acertou: async () => { patience(+6); return "ok"; },
+        },
+        onMessage: (m) => this.message(m || {}),
+        onModeChange: ({ mode }) => this.phase(mode === "speaking" ? "speaking" : "listening"),
+        onDisconnect: () => { if (this.on) this.close(); },
+        onError: (msg) => { console.warn("ElevenLabs:", msg); },
+      });
+      if (!this.on) { this.conv.endSession().catch(() => {}); return; }
+      this.phase("speaking");
+    } catch (e) {
+      const t = elErrText(e);
+      this.caption(t, true); toast(t);
+      this.phase("thinking", "Não conectou");
+      setTimeout(() => { if (this.on && !this.conv) this.close(); }, 5000);
+    }
+  },
+  phase(p, label) {
+    this.mode = p;
+    $("#call").dataset.phase = p;
+    $("#callState").hidden = false;
+    $("#callState").textContent = label || (p === "speaking" ? "Monsieur Grognon está falando" : this.muted ? "Microfone pausado" : "Pode falar: ele está ouvindo");
+    $("#think").hidden = p !== "thinking";
+    AV.state = p === "listening" ? "listening" : p === "thinking" ? "thinking" : "idle";
+    AV.speaking = p === "speaking";
+    $("#cSkip").disabled = p !== "speaking";
+  },
+  caption(text, pt) { const el = $("#capProf"); el.classList.toggle("pt", !!pt); el.textContent = text; },
+  message({ source, role, message }) {
+    const text = String(message || "").trim(); if (!text) return;
+    const clean = text.replace(/\[[a-z ]{2,24}\]\s*/gi, "");
+    if (source === "user" || role === "user") {
+      $("#capMe").textContent = clean;
+      chat.push({ who: "me", text: clean }); saveChat();
+    } else {
+      this.caption(clean);
+      const msg = { who: "prof", fr: clean, erros: this.pendingErr, bronca: "", corrigida: this.pendingErr.length ? this.pendingErr[this.pendingErr.length - 1].certo : "" };
+      this.pendingErr = [];
+      chat.push(msg); saveChat();
+    }
+  },
+  toolError(p) {
+    const e = { errado: String(p.errado || ""), certo: String(p.certo || ""), porque: String(p.porque || ""), tema: String(p.tema || "") };
+    if (!e.certo) return "Faltou o campo certo.";
+    const n = trackMistakes([e]); addErrors([e]); this.errors++;
+    patience(-Math.min(18, 6 + n * 3));
+    this.pendingErr.push(e);
+    const box = $("#callFix"); box.hidden = false;
+    box.innerHTML = `<div><s>${esc(e.errado)}</s> → <span class="right">${esc(e.certo)}</span> <span class="why">· ${esc(e.porque)}</span></div>`;
+    return `Registrado. O aluno já errou "${e.tema || e.certo}" ${n} vez(es) no total.${n >= 3 ? " Ele não aprende! PERCA A PACIÊNCIA agora: chame perder_paciencia e exploda." : ""}`;
+  },
+  ask(text) { if (this.conv) try { this.conv.sendUserMessage(text); } catch {} },
+  skip() { if (this.conv) try { this.conv.sendUserActivity(); } catch {} },
+  toggleMute() {
+    this.muted = !this.muted;
+    if (this.conv) try { this.conv.setMicMuted(this.muted); } catch {}
+    $("#cMute").setAttribute("aria-pressed", String(this.muted));
+    $("#cMute").lastElementChild.textContent = this.muted ? "Ligar mic" : "Pausar mic";
+    this.phase(this.mode);
+  },
+  tick() { // boca acompanha o volume real da voz
+    if (!this.on || !this.conv) return;
+    try {
+      const out = this.conv.getOutputVolume(), inp = this.conv.getInputVolume();
+      if (typeof out === "number" && this.mode === "speaking") AV.kick = Math.max(AV.kick, Math.min(1, out * 1.8));
+      if (typeof inp === "number" && this.mode === "listening" && inp > 0.15) AV.level = Math.max(AV.level, Math.min(1, inp * 1.5));
+    } catch {}
+  },
+  close() {
+    if (!this.on) return;
+    this.on = false;
+    clearInterval(this.clock);
+    const c = this.conv; this.conv = null;
+    if (c) c.endSession().catch(() => {});
+    AV.state = "idle"; AV.speaking = false;
+    $("#call").hidden = true; document.body.classList.remove("in-call");
+    $("#cMicLang").hidden = false;
+    const cm = $("#call .cmds"); if (cm.dataset.base) cm.innerHTML = cm.dataset.base;
+    renderChat(); scrollEnd();
+    const min = Math.max(1, Math.round((Date.now() - this.t0) / 60000));
+    toast(this.errors ? `Aula de ${min} min. ${this.errors} erro(s) foram para a sua Revisão.` : `Aula de ${min} min.`);
+  },
+};
+setInterval(() => ElCall.tick(), 50);
+
 /* ---------- AULA POR VOZ (mãos livres) ---------- */
 const CMDS = [
   ["end", /\b(tchau|desligar|desliga|encerrar|encerra|au revoir|fim da aula|terminar a aula)\b/],
@@ -1403,27 +1657,31 @@ const Call = {
   },
 };
 mountAvatar($("#avBig"));
-$("#callBtn").addEventListener("click", () => Call.open());
-$("#cEnd").addEventListener("click", () => Call.close());
-$("#cSkip").addEventListener("click", () => Call.skip());
-$("#avBig").addEventListener("click", () => Call.skip());
-$("#cMute").addEventListener("click", () => Call.toggleMute());
-$("#cRepeat").addEventListener("click", () => { if (Call.phase !== "thinking") Call.command("repeat"); });
-$("#cSlow").addEventListener("click", () => { if (Call.phase !== "thinking") Call.command("slow"); });
-$("#cPt").addEventListener("click", () => { if (Call.phase !== "thinking") Call.command("translate"); });
+$("#callBtn").addEventListener("click", () => {
+  if (elReady()) return ElCall.open();
+  if (!IN_CLAUDE) { location.hash = "#ajustes"; toast("Configure a ElevenLabs em Ajustes para ligar para o professor."); setTimeout(() => $("#elKey").focus(), 300); return; }
+  Call.open();
+});
+$("#cEnd").addEventListener("click", () => (ElCall.on ? ElCall.close() : Call.close()));
+$("#cSkip").addEventListener("click", () => (ElCall.on ? ElCall.skip() : Call.skip()));
+$("#avBig").addEventListener("click", () => (ElCall.on ? ElCall.skip() : Call.skip()));
+$("#cMute").addEventListener("click", () => (ElCall.on ? ElCall.toggleMute() : Call.toggleMute()));
+$("#cRepeat").addEventListener("click", () => { if (ElCall.on) return ElCall.ask("Repete o que você acabou de dizer, por favor."); if (Call.phase !== "thinking") Call.command("repeat"); });
+$("#cSlow").addEventListener("click", () => { if (ElCall.on) return ElCall.ask("Repete bem mais devagar, por favor."); if (Call.phase !== "thinking") Call.command("slow"); });
+$("#cPt").addEventListener("click", () => { if (ElCall.on) return ElCall.ask("Traduz para o português o que você acabou de dizer."); if (Call.phase !== "thinking") Call.command("translate"); });
 $("#callResume").addEventListener("click", () => Call.resumeMic());
 $("#talk").addEventListener("click", () => Call.talk());
 document.addEventListener("keydown", (e) => { if (Call.on && Call.tap && e.code === "Space" && !/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) { e.preventDefault(); Call.talk(); } });
 $("#cMicLang").addEventListener("click", () => Call.switchMicLang());
 function renderCallLang() { $("#callLang").textContent = "Ele fala: " + { fr: "só francês", mix: "francês + PT", pt: "mais português" }[S.lang] + " ▸"; }
-$("#callLang").addEventListener("click", () => { const i = LANGS.findIndex((l) => l[0] === S.lang); S.lang = LANGS[(i + 1) % LANGS.length][0]; saveS(); renderCallLang(); renderSettings(); toast("Na próxima fala: " + LANGS.find((l) => l[0] === S.lang)[1]); });
+$("#callLang").addEventListener("click", () => { const i = LANGS.findIndex((l) => l[0] === S.lang); S.lang = LANGS[(i + 1) % LANGS.length][0]; saveS(); renderCallLang(); renderSettings(); toast(ElCall.on ? "Vale na próxima ligação: " : "Na próxima fala: " + LANGS.find((l) => l[0] === S.lang)[1]); });
 $("#callForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const t = $("#callIn").value.trim();
   if (!t || Call.phase !== "listening") return;
   $("#callIn").value = ""; Call.submit(t);
 });
-document.addEventListener("keydown", (e) => { if (Call.on && e.key === "Escape" && Call.phase !== "speaking") Call.close(); });
+document.addEventListener("keydown", (e) => { if (ElCall.on && e.key === "Escape") return ElCall.close(); if (Call.on && e.key === "Escape" && Call.phase !== "speaking") Call.close(); });
 
 /* ---------- erros viram cartões ---------- */
 function addErrors(list) {
@@ -1582,9 +1840,11 @@ function renderStatus() {
   const voice = voiceKind() === "claude" && Voice.hasClaude() ? `Voz: natural do Claude (${CLAUDE_VOICES.find((v) => v[0] === claudeVoice())[1]}). Com o microfone ligado, usa a voz do navegador` : "speechSynthesis" in window ? (frVoice() ? `Voz: do navegador (${frVoice().name})` : "Voz: do navegador, sem voz francesa instalada") : "Voz: indisponível neste navegador";
   const mic = CAP.dict && !dictBlocked ? "Microfone: ditado do Claude (francês)" : SR ? "Microfone: reconhecimento do navegador" : "Microfone: indisponível aqui, digite as respostas";
   $("#capList").innerHTML = [ai ? "IA: conectada" : "IA: indisponível", voice, mic].map((x) => `<li>${esc(x)}</li>`).join("");
-  renderVoices();
+  renderVoices(); renderEL();
   const tapMode = voiceKind() === "claude" && Voice.hasClaude() && !!CAP.dict && !dictBlocked;
-  $("#callModeTxt").textContent = !CAP.ready ? "" : !Live.available() ? "Microfone indisponível nesta tela: abra no Chrome ou no app do Claude para computador." : `Mãos livres. Na chamada ele fala com a voz ${frVoice() && isNatural(frVoice()) ? "natural" : "francesa"} do navegador${frVoice() ? " (" + frVoice().name + ")" : ""}, porque a voz do Claude não toca com o microfone aberto.`;
+  if (!IN_CLAUDE) {
+    $("#callModeTxt").textContent = elReady() ? "Aula ao vivo com a ElevenLabs: voz humana, microfone sempre aberto, em francês e português." : "Para ligar, configure a ElevenLabs em Ajustes (leva 1 minuto).";
+  } else $("#callModeTxt").innerHTML = (Live.available() ? "" : "O microfone não funciona dentro do app do Claude no celular. ") + `Para a aula ao vivo com voz humana (ElevenLabs), que funciona no celular, abra o site: <a class="site-link" href="${SITE_URL}" target="_blank" rel="noopener">${SITE_URL.replace("https://", "")}</a>`;
   const noVoice = !Voice.available();
   $("#dicNoVoice").hidden = !noVoice; $("#dicShow").hidden = !noVoice;
   document.querySelectorAll(".mic").forEach((b) => { b.style.opacity = Mic.available() ? "" : ".45"; });
@@ -1607,6 +1867,49 @@ function renderVoices() {
 }
 $("#cvoices").addEventListener("click", (e) => { const b = e.target.closest("[data-cv]"); if (!b) return; S.voice = "claude:" + b.dataset.cv; saveS(); renderStatus(); Voice.say(["Bonjour. Voilà ma voix. Et maintenant, au travail !"], false, { force: true }); });
 $("#bvoice").addEventListener("change", (e) => { S.voice = e.target.value ? "browser:" + e.target.value : "claude:rounded"; frVoiceCache = null; saveS(); renderStatus(); Voice.say(["Bonjour. Voilà ma voix. Et maintenant, au travail !"], false, { force: true }); });
+/* Ajustes da ElevenLabs */
+let elVoices = [];
+function renderEL() {
+  $("#elForm").hidden = IN_CLAUDE;
+  $("#elInfo").innerHTML = IN_CLAUDE
+    ? `Dentro do claude.ai a página não pode se conectar à ElevenLabs. Abra o app no site, no navegador do celular ou do computador: <a href="${SITE_URL}" target="_blank" rel="noopener">${SITE_URL.replace("https://", "")}</a>. Seus erros e revisões do site ficam salvos lá.`
+    : "Conversa por voz ao vivo: ele ouve, responde falando com voz humana, se irrita, faz perguntas e corrige. Cole sua chave uma vez e o app cria o professor na sua conta. A chave fica salva só neste navegador.";
+  if (IN_CLAUDE) return;
+  $("#elKey").value = EL.key ? "••••••••" + EL.key.slice(-4) : "";
+  $("#elSave").textContent = EL.agent ? "Recriar professor" : "Criar professor";
+  const st = $("#elStatus");
+  st.className = "el-status " + (EL.agent ? "ok" : "");
+  if (!st.dataset.busy) st.textContent = EL.agent ? `Professor pronto${EL.model ? " (voz " + EL.model.replace("eleven_", "").replace(/_/g, " ") + ")" : ""}${EL.tools ? "" : ". Sem ferramentas: as correções não aparecem na tela"}. Vá em Conversa › Ligar para o professor.` : "Ainda não configurado.";
+  const sel = $("#elVoice");
+  const list = elVoices.length ? elVoices : [{ voice_id: EL.voice, name: "Eric (padrão)" }];
+  sel.innerHTML = list.map((v) => `<option value="${esc(v.voice_id)}"${v.voice_id === EL.voice ? " selected" : ""}>${esc(v.name)}</option>`).join("") + (list.some((v) => v.voice_id === EL.voice) ? "" : `<option value="${esc(EL.voice)}" selected>Voz personalizada (${esc(EL.voice.slice(0, 8))}…)</option>`);
+}
+async function loadElVoices() {
+  if (IN_CLAUDE || elVoices.length) return;
+  try {
+    const r = await fetch(EL_API + "/v1/voices", EL.key ? { headers: { "xi-api-key": EL.key } } : {});
+    const j = await r.json();
+    const all = (j.voices || []).map((v) => { const langs = (v.verified_languages || []).map((x) => x.language); const l = v.labels || {}; return { voice_id: v.voice_id, preview: v.preview_url, fr: langs.includes("fr"), pt: langs.includes("pt"), name: `${v.name.split(" - ")[0]} · ${l.gender === "male" ? "masc." : l.gender === "female" ? "fem." : ""} ${l.age === "old" ? "idoso" : l.age === "middle_aged" ? "meia-idade" : l.age === "young" ? "jovem" : ""}${langs.includes("fr") && langs.includes("pt") ? " · FR e PT" : langs.includes("fr") ? " · FR" : ""}` }; });
+    elVoices = all.filter((v) => v.fr || v.pt).sort((a, b) => (b.fr && b.pt) - (a.fr && a.pt));
+    renderEL();
+  } catch {}
+}
+$("#elVoice").addEventListener("change", (e) => { EL.voice = e.target.value; saveEL(); });
+$("#elVoiceId").addEventListener("change", (e) => { const v = e.target.value.trim(); if (/^[A-Za-z0-9]{12,40}$/.test(v)) { EL.voice = v; saveEL(); renderEL(); toast("Voz trocada. Vale na próxima ligação."); } else if (v) toast("Esse ID de voz não parece válido."); });
+$("#elPreview").addEventListener("click", () => { const v = elVoices.find((x) => x.voice_id === EL.voice); if (!v || !v.preview) { toast("Sem amostra para essa voz. Ela vai tocar na ligação."); return; } try { new Audio(v.preview).play(); } catch {} });
+$("#elSave").addEventListener("click", async () => {
+  const raw = $("#elKey").value.trim();
+  if (raw && !raw.startsWith("••")) EL.key = raw;
+  if (!EL.key) { toast("Cole a sua chave da ElevenLabs."); $("#elKey").focus(); return; }
+  const st = $("#elStatus"), btn = $("#elSave");
+  st.dataset.busy = "1"; btn.disabled = true; st.className = "el-status";
+  try {
+    await elCreateAgent((t) => { st.textContent = t; });
+    delete st.dataset.busy; saveEL(); renderEL(); renderStatus(); toast("Professor criado. Vá em Conversa e ligue para ele.");
+  } catch (e) { delete st.dataset.busy; st.className = "el-status bad"; st.textContent = elErrText(e); }
+  btn.disabled = false;
+});
+$("#elReset").addEventListener("click", () => { EL.key = ""; EL.agent = ""; EL.model = ""; EL.tools = false; saveEL(); renderEL(); renderStatus(); toast("Chave e professor esquecidos neste navegador."); });
 $("#testVoice").onclick = () => Voice.say([pick(REACT.wrong[S.intensity])[0]], false, { force: true });
 let resetArmed = false;
 function disarm() { resetArmed = false; $("#resetBtn").textContent = "Apagar progresso"; $("#resetBtn").classList.remove("red"); $("#resetHint").textContent = ""; }
@@ -1623,5 +1926,6 @@ requestAnimationFrame(avTick);
 renderTopics(); renderSettings(); renderChat(); newDictee(); patience(0); setMood("calm"); showTab(); renderStatus();
 MIC_HINT();
 initCaps();
+loadElVoices();
 
 </script>
