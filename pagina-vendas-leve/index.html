@@ -92,6 +92,13 @@ a{color:inherit}
 .depo img{border-radius:14px;width:100%;box-shadow:0 10px 26px #42182f22}
 .offer{background:radial-gradient(ellipse at 72% 22%,#873953,transparent 52%),var(--plum);color:#fff}
 .offer .intro .kicker{color:#f7d7bd}
+.timer{text-align:center;margin:0 auto 2.5rem;max-width:26rem}
+.timer-pill{display:inline-block;background:linear-gradient(90deg,#e0262b,#f7791b);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(.9rem,3.6vw,1.05rem);padding:.8rem 1.6rem;border-radius:99px;box-shadow:0 10px 24px #0004}
+.timer-row{display:flex;justify-content:center;align-items:flex-start;gap:.6rem;margin-top:1.3rem}
+.timer-row div{display:flex;flex-direction:column;align-items:center;gap:.55rem}
+.timer-row span{display:grid;place-items:center;width:clamp(4.6rem,22vw,5.6rem);aspect-ratio:1;border-radius:18px;background:#1c2433;color:#fff;font-size:clamp(2rem,9vw,2.6rem);font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 10px 22px #0005;border:1px solid #ffffff22}
+.timer-row small{font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#f3d9dd}
+.timer-row b{font-size:2rem;font-weight:800;line-height:1;margin-top:clamp(1.1rem,6vw,1.5rem);color:#fff}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;max-width:880px;margin:auto;align-items:start}
 .plan{background:#fffaf6;color:var(--ink);border-radius:22px;padding:1.75rem 1.5rem;display:flex;flex-direction:column;box-shadow:0 22px 55px #200d2470}
 .plan.best{border:3px solid #ffc5a0;position:relative}
@@ -212,6 +219,14 @@ footer p{opacity:.8}
 </section>
 
 <section class="offer section" id="oferta" aria-labelledby="oferta-h"><div class="wrap">
+  <div class="timer" role="timer" aria-label="Tempo restante da oferta">
+    <p class="timer-pill">Oferta limitada – termina em:</p>
+    <div class="timer-row">
+      <div><span id="t-h">00</span><small>Horas</small></div><b>:</b>
+      <div><span id="t-m">15</span><small>Minutos</small></div><b>:</b>
+      <div><span id="t-s">00</span><small>Segundos</small></div>
+    </div>
+  </div>
   <div class="intro"><p class="kicker">Oferta especial</p><h2 id="oferta-h" style="text-transform:none">Comece a criar seu primeiro porta-maternidade em crochê</h2></div>
   <div class="plans">
     <article class="plan">
@@ -286,6 +301,12 @@ footer p{opacity:.8}
   const fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Cuiaba', day: '2-digit', month: '2-digit', year: 'numeric' });
   const hoje = fmt.format(new Date()), [dd, mm, aa] = hoje.split('/');
   time.dateTime = `${aa}-${mm}-${dd}`; time.textContent = hoje; label.hidden = false;
+  const KEY='atelie-oferta-fim', DUR=15*60*1000, $=id=>document.getElementById(id);
+  let fim=0; try{fim=Number(localStorage.getItem(KEY))||0}catch(e){}
+  if(!fim||fim-Date.now()>DUR){fim=Date.now()+DUR;try{localStorage.setItem(KEY,String(fim))}catch(e){}}
+  const pad=n=>String(n).padStart(2,'0');
+  const tick=()=>{const s=Math.max(0,Math.round((fim-Date.now())/1000));$('t-h').textContent=pad(Math.floor(s/3600));$('t-m').textContent=pad(Math.floor(s%3600/60));$('t-s').textContent=pad(s%60);if(!s)clearInterval(iv)};
+  const iv=setInterval(tick,1000); tick();
 })();
 </script>
 </body>
