@@ -301,9 +301,7 @@ footer p{opacity:.8}
   const fmt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Cuiaba', day: '2-digit', month: '2-digit', year: 'numeric' });
   const hoje = fmt.format(new Date()), [dd, mm, aa] = hoje.split('/');
   time.dateTime = `${aa}-${mm}-${dd}`; time.textContent = hoje; label.hidden = false;
-  const KEY='atelie-oferta-fim', DUR=15*60*1000, $=id=>document.getElementById(id);
-  let fim=0; try{fim=Number(localStorage.getItem(KEY))||0}catch(e){}
-  if(!fim||fim-Date.now()>DUR){fim=Date.now()+DUR;try{localStorage.setItem(KEY,String(fim))}catch(e){}}
+  const $=id=>document.getElementById(id), fim=Date.now()+15*60*1000;
   const pad=n=>String(n).padStart(2,'0');
   const tick=()=>{const s=Math.max(0,Math.round((fim-Date.now())/1000));$('t-h').textContent=pad(Math.floor(s/3600));$('t-m').textContent=pad(Math.floor(s%3600/60));$('t-s').textContent=pad(s%60);if(!s)clearInterval(iv)};
   const iv=setInterval(tick,1000); tick();
