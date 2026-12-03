@@ -77,12 +77,15 @@ a{color:inherit}
 .checks li:last-child{border-bottom:0}
 .checks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
 .bonus-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
-.bonus-grid article{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bonus-grid article{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .bonus-grid img{aspect-ratio:1;object-fit:contain;padding:.6rem;background:var(--soft);width:100%}
-.bonus-grid div{padding:1rem}
+.bonus-grid div{padding:1rem;display:flex;flex-direction:column;flex:1}
 .bonus-grid small{font-weight:700;font-size:.78rem;letter-spacing:.1em;color:var(--accent)}
 .bonus-grid h3{font-size:1.05rem;margin:.25rem 0 .4rem}
 .bonus-grid p{color:var(--muted);font-size:.9rem}
+.bonus-grid .valor{margin-top:auto;padding-top:.6rem;font-size:.95rem;color:var(--muted)}
+.bonus-grid .valor del{text-decoration-color:#c0262d;text-decoration-thickness:2px;margin-right:.35rem}
+.bonus-grid .valor strong{color:var(--green);font-weight:800}
 .depo{background:var(--soft)}
 .depo .faixa{animation-duration:90s}
 .depo li{width:clamp(15rem,70vw,19rem)}
@@ -195,11 +198,11 @@ footer p{opacity:.8}
 <section class="section" id="bonus"><div class="wrap">
   <div class="intro"><p class="kicker">E tem mais</p><h2>5 bônus inclusos no acervo</h2><p>Separe os materiais, escolha as cores, confira a montagem e calcule quanto cobrar pela peça.</p></div>
   <div class="bonus-grid">
-    <article><img src="bonus/paletas.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 1</small><h3>Paletas do Quartinho</h3><p>Seis combinações de cores com sugestões para a base, o personagem e os detalhes.</p></div></article>
-    <article><img src="bonus/materiais.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 2</small><h3>Guia de Materiais</h3><p>Uma lista para separar fios, agulhas, bases e itens de acabamento antes de começar.</p></div></article>
-    <article><img src="bonus/montagem.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 3</small><h3>Checklist de Montagem</h3><p>Confira posição, firmeza, acabamento e embalagem antes de entregar a peça.</p></div></article>
-    <article><img src="bonus/precificacao.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 4</small><h3>Planilha de Precificação</h3><p>Calcule um preço sugerido a partir dos materiais, do tempo de trabalho e da margem desejada.</p></div></article>
-    <article><img src="bonus/encomenda.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 5</small><h3>Ficha de Encomenda</h3><p>Registre tema, cores, medidas, prazo e aprovação da cliente em um só lugar.</p></div></article>
+    <article><img src="bonus/paletas.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 1</small><h3>Paletas do Quartinho</h3><p>Seis combinações de cores com sugestões para a base, o personagem e os detalhes.</p><p class="valor"><del>R$ 47,90</del> <strong>GRÁTIS</strong></p></div></article>
+    <article><img src="bonus/materiais.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 2</small><h3>Guia de Materiais</h3><p>Uma lista para separar fios, agulhas, bases e itens de acabamento antes de começar.</p><p class="valor"><del>R$ 57,00</del> <strong>GRÁTIS</strong></p></div></article>
+    <article><img src="bonus/montagem.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 3</small><h3>Checklist de Montagem</h3><p>Confira posição, firmeza, acabamento e embalagem antes de entregar a peça.</p><p class="valor"><del>R$ 27,00</del> <strong>GRÁTIS</strong></p></div></article>
+    <article><img src="bonus/precificacao.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 4</small><h3>Planilha de Precificação</h3><p>Calcule um preço sugerido a partir dos materiais, do tempo de trabalho e da margem desejada.</p><p class="valor"><del>R$ 37,00</del> <strong>GRÁTIS</strong></p></div></article>
+    <article><img src="bonus/encomenda.webp" width="480" height="480" loading="lazy" decoding="async" alt=""><div><small>BÔNUS 5</small><h3>Ficha de Encomenda</h3><p>Registre tema, cores, medidas, prazo e aprovação da cliente em um só lugar.</p><p class="valor"><del>R$ 19,90</del> <strong>GRÁTIS</strong></p></div></article>
   </div>
 </div></section>
 
