@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essenza Estética Avançada | Tratamentos estéticos personalizados</title>
+  <meta name="description" content="Clínica de estética avançada com tratamentos personalizados: limpeza de pele, harmonização facial, bioestimuladores de colágeno, depilação a laser, tratamentos corporais e rejuvenescimento facial. Agende sua avaliação.">
+  <meta name="keywords" content="clínica de estética, estética avançada, harmonização facial, bioestimulador de colágeno, limpeza de pele, depilação a laser, rejuvenescimento facial">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FAF7F2">
+  <link rel="canonical" href="https://www.essenzaestetica.com.br/">
+
+  <!-- Open Graph / redes sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Essenza Estética Avançada">
+  <meta property="og:description" content="Realce sua beleza. Redescubra sua autoestima. Tratamentos estéticos personalizados que unem tecnologia, cuidado e atenção individual.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Fontes: Cormorant Garamond (títulos) + Manrope (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600&display=swap">
+
+  <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.remove("no-js")</script>
+</head>
+<body>
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Faixa de demonstração (controlada por config.demo) -->
+  <div class="demo-bar" id="demoBar" hidden>
+    <span class="demo-bar__dot" aria-hidden="true"></span>
+    <p><strong>Demonstração comercial</strong> — nome, contatos, endereço e imagens são ilustrativos até o envio dos dados reais da clínica.</p>
+    <button class="demo-bar__close" type="button" aria-label="Fechar aviso">&times;</button>
+  </div>
+
+  <!-- ============ 1. CABEÇALHO ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="Essenza Estética Avançada — início">
+        <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width=".8"/>
+          <path d="M24 6.5c-3.2 5.6-3.2 11.4 0 17.5 3.2-6.1 3.2-11.9 0-17.5Z" fill="none" stroke="var(--gold)" stroke-width=".9"/>
+          <text x="24" y="36" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="17" font-weight="500" fill="currentColor">E</text>
+        </svg>
+        <span class="logo__text">
+          <span class="logo__name" data-cfg="clinic.name">Essenza</span>
+          <span class="logo__desc" data-cfg="clinic.descriptor">Estética Avançada</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="#inicio" class="nav__link">Início</a></li>
+          <li><a href="#procedimentos" class="nav__link">Procedimentos</a></li>
+          <li><a href="#sobre" class="nav__link">Sobre Nós</a></li>
+          <li><a href="#contato" class="nav__link">Contato</a></li>
+        </ul>
+        <a href="#" class="btn btn--primary nav__cta" data-whatsapp>Agendar avaliação</a>
+        <div class="nav__mobile-info">
+          <p data-cfg="clinic.whatsappDisplay"></p>
+          <p data-cfg="clinic.instagramHandle"></p>
+        </div>
+      </nav>
+
+      <a href="#" class="btn btn--primary header__cta" data-whatsapp>Agendar avaliação</a>
+
+      <button class="burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ============ 2. HERO ============ -->
+    <section class="hero" id="inicio">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow reveal">Clínica de estética avançada</p>
+          <h1 class="hero__title reveal" data-delay="1">
+            Realce sua beleza.<br>
+            <em>Redescubra sua autoestima.</em>
+          </h1>
+          <p class="hero__lead reveal" data-delay="2">
+            Tratamentos estéticos personalizados que unem tecnologia, cuidado e atenção às suas necessidades individuais.
+          </p>
+          <div class="hero__actions reveal" data-delay="3">
+            <a href="#" class="btn btn--primary btn--lg" data-whatsapp>
+              Agende sua avaliação
+              <svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#procedimentos" class="link-underline">Conheça os procedimentos</a>
+          </div>
+          <ul class="hero__pillars reveal" data-delay="4">
+            <li>Avaliação individual</li>
+            <li>Protocolos personalizados</li>
+            <li>Resultados naturais</li>
+          </ul>
+        </div>
+
+        <div class="hero__media">
+          <div class="hero__arch reveal-img">
+            <img src="assets/img/hero.webp" alt="Retrato editorial de mulher com pele natural sob iluminação suave" width="1100" height="1400" fetchpriority="high">
+          </div>
+          <div class="hero__badge reveal" data-delay="3">
+            <span class="hero__badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3c-2.4 4.2-2.4 8.6 0 13 2.4-4.4 2.4-8.8 0-13Z"/><path d="M4 14c3.2.6 5.9 2.1 8 5 2.1-2.9 4.8-4.4 8-5"/></svg>
+            </span>
+            <span>
+              <strong>Cuidado sob medida</strong>
+              <small>Cada protocolo começa pela escuta</small>
+            </span>
+          </div>
+          <span class="hero__ring" aria-hidden="true"></span>
+        </div>
+      </div>
+      <a href="#diferenciais" class="hero__scroll" aria-label="Rolar para a próxima seção"><span></span></a>
+    </section>
+
+    <!-- ============ 3. DIFERENCIAIS ============ -->
+    <section class="section features" id="diferenciais" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title" class="visually-hidden">Nossos diferenciais</h2>
+        <ul class="features__grid">
+          <li class="feature reveal">
+            <span class="feature__num">01</span>
+            <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="16" r="7"/><path d="M10 40c1.8-7.4 7.2-11 14-11s12.2 3.6 14 11"/><path d="M33 9.5l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.2-2.4 1.2.5-2.6-1.9-1.8 2.6-.4Z" class="accent"/>
+            </svg>
+            <h3>Atendimento personalizado</h3>
+            <p>Você é recebida pelo nome, ouvida com atenção e acompanhada pela mesma equipe do início ao fim.</p>
+          </li>
+          <li class="feature reveal" data-delay="1">
+            <span class="feature__num">02</span>
+            <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <rect x="9" y="9" width="30" height="30" rx="15"/><circle cx="24" cy="24" r="7"/><path d="M24 4v5M24 39v5M4 24h5M39 24h5" class="accent"/>
+            </svg>
+            <h3>Tecnologia estética avançada</h3>
+            <p>Equipamentos atualizados e técnicas reconhecidas, escolhidos para oferecer segurança e precisão.</p>
+          </li>
+          <li class="feature reveal" data-delay="2">
+            <span class="feature__num">03</span>
+            <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 40s-14-8.4-14-19a8 8 0 0 1 14-5.3A8 8 0 0 1 38 21c0 10.6-14 19-14 19Z"/><path d="M18 22h4l2-4 3 8 2-4h3" class="accent"/>
+            </svg>
+            <h3>Cuidado individualizado</h3>
+            <p>Planos construídos a partir da sua pele, da sua rotina e dos seus objetivos — nunca protocolos prontos.</p>
+          </li>
+          <li class="feature reveal" data-delay="3">
+            <span class="feature__num">04</span>
+            <svg class="feature__icon" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M8 40V22L24 9l16 13v18"/><path d="M19 40V29h10v11"/><path d="M32 6c-1.6 2.8-1.6 5.6 0 8.4 1.6-2.8 1.6-5.6 0-8.4Z" class="accent"/>
+            </svg>
+            <h3>Ambiente acolhedor</h3>
+            <p>Um espaço pensado para o seu bem-estar: silencioso, aconchegante e reservado em cada detalhe.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 4. PROCEDIMENTOS ============ -->
+    <section class="section procedures" id="procedimentos" aria-labelledby="proc-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow reveal">Nossos procedimentos</p>
+            <h2 id="proc-title" class="section-title reveal" data-delay="1">Tratamentos pensados <em>para você</em></h2>
+          </div>
+          <p class="section-head__text reveal" data-delay="2">
+            Do cuidado diário da pele aos protocolos de rejuvenescimento, cada tratamento é indicado após uma avaliação individual.
+          </p>
+        </header>
+
+        <div class="filters reveal" role="tablist" aria-label="Filtrar procedimentos" id="filters"></div>
+
+        <!-- Cards gerados a partir de js/config.js -->
+        <div class="proc-grid" id="procGrid"></div>
+
+        <div class="procedures__foot reveal">
+          <p>Não sabe por onde começar? A avaliação indica o caminho ideal para você.</p>
+          <a href="#" class="btn btn--outline" data-whatsapp>Quero ser avaliada</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. SOBRE ============ -->
+    <section class="section about" id="sobre" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__media">
+          <figure class="about__frame reveal-img">
+            <img src="assets/img/sobre.webp" alt="Ambiente elegante da clínica, com poltrona, plantas e iluminação natural" width="1100" height="1350" loading="lazy">
+          </figure>
+          <p class="about__caption" aria-hidden="true"><span data-cfg="clinic.name">Essenza</span> — desde o primeiro olhar</p>
+        </div>
+
+        <div class="about__content">
+          <p class="eyebrow reveal">Sobre a clínica</p>
+          <h2 id="about-title" class="section-title reveal" data-delay="1">A beleza que já existe em você, <em>cuidada com precisão</em></h2>
+          <p class="reveal" data-delay="2">
+            A <strong data-cfg="clinic.fullName">Essenza Estética Avançada</strong> nasceu de uma convicção simples: a estética mais bonita é aquela que respeita quem você é. Por isso, nossos tratamentos buscam realçar seus traços com naturalidade — nunca transformá-los.
+          </p>
+          <p class="reveal" data-delay="2">
+            Unimos tecnologia de ponta, conhecimento técnico e um olhar atento para cada pessoa que recebemos. Aqui, cada atendimento é individual, cada plano é construído com você e cada etapa é acompanhada de perto, com ética, transparência e cuidado com o seu bem-estar.
+          </p>
+
+          <ul class="values">
+            <li class="reveal" data-delay="1"><span>Beleza natural</span>Resultados harmônicos, que preservam sua identidade.</li>
+            <li class="reveal" data-delay="2"><span>Bem-estar</span>Conforto, acolhimento e tranquilidade em todas as etapas.</li>
+            <li class="reveal" data-delay="3"><span>Individualidade</span>Indicações honestas, feitas para o seu caso.</li>
+          </ul>
+
+          <a href="#" class="btn btn--primary reveal" data-whatsapp>Agendar avaliação</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. EXPERIÊNCIA ============ -->
+    <section class="section experience" id="experiencia" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Experiência <span data-cfg="clinic.name">Essenza</span></p>
+          <h2 id="exp-title" class="section-title reveal" data-delay="1">Uma jornada de cuidado, <em>do primeiro contato ao resultado</em></h2>
+        </header>
+
+        <ol class="steps" id="steps">
+          <li class="step reveal">
+            <span class="step__num">1</span>
+            <h3>Agendamento</h3>
+            <p>Você fala com nossa equipe pelo WhatsApp e escolhe o melhor dia e horário para a sua visita.</p>
+          </li>
+          <li class="step reveal" data-delay="1">
+            <span class="step__num">2</span>
+            <h3>Avaliação individual</h3>
+            <p>Conversamos sobre seus objetivos, histórico e rotina, e analisamos sua pele com atenção.</p>
+          </li>
+          <li class="step reveal" data-delay="2">
+            <span class="step__num">3</span>
+            <h3>Planejamento personalizado</h3>
+            <p>Apresentamos um plano claro: procedimentos indicados, número de sessões e cuidados.</p>
+          </li>
+          <li class="step reveal" data-delay="3">
+            <span class="step__num">4</span>
+            <h3>Tratamento e acompanhamento</h3>
+            <p>Realizamos cada sessão com cuidado e seguimos acompanhando sua evolução de perto.</p>
+          </li>
+        </ol>
+        <div class="experience__cta reveal">
+          <a href="#" class="btn btn--primary" data-whatsapp>Começar pelo agendamento</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. ESPAÇO / GALERIA ============ -->
+    <section class="section space" id="espaco" aria-labelledby="space-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow reveal">Conheça nosso espaço</p>
+            <h2 id="space-title" class="section-title reveal" data-delay="1">Um refúgio pensado <em>para o seu bem-estar</em></h2>
+          </div>
+          <p class="section-head__text reveal" data-delay="2">Ambientes serenos, iluminação suave e privacidade em cada sala. Toque nas imagens para ampliar.</p>
+        </header>
+
+        <div class="gallery">
+          <button class="gallery__item gallery__item--a reveal-img" type="button" data-index="0">
+            <img src="assets/img/espaco-recepcao.webp" alt="Recepção com poltrona, aparador de madeira e plantas" width="1400" height="1000" loading="lazy">
+            <span class="gallery__label">Recepção</span>
+          </button>
+          <button class="gallery__item gallery__item--b reveal-img" type="button" data-index="1">
+            <img src="assets/img/espaco-sala.webp" alt="Sala de espera em tons neutros com espelho redondo" width="900" height="1100" loading="lazy">
+            <span class="gallery__label">Sala de espera</span>
+          </button>
+          <button class="gallery__item gallery__item--c reveal-img" type="button" data-index="2">
+            <img src="assets/img/espaco-ambiente.webp" alt="Ambiente de bem-estar com banheira e vegetação" width="900" height="1100" loading="lazy">
+            <span class="gallery__label">Ambiente de bem-estar</span>
+          </button>
+          <button class="gallery__item gallery__item--d reveal-img" type="button" data-index="3">
+            <img src="assets/img/espaco-detalhes.webp" alt="Detalhes da sala de atendimento: sérum e rolo de quartzo rosa" width="1400" height="1000" loading="lazy">
+            <span class="gallery__label">Sala de atendimento</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. DEPOIMENTOS ============ -->
+    <section class="section testimonials" id="depoimentos" aria-labelledby="test-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="eyebrow reveal">Depoimentos</p>
+          <h2 id="test-title" class="section-title reveal" data-delay="1">O que dizem <em>nossas clientes</em></h2>
+          <p class="section-head__text reveal" data-delay="2" data-demo-only>
+            Espaço reservado para avaliações reais. Nesta demonstração, nenhum depoimento ou resultado foi inventado.
+          </p>
+        </header>
+
+        <div class="test-grid">
+          <article class="test-card test-card--placeholder reveal">
+            <span class="test-card__tag">Espaço reservado</span>
+            <svg class="test-card__quote" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 30V17C0 7.6 5 1.9 15 0l1.5 4C11 5.6 8.3 8.8 8 13.5h7V30H0Zm22 0V17c0-9.4 5-15.1 15-17l1.5 4C33 5.6 30.3 8.8 30 13.5h7V30H22Z"/></svg>
+            <p class="test-card__text">[Depoimento real da cliente — inserir texto autorizado]</p>
+            <footer class="test-card__author">
+              <span class="test-card__avatar" aria-hidden="true"></span>
+              <span><strong>[Nome da cliente]</strong><small>[Procedimento realizado]</small></span>
+            </footer>
+          </article>
+          <article class="test-card test-card--placeholder reveal" data-delay="1">
+            <span class="test-card__tag">Espaço reservado</span>
+            <svg class="test-card__quote" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 30V17C0 7.6 5 1.9 15 0l1.5 4C11 5.6 8.3 8.8 8 13.5h7V30H0Zm22 0V17c0-9.4 5-15.1 15-17l1.5 4C33 5.6 30.3 8.8 30 13.5h7V30H22Z"/></svg>
+            <p class="test-card__text">[Depoimento real da cliente — inserir texto autorizado]</p>
+            <footer class="test-card__author">
+              <span class="test-card__avatar" aria-hidden="true"></span>
+              <span><strong>[Nome da cliente]</strong><small>[Procedimento realizado]</small></span>
+            </footer>
+          </article>
+          <article class="test-card test-card--placeholder reveal" data-delay="2">
+            <span class="test-card__tag">Espaço reservado</span>
+            <svg class="test-card__quote" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 30V17C0 7.6 5 1.9 15 0l1.5 4C11 5.6 8.3 8.8 8 13.5h7V30H0Zm22 0V17c0-9.4 5-15.1 15-17l1.5 4C33 5.6 30.3 8.8 30 13.5h7V30H22Z"/></svg>
+            <p class="test-card__text">[Depoimento real da cliente — inserir texto autorizado]</p>
+            <footer class="test-card__author">
+              <span class="test-card__avatar" aria-hidden="true"></span>
+              <span><strong>[Nome da cliente]</strong><small>[Procedimento realizado]</small></span>
+            </footer>
+          </article>
+        </div>
+        <p class="test-note reveal">
+          Avaliações publicadas somente com autorização das clientes. Resultados variam de pessoa para pessoa.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 9. FAQ ============ -->
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq__grid">
+        <div class="faq__intro">
+          <p class="eyebrow reveal">Perguntas frequentes</p>
+          <h2 id="faq-title" class="section-title reveal" data-delay="1">Tire suas <em>dúvidas</em></h2>
+          <p class="reveal" data-delay="2">Não encontrou o que procurava? Nossa equipe responde pessoalmente pelo WhatsApp.</p>
+          <a href="#" class="link-underline reveal" data-delay="3" data-whatsapp data-message="Olá! Tenho uma dúvida sobre os tratamentos da Essenza.">Falar com a equipe</a>
+        </div>
+        <!-- Itens gerados a partir de js/config.js -->
+        <div class="accordion" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ============ 10. CHAMADA FINAL ============ -->
+    <section class="final-cta" id="agendar" aria-labelledby="cta-title">
+      <div class="final-cta__bg" aria-hidden="true">
+        <img src="assets/img/cta.webp" alt="" width="1800" height="1000" loading="lazy">
+      </div>
+      <div class="container final-cta__inner">
+        <p class="eyebrow eyebrow--light reveal">Agende sua avaliação</p>
+        <h2 id="cta-title" class="final-cta__title reveal" data-delay="1">Seu próximo passo para cuidar de você <em>começa aqui.</em></h2>
+        <p class="final-cta__lead reveal" data-delay="2">Agende uma avaliação e descubra quais tratamentos são adequados às suas necessidades.</p>
+        <a href="#" class="btn btn--gold btn--lg reveal" data-delay="3" data-whatsapp>
+          <svg class="btn__wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.2 1.7 2.7 3 4.6 3.8 1.6.6 2.3.7 3.1.5.6-.1 1.3-.6 1.6-1.2.2-.4.2-.9.1-1.2l-.6-.3Z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <p class="final-cta__note reveal" data-delay="4">Resposta em horário comercial · Sem compromisso</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 11. RODAPÉ ============ -->
+  <footer class="footer" id="contato">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" class="logo logo--light" aria-label="Voltar ao início">
+          <svg class="logo__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width=".8"/>
+            <path d="M24 6.5c-3.2 5.6-3.2 11.4 0 17.5 3.2-6.1 3.2-11.9 0-17.5Z" fill="none" stroke="var(--gold)" stroke-width=".9"/>
+            <text x="24" y="36" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="17" font-weight="500" fill="currentColor">E</text>
+          </svg>
+          <span class="logo__text">
+            <span class="logo__name" data-cfg="clinic.name">Essenza</span>
+            <span class="logo__desc" data-cfg="clinic.descriptor">Estética Avançada</span>
+          </span>
+        </a>
+        <p class="footer__slogan" data-cfg="clinic.slogan">Beleza natural, cuidado individual.</p>
+        <a href="#" class="btn btn--gold" data-whatsapp>Agendar avaliação</a>
+      </div>
+
+      <div class="footer__col">
+        <h3>Endereço</h3>
+        <address>
+          <a id="footerAddress" href="#" target="_blank" rel="noopener"></a>
+        </address>
+      </div>
+
+      <div class="footer__col">
+        <h3>Horário</h3>
+        <ul class="footer__hours" id="footerHours"></ul>
+      </div>
+
+      <div class="footer__col">
+        <h3>Contato</h3>
+        <ul class="footer__contact">
+          <li>
+            <a href="#" data-whatsapp>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>
+              <span data-cfg="clinic.whatsappDisplay"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#" id="instagramLink" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.3" cy="6.7" r="1.1"/></svg>
+              <span data-cfg="clinic.instagramHandle"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#" id="emailLink">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span data-cfg="clinic.email"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="Links do rodapé">
+        <h3>Navegação</h3>
+        <ul class="footer__links">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#procedimentos">Procedimentos</a></li>
+          <li><a href="#sobre">Sobre Nós</a></li>
+          <li><a href="#espaco">Nosso espaço</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> <span data-cfg="clinic.fullName">Essenza Estética Avançada</span>. Todos os direitos reservados.</p>
+      <p data-cfg="clinic.technicalLead"></p>
+      <p class="footer__demo" data-demo-only>Versão demonstrativa · informações ilustrativas</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp -->
+  <a href="#" class="wa-float" data-whatsapp aria-label="Agendar avaliação pelo WhatsApp">
+    <span class="wa-float__tip">Agende sua avaliação</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.6-.5-1-1.1-1.4-1.8-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.4-.9 2.2.1 1 .5 2 1.1 2.8 1.2 1.7 2.7 3 4.6 3.8 1.6.6 2.3.7 3.1.5.6-.1 1.3-.6 1.6-1.2.2-.4.2-.9.1-1.2l-.6-.3Z"/></svg>
+  </a>
+
+  <!-- Lightbox da galeria -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeria de imagens" hidden>
+    <button class="lightbox__close" type="button" aria-label="Fechar galeria">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Imagem anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Próxima imagem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
