@@ -397,4 +397,36 @@
       btn.replaceWith(iframe);
     });
   });
+
+  /* ---------- 14. Carrossel do espaço ---------- */
+  var track = $("#carouselTrack");
+  if (track) {
+    var slides = $$(".carousel__slide", track);
+    var count = $("#carouselCount");
+    var bar = $("#carouselBar");
+    var step = function () { return slides[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0); };
+    var update = function () {
+      var max = track.scrollWidth - track.clientWidth;
+      var i = Math.min(slides.length - 1, Math.round(track.scrollLeft / step()));
+      if (max > 0 && track.scrollLeft >= max - 4) i = slides.length - 1;
+      count.textContent = (i + 1) + " / " + slides.length;
+      bar.style.width = (max > 0 ? Math.max(track.clientWidth / track.scrollWidth, track.scrollLeft / max) : 1) * 100 + "%";
+    };
+    var go = function (dir) {
+      var max = track.scrollWidth - track.clientWidth;
+      var target = track.scrollLeft + dir * step();
+      if (dir > 0 && track.scrollLeft >= max - 4) target = 0;
+      if (dir < 0 && track.scrollLeft <= 4) target = max;
+      track.scrollTo({ left: target, behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    $("#carouselPrev").addEventListener("click", function () { go(-1); });
+    $("#carouselNext").addEventListener("click", function () { go(1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+    track.addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
 })();

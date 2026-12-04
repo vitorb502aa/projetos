@@ -302,13 +302,25 @@
             <p class="eyebrow reveal">Nosso espaço</p>
             <h2 id="space-title" class="section-title reveal" data-delay="1">Um ambiente pensado <em>para o seu conforto</em></h2>
           </div>
-          <p class="section-head__text reveal" data-delay="2">Estrutura completa em Formiga/MG, com salas de atendimento equipadas e acolhedoras. Toque nas imagens para ampliar.</p>
+          <p class="section-head__text reveal" data-delay="2">Estrutura completa em Formiga/MG, com salas de atendimento equipadas e acolhedoras. Arraste para o lado ou use as setas; toque numa foto para ampliar.</p>
         </header>
-        <div class="gallery" data-gallery>
-          <button class="gallery__item gallery__item--a reveal-img" type="button"><img src="assets/img/espaco-fachada.webp" alt="Fachada da Clínica Nova Pele Estética" width="1400" height="933" loading="lazy"><span class="gallery__label">Fachada</span></button>
-          <button class="gallery__item gallery__item--b reveal-img" type="button"><img src="assets/img/espaco-recepcao.webp" alt="Recepção com expositor de dermocosméticos" width="1100" height="733" loading="lazy"><span class="gallery__label">Recepção</span></button>
-          <button class="gallery__item gallery__item--c reveal-img" type="button"><img src="assets/img/espaco-sala.webp" alt="Sala de procedimentos com maca e equipamentos" width="1100" height="733" loading="lazy"><span class="gallery__label">Sala de procedimentos</span></button>
-          <button class="gallery__item gallery__item--d reveal-img" type="button"><img src="assets/img/espaco-atendimento.webp" alt="Sala de atendimento e avaliação" width="1400" height="933" loading="lazy"><span class="gallery__label">Sala de atendimento</span></button>
+        <div class="carousel reveal">
+          <div class="carousel__track" id="carouselTrack" data-gallery tabindex="0" aria-label="Fotos da clínica">
+            <button class="gallery__item carousel__slide" type="button"><img src="assets/img/espaco-1-fachada.webp" alt="Fachada da Clínica Nova Pele Estética" width="1200" height="800" loading="lazy"><span class="gallery__label">Fachada</span></button>
+            <button class="gallery__item carousel__slide" type="button"><img src="assets/img/espaco-2-recepcao.webp" alt="Recepção com balcão e logotipo da clínica" width="1200" height="800" loading="lazy"><span class="gallery__label">Recepção</span></button>
+            <button class="gallery__item carousel__slide" type="button"><img src="assets/img/espaco-3-dermocosmeticos.webp" alt="Recepção com expositor de dermocosméticos" width="1200" height="800" loading="lazy"><span class="gallery__label">Recepção e dermocosméticos</span></button>
+            <button class="gallery__item carousel__slide" type="button"><img src="assets/img/espaco-4-corredor.webp" alt="Corredor que leva às salas de atendimento" width="1200" height="800" loading="lazy"><span class="gallery__label">Corredor de acesso às salas</span></button>
+            <button class="gallery__item carousel__slide" type="button"><img src="assets/img/espaco-5-sala.webp" alt="Sala de atendimento com maca e bancada" width="1200" height="800" loading="lazy"><span class="gallery__label">Sala de atendimento</span></button>
+            <button class="gallery__item carousel__slide" type="button"><img src="assets/img/espaco-6-sala.webp" alt="Sala de procedimentos com maca e equipamentos" width="1200" height="800" loading="lazy"><span class="gallery__label">Sala de procedimentos</span></button>
+            <button class="gallery__item carousel__slide" type="button"><img src="assets/img/espaco-7-sala.webp" alt="Consultório de avaliação com mesa e certificados" width="1200" height="800" loading="lazy"><span class="gallery__label">Consultório de avaliação</span></button>
+            <button class="gallery__item carousel__slide" type="button"><img src="assets/img/espaco-8-sala.webp" alt="Consultório integrado à sala de procedimentos" width="1200" height="800" loading="lazy"><span class="gallery__label">Consultório e sala de procedimentos</span></button>
+          </div>
+          <div class="carousel__controls">
+            <span class="carousel__count" id="carouselCount" aria-live="polite">1 / 8</span>
+            <div class="carousel__bar" aria-hidden="true"><span id="carouselBar"></span></div>
+            <button class="carousel__btn" type="button" id="carouselPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="carousel__btn" type="button" id="carouselNext" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
         </div>
       </div>
     </section>

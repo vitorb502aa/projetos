@@ -116,6 +116,29 @@
 .post__more::after { content: " →"; transition: margin .3s; }
 .post:hover .post__more::after { margin-left: 6px; }
 
+/* Carrossel do espaço */
+.carousel { position: relative; }
+.carousel__track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * 22px) / 2.4); column-gap: 22px;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  padding-bottom: 4px;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track:focus-visible { outline: 1.5px solid var(--gold); outline-offset: 6px; }
+.carousel__slide { min-width: 0; aspect-ratio: 3 / 2; scroll-snap-align: start; }
+.carousel__slide img { transform: none !important; }
+.carousel__slide:hover img { transform: scale(1.04) !important; }
+.carousel__controls { display: flex; align-items: center; gap: 18px; margin-top: 30px; }
+.carousel__count { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--brown); min-width: 56px; }
+.carousel__bar { flex: 1; height: 1px; background: var(--line); position: relative; }
+.carousel__bar span { position: absolute; left: 0; top: -1px; height: 3px; width: 20%; background: var(--espresso); border-radius: 2px; transition: width .3s var(--ease); }
+.carousel__btn {
+  width: 52px; height: 52px; flex: none; border-radius: 50%; border: 1px solid var(--line);
+  display: grid; place-items: center; color: var(--espresso); transition: background .35s, color .35s, border-color .35s;
+}
+.carousel__btn:hover { background: var(--espresso); border-color: var(--espresso); color: #fff; }
+.carousel__btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
 .footer { background: #0A1E38; }
 
 /* Responsivo */
@@ -125,6 +148,7 @@
 }
 @media (max-width: 1100px) {
   .blog__grid { grid-template-columns: repeat(2, 1fr); }
+  .carousel__track { grid-auto-columns: calc((100% - 22px) / 1.6); }
 }
 @media (max-width: 960px) {
   .laser__grid, .about__grid--reverse { grid-template-columns: 1fr; }
@@ -135,6 +159,8 @@
 }
 @media (max-width: 640px) {
   .results__grid, .blog__grid { grid-template-columns: 1fr; }
+  .carousel__track { grid-auto-columns: 86%; column-gap: 14px; }
+  .carousel__btn { width: 46px; height: 46px; }
   .result .gallery__label { font-size: 16px; }
   .proc-card__top { padding: 22px 24px 0; }
   .proc-card--text .proc-card__body { padding: 14px 24px 26px; }
