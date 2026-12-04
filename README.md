@@ -115,3 +115,9 @@ O texto é lido no próprio navegador e vira um mundo com flashcards, quiz, V ou
 Para criar uma matéria, copie um objeto de `WORLDS` e preencha `flashcards`, `quiz`, `tf`, `pairs`, `seq` e `cases`.
 
 > Conteúdo para fins educacionais, não revisado por médicos. Sempre confira condutas em referências atualizadas.
+
+---
+
+## Outros projetos neste repositório
+
+- **`hamburgueria/`**: cardápio digital de hamburgueria com pedido pelo WhatsApp (demonstração). Veja `hamburgueria/README.md`.

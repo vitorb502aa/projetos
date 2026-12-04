@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brasa Negra · Hamburgueria Artesanal · Cardápio Digital</title>
+  <meta name="description" content="Cardápio digital da Brasa Negra Hamburgueria Artesanal. Monte seu pedido e envie pelo WhatsApp.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brasa Negra · Cardápio Digital">
+  <meta property="og:description" content="Hambúrgueres artesanais na brasa. Peça pelo WhatsApp.">
+  <meta property="og:image" content="img/banner.jpg">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/banner.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#cardapio">Pular para o cardápio</a>
+
+  <!-- ================= CABEÇALHO ================= -->
+  <header class="hero" id="topo">
+    <div class="hero__banner">
+      <img id="heroBanner" src="img/banner.jpg" alt="" width="1400" height="800">
+    </div>
+    <div class="hero__content wrap">
+      <img class="hero__logo" id="heroLogo" src="img/logo.svg" alt="Logotipo" width="96" height="96">
+      <div class="hero__text">
+        <p class="hero__kicker" id="heroSubtitle">Hamburgueria Artesanal</p>
+        <h1 class="hero__title" id="heroName">Brasa Negra</h1>
+        <p class="hero__desc" id="heroDesc"></p>
+      </div>
+      <button class="status" id="statusBtn" type="button" aria-haspopup="dialog">
+        <span class="status__dot"></span>
+        <span class="status__text" id="statusText">Verificando horário…</span>
+        <span class="status__more">Ver horários e informações ›</span>
+      </button>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </header>
+
+  <!-- ================= NAVEGAÇÃO ================= -->
+  <div class="topbar" id="topbar">
+    <div class="wrap topbar__inner">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg>
+        <input id="search" type="search" placeholder="Buscar no cardápio" autocomplete="off" aria-label="Buscar no cardápio">
+      </label>
+      <nav class="tabs" id="tabs" aria-label="Categorias"></nav>
+    </div>
+  </div>
+
+  <!-- ================= CARDÁPIO ================= -->
+  <main id="cardapio" class="wrap menu" tabindex="-1">
+    <section class="featured" id="featured" aria-label="Destaques"></section>
+    <div id="sections"></div>
+    <p class="empty-search" id="emptySearch" hidden>Nenhum item encontrado. Tente outro termo.</p>
+  </main>
+
+  <footer class="footer wrap" id="footer"></footer>
+
+  <!-- ================= BARRA DO CARRINHO ================= -->
+  <button class="cartbar" id="cartBar" type="button" hidden aria-haspopup="dialog">
+    <span class="cartbar__count" id="cartBarCount">0</span>
+    <span class="cartbar__label">Ver sacola</span>
+    <span class="cartbar__total" id="cartBarTotal">R$ 0,00</span>
+  </button>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- ================= MODAL DO PRODUTO ================= -->
+  <section class="sheet sheet--product" id="productSheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden tabindex="-1">
+    <button class="sheet__close" type="button" data-close aria-label="Fechar">✕</button>
+    <div class="sheet__scroll">
+      <div class="pimg"><img id="pImg" alt="" width="720" height="540"></div>
+      <div class="sheet__body">
+        <h2 class="ptitle" id="pTitle"></h2>
+        <p class="pdesc" id="pDesc"></p>
+        <p class="pprice" id="pPrice"></p>
+        <form id="pForm" novalidate>
+          <div id="pGroups"></div>
+          <div class="group">
+            <div class="group__head">
+              <div>
+                <h3 class="group__title"><label for="pObs">Alguma observação?</label></h3>
+                <p class="group__hint">Ex.: sem cebola, molho à parte…</p>
+              </div>
+            </div>
+            <textarea id="pObs" maxlength="140" rows="2" placeholder="Escreva aqui (opcional)"></textarea>
+            <p class="counter"><span id="pObsCount">0</span>/140</p>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="sheet__footer">
+      <div class="stepper" aria-label="Quantidade">
+        <button type="button" id="pMinus" aria-label="Diminuir quantidade">−</button>
+        <output id="pQty" aria-live="polite">1</output>
+        <button type="button" id="pPlus" aria-label="Aumentar quantidade">+</button>
+      </div>
+      <button class="btn btn--primary btn--grow" type="submit" form="pForm" id="pAdd">
+        <span>Adicionar</span><span id="pAddTotal">R$ 0,00</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= SACOLA / CHECKOUT ================= -->
+  <section class="sheet sheet--cart" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden tabindex="-1">
+    <header class="sheet__header">
+      <h2 id="cartTitle">Sua sacola</h2>
+      <button class="sheet__close sheet__close--inline" type="button" data-close aria-label="Fechar">✕</button>
+    </header>
+    <div class="sheet__scroll">
+      <div class="sheet__body">
+        <div id="cartEmpty" class="cart-empty" hidden>
+          <div class="cart-empty__icon">🍔</div>
+          <p>Sua sacola está vazia.</p>
+          <button class="btn btn--ghost" type="button" data-close>Ver cardápio</button>
+        </div>
+
+        <div id="cartContent">
+          <ul class="cart-list" id="cartList"></ul>
+          <button class="link-btn" type="button" data-close>+ Adicionar mais itens</button>
+
+          <form id="checkoutForm" novalidate autocomplete="on">
+            <!-- Entrega ou retirada -->
+            <fieldset class="block">
+              <legend class="block__title">Como você quer receber?</legend>
+              <div class="segmented" id="modeSeg">
+                <label><input type="radio" name="modo" value="entrega" checked><span>🛵 Entrega<small id="modeDeliveryTime"></small></span></label>
+                <label id="pickupOption"><input type="radio" name="modo" value="retirada"><span>🏃 Retirada<small id="modePickupTime"></small></span></label>
+              </div>
+            </fieldset>
+
+            <!-- Dados do cliente -->
+            <fieldset class="block">
+              <legend class="block__title">Seus dados</legend>
+              <div class="field">
+                <label for="fNome">Nome *</label>
+                <input id="fNome" name="nome" type="text" autocomplete="name" maxlength="60" placeholder="Como devemos te chamar?">
+                <p class="field__error" data-for="fNome"></p>
+              </div>
+
+              <div id="addressFields">
+                <div class="field" id="bairroField">
+                  <label for="fBairro">Bairro *</label>
+                  <select id="fBairro" name="bairro"></select>
+                  <input id="fBairroTxt" name="bairroTxt" type="text" maxlength="60" placeholder="Seu bairro" autocomplete="address-level3">
+                  <p class="field__error" data-for="fBairro"></p>
+                </div>
+                <div class="row">
+                  <div class="field field--grow">
+                    <label for="fRua">Rua / Avenida *</label>
+                    <input id="fRua" name="rua" type="text" autocomplete="address-line1" maxlength="90" placeholder="Nome da rua">
+                    <p class="field__error" data-for="fRua"></p>
+                  </div>
+                  <div class="field field--num">
+                    <label for="fNumero">Número *</label>
+                    <input id="fNumero" name="numero" type="text" inputmode="numeric" maxlength="10" placeholder="Nº">
+                    <p class="field__error" data-for="fNumero"></p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="fComp">Complemento</label>
+                  <input id="fComp" name="complemento" type="text" autocomplete="address-line2" maxlength="60" placeholder="Apto, bloco, casa (opcional)">
+                </div>
+                <div class="field">
+                  <label for="fRef">Ponto de referência</label>
+                  <input id="fRef" name="referencia" type="text" maxlength="80" placeholder="Opcional">
+                </div>
+              </div>
+              <p class="pickup-info" id="pickupInfo" hidden></p>
+            </fieldset>
+
+            <!-- Pagamento -->
+            <fieldset class="block">
+              <legend class="block__title">Forma de pagamento</legend>
+              <p class="block__hint">O pagamento é feito na entrega ou na retirada. Nada é cobrado aqui.</p>
+              <div class="paylist" id="payList"></div>
+              <p class="field__error" data-for="pagamento"></p>
+
+              <div id="changeBox" class="change" hidden>
+                <label class="check">
+                  <input type="checkbox" id="fSemTroco">
+                  <span>Não preciso de troco</span>
+                </label>
+                <div class="field" id="trocoField">
+                  <label for="fTroco">Troco para quanto?</label>
+                  <div class="money">
+                    <span>R$</span>
+                    <input id="fTroco" name="troco" type="text" inputmode="decimal" placeholder="0,00" maxlength="10">
+                  </div>
+                  <p class="field__hint" id="trocoHint"></p>
+                  <p class="field__error" data-for="fTroco"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Resumo -->
+            <div class="block summary" aria-live="polite">
+              <div class="summary__row"><span>Subtotal</span><span id="sSubtotal">R$ 0,00</span></div>
+              <div class="summary__row" id="sFeeRow"><span id="sFeeLabel">Taxa de entrega</span><span id="sFee">R$ 0,00</span></div>
+              <div class="summary__row summary__row--total"><span>Total</span><span id="sTotal">R$ 0,00</span></div>
+              <p class="summary__warn" id="minWarn" hidden></p>
+              <p class="summary__warn" id="closedWarn" hidden></p>
+            </div>
+
+            <p class="privacy">🔒 Não pedimos cadastro e não guardamos seus dados. Eles só aparecem na mensagem que você envia pelo WhatsApp.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="sheet__footer" id="cartFooter">
+      <button class="btn btn--whats btn--grow" type="submit" form="checkoutForm" id="sendBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+        <span>Enviar pedido pelo WhatsApp</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= INFORMAÇÕES / HORÁRIOS ================= -->
+  <section class="sheet sheet--info" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden tabindex="-1">
+    <header class="sheet__header">
+      <h2 id="infoTitle">Informações</h2>
+      <button class="sheet__close sheet__close--inline" type="button" data-close aria-label="Fechar">✕</button>
+    </header>
+    <div class="sheet__scroll"><div class="sheet__body" id="infoBody"></div></div>
+  </section>
+
+  <!-- ================= PEDIDO ENVIADO ================= -->
+  <section class="sheet sheet--done" id="doneSheet" role="dialog" aria-modal="true" aria-labelledby="doneTitle" hidden tabindex="-1">
+    <div class="sheet__scroll">
+      <div class="sheet__body done">
+        <div class="done__icon">✓</div>
+        <h2 id="doneTitle">Pedido pronto para envio!</h2>
+        <p>Abrimos o WhatsApp com a mensagem do seu pedido <strong id="doneCode"></strong>. Revise e toque em <strong>enviar</strong> para concluir.</p>
+        <a class="btn btn--whats" id="doneLink" href="#" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a>
+        <button class="btn btn--ghost" type="button" id="doneNew">Fazer um novo pedido</button>
+        <button class="link-btn" type="button" id="doneBack">Voltar e alterar o pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Ative o JavaScript para usar o cardápio.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
