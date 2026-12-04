@@ -367,9 +367,14 @@
     if (sc) sc.scrollTop = 0;
     requestAnimationFrame(() => el.focus({ preventScroll: true }));
   }
+  // Marca quais modais têm uma entrada no histórico (para o "voltar" do celular).
+  const pushed = new WeakSet();
   function openModal(el) {
     showModal(el);
-    history.pushState({ modal: stack.length }, "");
+    try {
+      history.pushState({ modal: stack.length }, "");
+      if (history.state && history.state.modal === stack.length) pushed.add(el);
+    } catch (_) { /* ambiente sem histórico (iframe restrito) */ }
   }
   function hideTop() {
     const el = stack.pop();
@@ -383,12 +388,16 @@
     }
   }
   function closeModal() {
-    if (stack.length) history.back();
+    if (!stack.length) return;
+    const top = stack[stack.length - 1];
+    if (pushed.has(top) && history.state && history.state.modal) history.back();
+    else hideTop();
   }
   // Troca o modal do topo por outro sem mexer no histórico
   function swapModal(el) {
     const top = stack.pop();
     if (top) top.hidden = true;
+    if (top && pushed.has(top)) { pushed.delete(top); pushed.add(el); }
     showModal(el);
   }
   window.addEventListener("popstate", () => { if (stack.length) hideTop(); });
@@ -986,12 +995,18 @@
     if (!validate()) return;
     const code = orderCode();
     const url = waLink(buildMessage(code));
-    $("#doneCode").textContent = `#${code}`;
     $("#doneLink").href = url;
     // Abre o WhatsApp (app no celular, WhatsApp Web no computador)
-    const w = window.open(url, "_blank");
+    // Tenta abrir o WhatsApp direto. Se o navegador bloquear, a tela seguinte
+    // mostra o botão para o cliente tocar (link comum, sempre funciona).
+    let w = null;
+    try { w = window.open(url, "_blank"); } catch (_) { w = null; }
     if (w) { try { w.opener = null; } catch (_) { /* ignore */ } }
-    else setTimeout(() => (window.location.href = url), 50);
+    $("#doneTitle").textContent = w ? "Pedido pronto para envio!" : "Falta só um toque!";
+    $("#doneMsg").innerHTML = w
+      ? `Abrimos o WhatsApp com a mensagem do seu pedido <strong>#${code}</strong>. Revise e toque em <strong>enviar</strong> para concluir.`
+      : `Seu pedido <strong>#${code}</strong> está pronto. Toque no botão abaixo para abrir o WhatsApp, revise a mensagem e toque em <strong>enviar</strong>.`;
+    $("#doneLink").lastElementChild.textContent = w ? "Abrir o WhatsApp novamente" : "Abrir o WhatsApp e enviar";
     swapModal($("#doneSheet"));
   }
 
