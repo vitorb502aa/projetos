@@ -1,0 +1,144 @@
+/* ==========================================================================
+   NOVA PELE — complementos do modelo (logo, laser, vídeo, resultados,
+   especialista, avaliações e blog). Carregado depois de style.css.
+   ========================================================================== */
+
+/* Marca: botão claro (rosé) com texto azul-marinho */
+.btn::before { background: var(--brown); }
+.btn--gold { --fg: var(--espresso); }
+.btn--gold::before { background: #fff; }
+.btn--gold:hover { color: var(--espresso); border-color: #fff; }
+.btn--primary:hover, .btn--outline:hover { color: #fff; border-color: var(--brown); }
+.section-title em, .hero__title em { color: var(--brown); }
+.experience .section-title em, .final-cta__title em, .laser .section-title em { color: var(--gold); }
+.proc-card:hover .proc-card__link span.arrow { color: var(--espresso); }
+
+.section-title, .hero__title, .final-cta__title { text-wrap: balance; }
+
+/* Logo em imagem */
+.logo--img img { height: 40px; width: auto; transition: opacity .3s; }
+.logo--img:hover img { opacity: .8; }
+.logo--light img { filter: brightness(0) invert(1); height: 46px; }
+
+/* Hero */
+.hero__lead { margin-bottom: 18px; }
+.hero__lead--accent { font-family: var(--serif); font-size: clamp(20px, 1.7vw, 24px); line-height: 1.35; color: var(--espresso); margin-bottom: 40px; }
+.hero__arch img { object-position: center 30%; }
+.hero__title { font-size: clamp(44px, 5.6vw, 80px); }
+
+/* Procedimentos sem foto */
+.proc-grid--text { gap: clamp(16px, 2vw, 24px); }
+.proc-card--text { position: relative; border: 1px solid var(--line); background: var(--ivory); }
+.proc-card--text::before {
+  content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%;
+  background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease-out);
+}
+.proc-card--text:hover::before { transform: scaleX(1); }
+.proc-card__top { display: flex; align-items: center; justify-content: space-between; padding: 26px 30px 0; }
+.proc-card__num { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--taupe); }
+.proc-card__tag {
+  padding: 5px 12px; border-radius: 100px; background: var(--sand);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--brown);
+}
+.proc-card--text .proc-card__body { padding-top: 18px; }
+.proc-card--text .proc-card__title { font-size: 26px; }
+
+/* Laser + vídeo */
+.laser { background: var(--espresso); color: var(--ivory); overflow: hidden; }
+.laser::after {
+  content: ""; position: absolute; width: 620px; height: 620px; left: -240px; bottom: -300px; border-radius: 50%;
+  border: 1px solid rgba(231, 179, 168, .2); pointer-events: none;
+}
+.laser__grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+.laser .section-title { margin-bottom: 34px; }
+.checklist { margin: 0 0 40px; }
+.checklist li {
+  position: relative; padding: 14px 0 14px 36px; border-bottom: 1px solid rgba(255, 255, 255, .1);
+  color: rgba(255, 251, 250, .8); font-size: 15.5px;
+}
+.checklist li::before {
+  content: ""; position: absolute; left: 4px; top: 21px; width: 12px; height: 6px;
+  border-left: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold); transform: rotate(-45deg);
+}
+.laser__video { position: relative; border-radius: var(--radius); width: 100%; max-width: 380px; justify-self: center; }
+.video, .video__frame {
+  position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: var(--radius);
+  overflow: hidden; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6);
+}
+.video img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.video:hover img { transform: scale(1.04); }
+.video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 39, 71, .1), rgba(14, 39, 71, .55)); }
+.video__play {
+  position: absolute; left: 50%; top: 50%; z-index: 1; width: 86px; height: 86px; margin: -43px 0 0 -43px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255, 251, 250, .92); color: var(--espresso);
+  transition: transform .5s var(--ease-out), background .4s;
+}
+.video__play::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(255, 251, 250, .5); animation: ring 2.8s infinite; }
+.video:hover .video__play { transform: scale(1.08); background: var(--gold); }
+.video__play svg { width: 30px; height: 30px; fill: currentColor; margin-left: 4px; }
+.video__label { position: absolute; left: 24px; bottom: 20px; z-index: 1; font-family: var(--serif); font-style: italic; font-size: 22px; color: #fff; }
+.video__fallback { display: inline-block; margin-top: 14px; font-size: 12.5px; letter-spacing: .06em; color: rgba(255, 251, 250, .6); text-decoration: underline; text-underline-offset: 3px; }
+.video__fallback:hover { color: var(--gold); }
+
+/* Resultados (antes e depois) */
+.results { background: var(--sand); }
+.results__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.8vw, 24px); }
+.result { aspect-ratio: 4 / 3; }
+.result .gallery__label { font-size: 18px; right: 18px; line-height: 1.25; }
+
+/* Especialista */
+.about__grid--reverse { grid-template-columns: 1.05fr .95fr; }
+.about__frame--square { aspect-ratio: 1 / 1; }
+.expert .about__media::before { left: 34px; right: -34px; }
+.credentials { margin: 32px 0 40px; border-top: 1px solid var(--line); }
+.credentials li { padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.credentials strong { display: block; font-family: var(--serif); font-size: 21px; font-weight: 500; font-style: italic; color: var(--espresso); margin-bottom: 4px; }
+
+/* Avaliações */
+.stars { font-size: 17px; letter-spacing: 3px; color: #E2A93B; margin-bottom: 18px; }
+.test-card__text { font-size: 21px; color: var(--espresso); }
+.test-card__avatar--initials {
+  display: grid; place-items: center; background: var(--espresso); color: var(--gold);
+  font-family: var(--serif); font-size: 18px; font-weight: 500;
+}
+.test-card__author strong { color: var(--espresso); }
+
+/* Blog */
+.blog__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(18px, 2vw, 28px); }
+.post { display: flex; flex-direction: column; }
+.post__img { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); margin-bottom: 18px; }
+.post__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+.post:hover .post__img img { transform: scale(1.05); }
+.post__date { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--taupe); margin-bottom: 8px; }
+.post h3 { font-family: var(--serif); font-size: 22px; line-height: 1.2; margin-bottom: 14px; transition: color .3s; }
+.post:hover h3 { color: var(--brown); }
+.post__more { margin-top: auto; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--espresso); }
+.post__more::after { content: " →"; transition: margin .3s; }
+.post:hover .post__more::after { margin-left: 6px; }
+
+.footer { background: #0A1E38; }
+
+/* Responsivo */
+@media (max-width: 1180px) {
+  .nav__list { gap: 22px; }
+  .header__cta { padding: 12px 18px; }
+}
+@media (max-width: 1100px) {
+  .blog__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 960px) {
+  .laser__grid, .about__grid--reverse { grid-template-columns: 1fr; }
+  .laser__video { max-width: 320px; }
+  .about__grid--reverse .about__media { order: -1; margin-left: 0; margin-right: 34px; }
+  .results__grid { grid-template-columns: repeat(2, 1fr); }
+  .logo--img img { height: 34px; }
+}
+@media (max-width: 640px) {
+  .results__grid, .blog__grid { grid-template-columns: 1fr; }
+  .result .gallery__label { font-size: 16px; }
+  .proc-card__top { padding: 22px 24px 0; }
+  .proc-card--text .proc-card__body { padding: 14px 24px 26px; }
+  .video__play { width: 70px; height: 70px; margin: -35px 0 0 -35px; }
+  .about__grid--reverse .about__media { margin-right: 22px; }
+  .expert .about__media::before { left: 22px; right: -22px; }
+}
