@@ -693,7 +693,7 @@ a { color: inherit; }
 .hero__word, .hero__title, .menu__title, .ptitle, .done h2, .ticket__head h2, .stub__label, .footer .footer__name {
   font-family: var(--slab); font-weight: 400; font-stretch: 100%; letter-spacing: 0;
 }
-.hero__word { color: var(--smoke); font-size: clamp(120px, 33vw, 380px); }
+.hero__word { color: var(--logo-orange); font-size: clamp(120px, 33vw, 380px); }
 .hero__title { line-height: .98; font-size: clamp(34px, 9vw, 60px); text-transform: uppercase; }
 .menu__title { font-size: clamp(28px, 7vw, 40px); }
 .ticket__head h2 { font-size: 24px; text-transform: uppercase; color: var(--logo-orange); }
@@ -724,3 +724,6 @@ a { color: inherit; }
 .bar__brand span { font-family: var(--slab); font-weight: 400; font-stretch: 100%; letter-spacing: .01em; font-size: 20px; color: var(--text); text-transform: uppercase; }
 @media (min-width: 900px) { .bar__brand img { width: 54px; height: 54px; } .bar__brand span { font-size: 22px; } }
 @media (max-width: 380px) { .bar__brand span { display: none; } }
+
+/* GRILL laranja no fundo: setas com fundo sólido para não sumirem sobre a letra */
+.hero__arrows button { background: var(--coal); }
