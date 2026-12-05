@@ -1,0 +1,61 @@
+id: patinho
+ordem: 7
+nome: Patinho
+nivel: Iniciante
+tempo: 45 min
+tamanho: 3 cm de altura x 3,5 cm de largura com as asas
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Amarelo-manteiga, uso: corpo e asas, fio: 6 g}
+  - {nome: Laranja-claro, uso: bico, fio: 1 g}
+  - {nome: Marrom-café, uso: olhos bordados, fio: 30 cm}
+resumo: >-
+  O corpinho redondo é a bolinha base. Bico e asas são pecinhas costuradas, e
+  o topete é feito com três correntinhas presas no alto.
+pecas:
+  - nome: Corpo
+    qtd: 1
+    cor: Amarelo-manteiga
+    tipo: espiral
+    base: true
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4", seq: "(2 pb, 1 aum) x6", total: 24}
+      - {c: "5-8", seq: "24 pb", total: 24}
+      - {c: "9", seq: "(2 pb, 1 dim) x6", total: 18}
+      - {c: "10", seq: "(1 pb, 1 dim) x6", total: 12, obs: "Encha firme com fibra."}
+      - {c: "11", seq: "6 dim", total: 6}
+    final: "Feche passando o fio pelos 6 pontos."
+  - nome: Bico
+    qtd: 1
+    cor: Laranja-claro
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "(1 pb, 1 aum) x3", total: 9}
+      - {c: "3", seq: "9 pb", total: 9}
+    final: "Deixe 15 cm de fio. Achate na horizontal, sem encher."
+  - nome: Asa
+    qtd: 2
+    cor: Amarelo-manteiga
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "5 pb no AM", total: 5}
+      - {c: "2", seq: "5 aum", total: 10}
+      - {c: "3-4", seq: "10 pb", total: 10}
+    final: "Deixe 15 cm de fio. Achate, sem encher."
+montagem:
+  - "Costure o bico achatado no centro da frente, entre a C6 e a C8."
+  - "Borde os olhos com 3 voltas cada, logo acima do bico, a 2 pontos de cada lado."
+  - "Costure as asas nas laterais, entre a C6 e a C9, com a ponta virada para trás."
+  - "Topete: prenda o fio amarelo no alto da cabeça e faça 5 corr, 1 pbx no mesmo ponto. Repita 3 vezes e arremate por dentro."
+  - "Prenda a argola do chaveiro logo atrás do topete."
+dicas:
+  - "Para uma pata, borde três cílios curtinhos sobre cada olho com o fio marrom."
+  - "Patinhos em lote ficam lindos num potinho de vidro como lembrancinha de chá de bebê."

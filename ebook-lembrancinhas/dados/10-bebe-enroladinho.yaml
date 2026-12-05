@@ -1,0 +1,57 @@
+id: bebe-enroladinho
+ordem: 10
+nome: Bebê enroladinho
+nivel: Iniciante a intermediário
+tempo: 60 min
+tamanho: 5 cm de altura
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Rosa-bebê ou azul-bebê, uso: manta e touquinha, fio: 6 g}
+  - {nome: Cor de pele, uso: rosto, fio: 3 g}
+  - {nome: Marrom-café, uso: olhinhos bordados, fio: 30 cm}
+  - {nome: Rosa-bebê, uso: bochechas bordadas, fio: 20 cm}
+resumo: >-
+  Corpo e cabeça são uma peça só: começa pela manta e troca para a cor de pele
+  no rosto. A touquinha é uma pecinha à parte, vestida e costurada no fim.
+pecas:
+  - nome: Corpo e cabeça
+    qtd: 1
+    cor: Manta e pele
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4", seq: "(2 pb, 1 aum) x6", total: 24}
+      - {c: "5-9", seq: "24 pb", total: 24}
+      - {c: "10", seq: "(2 pb, 1 dim) x6", total: 18, obs: "Encha o corpo."}
+      - {c: "11", seq: "(2 pb, 1 aum) x6", total: 24, obs: "Troque para a cor de pele."}
+      - {c: "12-14", seq: "24 pb", total: 24}
+      - {c: "15", seq: "(2 pb, 1 dim) x6", total: 18}
+      - {c: "16", seq: "(1 pb, 1 dim) x6", total: 12, obs: "Encha a cabeça."}
+      - {c: "17", seq: "6 dim", total: 6}
+    final: "Feche passando o fio pelos 6 pontos."
+  - nome: Touquinha
+    qtd: 1
+    cor: Manta
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4", seq: "(2 pb, 1 aum) x6", total: 24}
+      - {c: "5", seq: "(7 pb, 1 aum) x3", total: 27}
+      - {c: "6-7", seq: "27 pb", total: 27}
+    final: "Feche com 1 pbx e deixe 25 cm de fio."
+montagem:
+  - "Vista a touquinha na cabeça, deixando a borda na altura da C13 na frente e da C11 atrás."
+  - "Costure a borda da touquinha à cabeça com pontos pequenos."
+  - "Borde os olhos fechados em arco, entre a C13 e a C14, com 4 pontos de distância."
+  - "Com o fio da manta, borde uma linha em diagonal na frente do corpo, imitando a dobra do cueiro."
+  - "Prenda a argola do chaveiro no alto da touquinha."
+dicas:
+  - "Em rosa e azul, o par de bebês é a lembrancinha clássica de chá revelação."
+  - "Bochechas: 3 voltas de fio rosa-bebê ao lado de cada olho deixam o rostinho corado, sem nada que possa soltar."

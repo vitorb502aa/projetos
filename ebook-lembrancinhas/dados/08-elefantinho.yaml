@@ -1,0 +1,62 @@
+id: elefantinho
+ordem: 8
+nome: Elefantinho
+nivel: Iniciante a intermediário
+tempo: 60 min
+tamanho: 3,5 cm de altura x 4,5 cm de largura com as orelhas
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Azul-bebê, uso: "cabeça, tromba e orelhas", fio: 8 g}
+  - {nome: Rosa-bebê, uso: bochechas bordadas, fio: 20 cm}
+  - {nome: Marrom-café, uso: olhos bordados, fio: 30 cm}
+resumo: >-
+  A cabeça é a bolinha base. A tromba é um tubinho que alarga na ponta de
+  encontro ao rosto, e as orelhas são dois discos planos.
+pecas:
+  - nome: Cabeça
+    qtd: 1
+    cor: Azul-bebê
+    tipo: espiral
+    base: true
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4", seq: "(2 pb, 1 aum) x6", total: 24}
+      - {c: "5-8", seq: "24 pb", total: 24}
+      - {c: "9", seq: "(2 pb, 1 dim) x6", total: 18}
+      - {c: "10", seq: "(1 pb, 1 dim) x6", total: 12, obs: "Encha firme com fibra."}
+      - {c: "11", seq: "6 dim", total: 6}
+    final: "Feche passando o fio pelos 6 pontos."
+  - nome: Tromba
+    qtd: 1
+    cor: Azul-bebê
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2-5", seq: "6 pb", total: 6}
+      - {c: "6", seq: "(1 pb, 1 aum) x3", total: 9}
+      - {c: "7", seq: "9 pb", total: 9}
+    final: "Encha de leve e deixe 20 cm de fio para costurar."
+  - nome: Orelha
+    qtd: 2
+    cor: Azul-bebê
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+    final: "Feche com 1 pbx e deixe 15 cm de fio."
+montagem:
+  - "Costure a tromba pela parte larga, centralizada entre a C6 e a C9, com a ponta levemente virada para cima."
+  - "Borde os olhos com 3 voltas cada, entre a C5 e a C6, a 2 pontos de cada lado da tromba."
+  - "Dobre cada orelha ao meio só na base e costure nas laterais, entre a C4 e a C8."
+  - "Borde as bochechas em rosa logo abaixo dos olhos."
+  - "Prenda a argola do chaveiro no alto da cabeça."
+dicas:
+  - "Fazer as orelhas numa cor de contraste (cinza com orelha rosa, por exemplo) muda a peça sem mudar a receita."
+  - "Costure a tromba antes das orelhas: fica mais fácil achar o centro do rosto."

@@ -1,0 +1,58 @@
+id: nuvem
+ordem: 3
+nome: Nuvem
+nivel: Iniciante
+tempo: 50 min
+tamanho: 4,5 cm de largura x 3 cm de altura
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Branco, uso: peça inteira, fio: 7 g}
+  - {nome: Marrom-café, uso: olhinhos bordados, fio: 30 cm}
+  - {nome: Rosa-bebê, uso: bochechas bordadas, fio: 20 cm}
+resumo: >-
+  Três calombinhos (dois pequenos e um maior) são unidos numa carreira só e
+  viram o corpo da nuvem, que termina com fundo achatado.
+pecas:
+  - nome: Calombo pequeno
+    qtd: 2
+    cor: Branco
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "12 pb", total: 12}
+    final: "Arremate e corte o fio dos dois."
+  - nome: Calombo grande
+    qtd: 1
+    cor: Branco
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4", seq: "18 pb", total: 18}
+    final: "Não corte o fio: siga para o corpo."
+  - nome: Corpo
+    qtd: 1
+    cor: Branco
+    tipo: espiral
+    inicio: {tipo: uniao, pecas: [{peca: Calombo pequeno, vezes: 2}, {peca: Calombo grande, vezes: 1}]}
+    carreiras:
+      - {c: "5", seq: "42 pb", total: 42, obs: "Encoste um calombo pequeno de cada lado do grande e una com pbx. Faça 9 pb no grande, 12 no 1º pequeno, 9 no grande e 12 no 2º pequeno."}
+      - {c: "6", seq: "(5 pb, 1 dim) x6", total: 36}
+      - {c: "7", seq: "(4 pb, 1 dim) x6", total: 30}
+      - {c: "8", seq: "(1 pb, 1 dim) x10", total: 20, obs: "Encha de leve, achatando a base."}
+      - {c: "9", seq: "10 dim", total: 10}
+      - {c: "10", seq: "5 dim", total: 5}
+    final: "Feche passando o fio pelos 5 pontos."
+montagem:
+  - "Feche com pontinhos os vãos entre os calombos, no alto da nuvem."
+  - "Borde os olhos fechados em arco, entre a C6 e a C7, com 5 pontos de distância entre eles."
+  - "Borde as bochechas em rosa com 3 voltas de fio logo abaixo de cada olho."
+  - "Prenda a argola do chaveiro no topo do calombo grande."
+dicas:
+  - "Em azul-bebê com bochechas brancas ela combina com o tema céu e sonhos."
+  - "Se a base não ficar reta, aperte a nuvem contra a mesa por alguns segundos antes de fechar."

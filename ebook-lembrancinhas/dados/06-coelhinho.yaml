@@ -1,0 +1,52 @@
+id: coelhinho
+ordem: 6
+nome: Coelhinho
+nivel: Iniciante
+tempo: 55 min
+tamanho: 4,5 cm de altura com as orelhas
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Branco ou off-white, uso: cabeça e orelhas, fio: 7 g}
+  - {nome: Rosa-bebê, uso: bochechas e miolo da orelha, fio: 40 cm}
+  - {nome: Marrom-café, uso: olhos e focinho bordados, fio: 40 cm}
+resumo: >-
+  A cabeça é a bolinha base. As orelhas compridas são tubinhos achatados, sem
+  enchimento. Rosto e bochechas são bordados.
+pecas:
+  - nome: Cabeça
+    qtd: 1
+    cor: Branco
+    tipo: espiral
+    base: true
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4", seq: "(2 pb, 1 aum) x6", total: 24}
+      - {c: "5-8", seq: "24 pb", total: 24}
+      - {c: "9", seq: "(2 pb, 1 dim) x6", total: 18}
+      - {c: "10", seq: "(1 pb, 1 dim) x6", total: 12, obs: "Encha firme com fibra."}
+      - {c: "11", seq: "6 dim", total: 6}
+    final: "Feche passando o fio pelos 6 pontos."
+  - nome: Orelha
+    qtd: 2
+    cor: Branco
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "(2 pb, 1 aum) x2", total: 8}
+      - {c: "3-6", seq: "8 pb", total: 8}
+      - {c: "7", seq: "(2 pb, 1 dim) x2", total: 6}
+    final: "Deixe 15 cm de fio. Não encha: achate e dobre a base ao meio para costurar."
+montagem:
+  - "Costure as orelhas em pé no alto da cabeça, entre a C2 e a C4, com 3 pontos de distância entre elas."
+  - "Borde os olhos com 3 voltas cada, entre a C6 e a C7, com 5 pontos de distância entre eles."
+  - "Borde o focinho com um pequeno Y entre os olhos, uma carreira abaixo."
+  - "Borde as bochechas em rosa com 3 voltas ao lado de cada olho e um risco rosa no centro de cada orelha."
+  - "Prenda a argola do chaveiro entre as orelhas."
+dicas:
+  - "Dobrar a base da orelha antes de costurar faz ela ficar em pé sem arame."
+  - "Na Páscoa o coelhinho vende muito: vale ter um lote pronto em março."

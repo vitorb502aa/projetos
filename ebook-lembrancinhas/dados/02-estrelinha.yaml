@@ -1,0 +1,48 @@
+id: estrelinha
+ordem: 2
+nome: Estrelinha
+nivel: Iniciante
+tempo: 50 min
+tamanho: 4 cm de ponta a ponta
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Amarelo-manteiga, uso: peça inteira, fio: 5 g}
+  - {nome: Marrom-café, uso: bordado da carinha (opcional), fio: 30 cm}
+resumo: >-
+  Cada lado da estrela é um círculo de 20 pontos com cinco pontinhas em
+  carreiras de ida e volta. Duas faces iguais são unidas com uma carreira de pb.
+pecas:
+  - nome: Centro
+    qtd: 2
+    cor: Amarelo-manteiga
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "5 pb no AM", total: 5}
+      - {c: "2", seq: "5 aum", total: 10}
+      - {c: "3", seq: "(1 pb, 1 aum) x5", total: 15}
+      - {c: "4", seq: "(2 pb, 1 aum) x5", total: 20}
+    final: "Não corte o fio: comece a 1ª ponta a partir do ponto seguinte."
+  - nome: Ponta
+    qtd: 10
+    qtd_texto: "5 em cada centro"
+    cor: Amarelo-manteiga
+    tipo: carreiras
+    inicio: {tipo: base, de: Centro, pontos: 4, repete: 5}
+    carreiras:
+      - {c: "1", seq: "4 pb", total: 4, obs: "Sobre 4 pontos da C4 do centro."}
+      - {c: "2", seq: "1 dim, 2 pb", total: 3}
+      - {c: "3", seq: "1 dim, 1 pb", total: 2}
+      - {c: "4", seq: "1 dim", total: 1}
+    final: "Faça 1 corr para virar no início de cada carreira (não conta como ponto). Desça pela lateral da ponta com pbx até o centro e comece a próxima ponta nos 4 pontos seguintes."
+montagem:
+  - "Faça as duas faces da estrela. Na 2ª, deixe o fio preso, sem cortar."
+  - "Se quiser carinha, borde agora numa das faces: dois olhinhos fechados em V invertido e um sorriso pequeno."
+  - "Junte as faces avesso com avesso, combinando ponta com ponta."
+  - "Com o fio da 2ª face, una as duas pela borda com pb, pegando um ponto de cada lado. Faça 2 pb no bico de cada ponta para ele ficar bem marcado."
+  - "Antes de fechar o último lado, coloque só um pouquinho de fibra: a estrela deve ficar macia e achatada."
+  - "Prenda a argola do chaveiro numa das pontas."
+dicas:
+  - "Estrelas em azul-bebê e amarelo formam um par bonito para kits de lembrancinha."
+  - "Ao descer com pbx entre uma ponta e outra, não aperte demais: o centro precisa ficar plano."

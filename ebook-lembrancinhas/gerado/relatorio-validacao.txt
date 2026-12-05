@@ -1,0 +1,229 @@
+RELATÓRIO DE VALIDAÇÃO - Lembrancinhas de Maternidade
+Arquivos: 11 | peças: 26 | carreiras conferidas: 172
+Regra: pb/mpa/pa/pbx 1->1 | aum 1->2 | dim 2->1 | corr 0->1 | pontos no AM 0->1
+
+BOLINHA BASE DE 24 PONTOS  (dados/00-bolinha-base.yaml)
+  Bolinha base (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   (2 pb, 1 aum) x6       consome 18 (anterior 18)  produz 24 (escrito 24)
+    [ok ] C5   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C6   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C7   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C8   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C9   (2 pb, 1 dim) x6       consome 24 (anterior 24)  produz 18 (escrito 18)
+    [ok ] C10  (1 pb, 1 dim) x6       consome 18 (anterior 18)  produz 12 (escrito 12)
+    [ok ] C11  6 dim                  consome 12 (anterior 12)  produz  6 (escrito  6)
+
+CORAÇÃO  (dados/01-coracao.yaml)
+  Bolinha (x2) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C5   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+  Corpo (x1) - início: união de 2x Bolinha (18) = 36
+    [ok ] C6   36 pb                  consome 36 (anterior 36)  produz 36 (escrito 36)
+    [ok ] C7   (4 pb, 1 dim) x6       consome 36 (anterior 36)  produz 30 (escrito 30)
+    [ok ] C8   30 pb                  consome 30 (anterior 30)  produz 30 (escrito 30)
+    [ok ] C9   (3 pb, 1 dim) x6       consome 30 (anterior 30)  produz 24 (escrito 24)
+    [ok ] C10  (2 pb, 1 dim) x6       consome 24 (anterior 24)  produz 18 (escrito 18)
+    [ok ] C11  (1 pb, 1 dim) x6       consome 18 (anterior 18)  produz 12 (escrito 12)
+    [ok ] C12  6 dim                  consome 12 (anterior 12)  produz  6 (escrito  6)
+
+ESTRELINHA  (dados/02-estrelinha.yaml)
+  Centro (x2) - início: anel mágico
+    [ok ] C1   5 pb no AM             consome  0 (anterior  0)  produz  5 (escrito  5)
+    [ok ] C2   5 aum                  consome  5 (anterior  5)  produz 10 (escrito 10)
+    [ok ] C3   (1 pb, 1 aum) x5       consome 10 (anterior 10)  produz 15 (escrito 15)
+    [ok ] C4   (2 pb, 1 aum) x5       consome 15 (anterior 15)  produz 20 (escrito 20)
+  Ponta (x10) - início: 5 pontas x 4 pts = 20 de 20 pts do Centro
+    [ok ] C1   4 pb                   consome  4 (anterior  4)  produz  4 (escrito  4)
+    [ok ] C2   1 dim, 2 pb            consome  4 (anterior  4)  produz  3 (escrito  3)
+    [ok ] C3   1 dim, 1 pb            consome  3 (anterior  3)  produz  2 (escrito  2)
+    [ok ] C4   1 dim                  consome  2 (anterior  2)  produz  1 (escrito  1)
+
+NUVEM  (dados/03-nuvem.yaml)
+  Calombo pequeno (x2) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   12 pb                  consome 12 (anterior 12)  produz 12 (escrito 12)
+  Calombo grande (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+  Corpo (x1) - início: união de 2x Calombo pequeno (12) + 1x Calombo grande (18) = 42
+    [ok ] C5   42 pb                  consome 42 (anterior 42)  produz 42 (escrito 42)
+    [ok ] C6   (5 pb, 1 dim) x6       consome 42 (anterior 42)  produz 36 (escrito 36)
+    [ok ] C7   (4 pb, 1 dim) x6       consome 36 (anterior 36)  produz 30 (escrito 30)
+    [ok ] C8   (1 pb, 1 dim) x10      consome 30 (anterior 30)  produz 20 (escrito 20)
+    [ok ] C9   10 dim                 consome 20 (anterior 20)  produz 10 (escrito 10)
+    [ok ] C10  5 dim                  consome 10 (anterior 10)  produz  5 (escrito  5)
+
+CHUPETA  (dados/04-chupeta.yaml)
+  Escudo (x2) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   (2 pb, 1 aum) x6       consome 18 (anterior 18)  produz 24 (escrito 24)
+  Bico (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   (1 pb, 1 aum) x3       consome  6 (anterior  6)  produz  9 (escrito  9)
+    [ok ] C3   9 pb                   consome  9 (anterior  9)  produz  9 (escrito  9)
+    [ok ] C4   9 pb                   consome  9 (anterior  9)  produz  9 (escrito  9)
+    [ok ] C5   9 pb                   consome  9 (anterior  9)  produz  9 (escrito  9)
+    [ok ] C6   (1 pb, 1 dim) x3       consome  9 (anterior  9)  produz  6 (escrito  6)
+  Argola (x1) - início: 18 corr fechadas em anel
+    [ok ] C1   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+
+URSINHO  (dados/05-ursinho.yaml)
+  Cabeça (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   (2 pb, 1 aum) x6       consome 18 (anterior 18)  produz 24 (escrito 24)
+    [ok ] C5   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C6   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C7   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C8   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C9   (2 pb, 1 dim) x6       consome 24 (anterior 24)  produz 18 (escrito 18)
+    [ok ] C10  (1 pb, 1 dim) x6       consome 18 (anterior 18)  produz 12 (escrito 12)
+    [ok ] C11  6 dim                  consome 12 (anterior 12)  produz  6 (escrito  6)
+    [ok ] idêntica à bolinha base de 24 pontos
+  Orelha (x2) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   (1 pb, 1 aum) x3       consome  6 (anterior  6)  produz  9 (escrito  9)
+    [ok ] C3   9 pb                   consome  9 (anterior  9)  produz  9 (escrito  9)
+  Focinho (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   12 pb                  consome 12 (anterior 12)  produz 12 (escrito 12)
+
+COELHINHO  (dados/06-coelhinho.yaml)
+  Cabeça (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   (2 pb, 1 aum) x6       consome 18 (anterior 18)  produz 24 (escrito 24)
+    [ok ] C5   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C6   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C7   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C8   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C9   (2 pb, 1 dim) x6       consome 24 (anterior 24)  produz 18 (escrito 18)
+    [ok ] C10  (1 pb, 1 dim) x6       consome 18 (anterior 18)  produz 12 (escrito 12)
+    [ok ] C11  6 dim                  consome 12 (anterior 12)  produz  6 (escrito  6)
+    [ok ] idêntica à bolinha base de 24 pontos
+  Orelha (x2) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   (2 pb, 1 aum) x2       consome  6 (anterior  6)  produz  8 (escrito  8)
+    [ok ] C3   8 pb                   consome  8 (anterior  8)  produz  8 (escrito  8)
+    [ok ] C4   8 pb                   consome  8 (anterior  8)  produz  8 (escrito  8)
+    [ok ] C5   8 pb                   consome  8 (anterior  8)  produz  8 (escrito  8)
+    [ok ] C6   8 pb                   consome  8 (anterior  8)  produz  8 (escrito  8)
+    [ok ] C7   (2 pb, 1 dim) x2       consome  8 (anterior  8)  produz  6 (escrito  6)
+
+PATINHO  (dados/07-patinho.yaml)
+  Corpo (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   (2 pb, 1 aum) x6       consome 18 (anterior 18)  produz 24 (escrito 24)
+    [ok ] C5   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C6   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C7   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C8   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C9   (2 pb, 1 dim) x6       consome 24 (anterior 24)  produz 18 (escrito 18)
+    [ok ] C10  (1 pb, 1 dim) x6       consome 18 (anterior 18)  produz 12 (escrito 12)
+    [ok ] C11  6 dim                  consome 12 (anterior 12)  produz  6 (escrito  6)
+    [ok ] idêntica à bolinha base de 24 pontos
+  Bico (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   (1 pb, 1 aum) x3       consome  6 (anterior  6)  produz  9 (escrito  9)
+    [ok ] C3   9 pb                   consome  9 (anterior  9)  produz  9 (escrito  9)
+  Asa (x2) - início: anel mágico
+    [ok ] C1   5 pb no AM             consome  0 (anterior  0)  produz  5 (escrito  5)
+    [ok ] C2   5 aum                  consome  5 (anterior  5)  produz 10 (escrito 10)
+    [ok ] C3   10 pb                  consome 10 (anterior 10)  produz 10 (escrito 10)
+    [ok ] C4   10 pb                  consome 10 (anterior 10)  produz 10 (escrito 10)
+
+ELEFANTINHO  (dados/08-elefantinho.yaml)
+  Cabeça (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   (2 pb, 1 aum) x6       consome 18 (anterior 18)  produz 24 (escrito 24)
+    [ok ] C5   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C6   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C7   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C8   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C9   (2 pb, 1 dim) x6       consome 24 (anterior 24)  produz 18 (escrito 18)
+    [ok ] C10  (1 pb, 1 dim) x6       consome 18 (anterior 18)  produz 12 (escrito 12)
+    [ok ] C11  6 dim                  consome 12 (anterior 12)  produz  6 (escrito  6)
+    [ok ] idêntica à bolinha base de 24 pontos
+  Tromba (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 pb                   consome  6 (anterior  6)  produz  6 (escrito  6)
+    [ok ] C3   6 pb                   consome  6 (anterior  6)  produz  6 (escrito  6)
+    [ok ] C4   6 pb                   consome  6 (anterior  6)  produz  6 (escrito  6)
+    [ok ] C5   6 pb                   consome  6 (anterior  6)  produz  6 (escrito  6)
+    [ok ] C6   (1 pb, 1 aum) x3       consome  6 (anterior  6)  produz  9 (escrito  9)
+    [ok ] C7   9 pb                   consome  9 (anterior  9)  produz  9 (escrito  9)
+  Orelha (x2) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+
+MAMADEIRA  (dados/09-mamadeira.yaml)
+  Corpo (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C5   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C6   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C7   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C8   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C9   18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C10  18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C11  18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C12  18 pb                  consome 18 (anterior 18)  produz 18 (escrito 18)
+    [ok ] C13  (1 pb, 1 dim) x6       consome 18 (anterior 18)  produz 12 (escrito 12)
+    [ok ] C14  6 dim                  consome 12 (anterior 12)  produz  6 (escrito  6)
+  Bico (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 pb                   consome  6 (anterior  6)  produz  6 (escrito  6)
+    [ok ] C3   6 pb                   consome  6 (anterior  6)  produz  6 (escrito  6)
+    [ok ] C4   (1 pb, 1 aum) x3       consome  6 (anterior  6)  produz  9 (escrito  9)
+    [ok ] C5   9 pb                   consome  9 (anterior  9)  produz  9 (escrito  9)
+
+BEBÊ ENROLADINHO  (dados/10-bebe-enroladinho.yaml)
+  Corpo e cabeça (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   (2 pb, 1 aum) x6       consome 18 (anterior 18)  produz 24 (escrito 24)
+    [ok ] C5   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C6   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C7   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C8   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C9   24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C10  (2 pb, 1 dim) x6       consome 24 (anterior 24)  produz 18 (escrito 18)
+    [ok ] C11  (2 pb, 1 aum) x6       consome 18 (anterior 18)  produz 24 (escrito 24)
+    [ok ] C12  24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C13  24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C14  24 pb                  consome 24 (anterior 24)  produz 24 (escrito 24)
+    [ok ] C15  (2 pb, 1 dim) x6       consome 24 (anterior 24)  produz 18 (escrito 18)
+    [ok ] C16  (1 pb, 1 dim) x6       consome 18 (anterior 18)  produz 12 (escrito 12)
+    [ok ] C17  6 dim                  consome 12 (anterior 12)  produz  6 (escrito  6)
+  Touquinha (x1) - início: anel mágico
+    [ok ] C1   6 pb no AM             consome  0 (anterior  0)  produz  6 (escrito  6)
+    [ok ] C2   6 aum                  consome  6 (anterior  6)  produz 12 (escrito 12)
+    [ok ] C3   (1 pb, 1 aum) x6       consome 12 (anterior 12)  produz 18 (escrito 18)
+    [ok ] C4   (2 pb, 1 aum) x6       consome 18 (anterior 18)  produz 24 (escrito 24)
+    [ok ] C5   (7 pb, 1 aum) x3       consome 24 (anterior 24)  produz 27 (escrito 27)
+    [ok ] C6   27 pb                  consome 27 (anterior 27)  produz 27 (escrito 27)
+    [ok ] C7   27 pb                  consome 27 (anterior 27)  produz 27 (escrito 27)
+
+RESULTADO: 0 erro(s)

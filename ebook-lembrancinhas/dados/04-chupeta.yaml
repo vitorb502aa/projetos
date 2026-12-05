@@ -1,0 +1,53 @@
+id: chupeta
+ordem: 4
+nome: Chupeta
+nivel: Iniciante
+tempo: 40 min
+tamanho: 3,5 cm de altura
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Azul-bebê, uso: escudo e argola, fio: 4 g}
+  - {nome: Bege, uso: bico, fio: 2 g}
+resumo: >-
+  Dois discos formam o escudo. O bico é um tubinho que se costura atrás, e a
+  argolinha da frente é feita sobre uma corrente fechada.
+pecas:
+  - nome: Escudo
+    qtd: 2
+    cor: Azul-bebê
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4", seq: "(2 pb, 1 aum) x6", total: 24}
+    final: "No 1º disco, arremate. No 2º, deixe o fio preso para a união."
+  - nome: Bico
+    qtd: 1
+    cor: Bege
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "(1 pb, 1 aum) x3", total: 9}
+      - {c: "3-5", seq: "9 pb", total: 9, obs: "Encha de leve na C5."}
+      - {c: "6", seq: "(1 pb, 1 dim) x3", total: 6}
+    final: "Deixe 20 cm de fio para costurar. Não feche: a abertura vai encostada no escudo."
+  - nome: Argola
+    qtd: 1
+    cor: Azul-bebê
+    tipo: espiral
+    inicio: {tipo: anel_corr, corr: 18}
+    carreiras:
+      - {c: "1", seq: "18 pb", total: 18}
+    final: "Feche com 1 pbx e deixe 20 cm de fio."
+montagem:
+  - "Junte os dois discos avesso com avesso e una pela borda com 24 pbx, pegando os dois discos juntos."
+  - "Costure o bico no centro de um dos lados."
+  - "No centro do outro lado, costure a base da argola com 3 ou 4 pontos firmes, deixando-a em pé."
+  - "Passe a argola de metal do chaveiro por dentro da argolinha de crochê."
+dicas:
+  - "Faça o escudo em rosa, lilás ou verde-sálvia para variar a coleção com a mesma receita."
+  - "Corrente com 18 corr deixa a argolinha com cerca de 1,2 cm. Para ficar maior, faça mais corr e a mesma quantidade de pb."

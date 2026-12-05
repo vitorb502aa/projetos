@@ -1,0 +1,118 @@
+@font-face{font-family:"Nunito";src:url("../fontes/nunito-latin.woff2") format("woff2");font-weight:200 1000;font-display:block}
+@page{size:A4;margin:0}
+:root{--rosa:#F4C7D0;--rosa-cl:#FBE7EB;--azul:#C9E0F2;--azul-cl:#E6F1FA;--bege:#F5EDE3;--salvia:#C3D5BE;--salvia-cl:#E5EEE2;
+  --tinta:#463A3F;--suave:#7A6A70;--destaque:#8E3B57;--linha:#E6D9D3}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:Inter,sans-serif;font-size:11pt;line-height:1.45;color:var(--tinta);counter-reset:pg;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;break-after:page;counter-increment:pg;background:#fff}
+.miolo{position:absolute;top:18mm;left:18mm;right:18mm;bottom:18mm}
+.cab{position:absolute;top:8.5mm;left:18mm;right:18mm;font-family:Nunito;font-weight:800;font-size:9pt;color:var(--destaque);letter-spacing:.06em;text-transform:uppercase;border-bottom:1.2px solid var(--rosa);padding-bottom:1.6mm}
+.num{position:absolute;bottom:8mm;left:0;right:0;text-align:center;font-family:Nunito;font-weight:800;font-size:10pt;color:var(--destaque)}
+.num::after{content:counter(pg)}
+h1,h2,h3,h4{font-family:Nunito,sans-serif;margin:0;color:var(--destaque);line-height:1.15}
+h2.t1{font-size:25pt;font-weight:900;margin:0 0 4mm}
+h2.t1 small,h2.t2 small{font-size:12pt;font-weight:700;color:var(--suave);margin-left:2mm}
+h3{font-size:13.5pt;font-weight:800;margin:4.5mm 0 1.6mm}
+p{margin:0 0 2.6mm}
+.lead{font-size:12.5pt}
+.lista{margin:0 0 3mm;padding-left:5mm}.lista li{margin-bottom:1.2mm}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.caixa,.aviso{border-radius:4mm;padding:3.5mm 5mm;margin-top:4mm}
+.caixa{background:var(--azul-cl)}
+.aviso{background:var(--rosa-cl);border-left:2mm solid var(--rosa)}
+.caixa h3,.aviso h3{margin-top:0}
+.caixa p:last-child,.aviso p:last-child,.caixa ul:last-child{margin-bottom:0}
+.assina{font-family:Nunito;font-weight:800;font-size:15pt;color:var(--destaque);margin-top:5mm}
+.nota{font-size:11pt;color:var(--suave)}
+.chk{display:inline-block;width:3.6mm;height:3.6mm;border:1.3px solid var(--destaque);border-radius:.8mm;background:#fff;vertical-align:-.5mm;flex:none;margin-right:2mm}
+
+/* capa */
+.capa{background:linear-gradient(170deg,var(--rosa-cl) 0%,#fff 45%,var(--azul-cl) 100%);counter-increment:pg}
+.capa-in{position:absolute;inset:22mm 18mm;text-align:center;display:flex;flex-direction:column;align-items:center}
+.capa-k{font-family:Nunito;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);font-size:11pt;margin:6mm 0 5mm}
+.capa h1{font-size:44pt;font-weight:900;line-height:1.02;color:var(--destaque)}
+.capa-sub{font-size:13pt;margin:6mm 0 0;color:var(--tinta)}
+.capa-arte{margin:auto 0;padding:6mm;background:#fff;border-radius:50%;box-shadow:0 4mm 12mm #8e3b5718}
+.capa-arte svg{display:block}
+.capa-lista{font-family:Nunito;font-weight:700;font-size:12pt;color:var(--destaque);line-height:1.6;margin:0}
+
+/* sumário */
+.sumario{list-style:none;padding:0;margin:4mm 0 0;font-size:12pt}
+.sumario li{display:flex;align-items:baseline;gap:2mm;padding:2.1mm 0}
+.sumario i{flex:1;border-bottom:1.3px dotted var(--rosa)}
+.sumario b{font-family:Nunito;color:var(--destaque)}
+
+/* como ler / siglas */
+.exemplo{background:var(--bege);border-radius:3mm;padding:3mm 4mm;font-size:12pt}
+.tot{color:var(--destaque)}
+.ex-graf{margin:0 0 3mm;text-align:center}
+figure{margin:0}
+figcaption{font-family:Nunito;font-weight:800;font-size:10pt;color:var(--suave);text-align:center;margin-top:1mm}
+table{border-collapse:collapse;width:100%}
+.siglas{margin-top:3mm}
+.siglas th,.tab th{font-family:Nunito;text-align:left;font-size:11pt;color:var(--destaque);border-bottom:1.5px solid var(--rosa);padding:2mm}
+.siglas td{border-bottom:1px solid var(--linha);padding:2mm;vertical-align:middle}
+.siglas .sig{font-family:Nunito;font-weight:900;font-size:13pt;color:var(--destaque);width:20mm}
+.siglas .sim{width:18mm}
+.tab td{border-bottom:1px solid var(--linha);padding:1.8mm 2mm}
+.tab tr.sub td{font-weight:700;background:var(--bege)}
+.tab tr.tot td{font-weight:800;background:var(--rosa-cl);color:var(--destaque)}
+.tab td:last-child{text-align:right;white-space:nowrap}
+.formula{font-family:Nunito;font-weight:800;font-size:13pt;text-align:center;background:var(--salvia-cl);border-radius:3mm;padding:3.5mm;color:var(--tinta)}
+
+/* técnicas */
+.tecs{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.tec{background:var(--bege);border-radius:4mm;padding:3.5mm 4.5mm}
+.tec h3{margin:0 0 2mm;display:flex;align-items:center;gap:2mm}
+.tec h3 svg{flex:none;background:#fff;border-radius:50%}
+.tec ol{margin:0;padding-left:5mm}.tec li{margin-bottom:1mm}
+.tec p{margin:0}
+
+/* modelo: página 1 */
+.kicker{font-family:Nunito;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);font-size:10.5pt;margin:2mm 0 1mm}
+.titulo-modelo{font-size:32pt;font-weight:900}
+.resumo{font-size:12pt;margin:2.5mm 0 4mm}
+.ficha{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;border-radius:4mm;overflow:hidden;background:var(--salvia-cl)}
+.ficha div{padding:2.6mm 4mm;border-right:1px solid #fff;border-bottom:1px solid #fff}
+.ficha dt{font-family:Nunito;font-weight:800;font-size:9.5pt;text-transform:uppercase;letter-spacing:.06em;color:#5d7558}
+.ficha dd{margin:0;font-size:11pt}
+.modelo .miolo{display:flex;flex-direction:column}
+.foto{flex:1;min-height:60mm;margin:5mm 0 1mm;border:2.2px dashed var(--rosa);border-radius:5mm;background:repeating-linear-gradient(45deg,#fff,#fff 6mm,#fdf6f7 6mm,#fdf6f7 12mm);display:grid;place-items:center}
+.foto span{font-family:Nunito;font-weight:900;letter-spacing:.14em;color:var(--destaque);font-size:13pt;background:#fff;padding:2mm 5mm;border-radius:99px}
+.mat,.dicas{padding-left:5mm;margin:0}.mat li,.dicas li{margin-bottom:1.1mm}
+.g{color:var(--suave)}
+.pecas-lista{margin-top:2.5mm}
+.seg{margin-top:3mm;background:var(--rosa-cl);border-radius:3mm;padding:2.5mm 3.5mm;font-weight:600;color:var(--destaque)}
+
+/* modelo: página 2 */
+h2.t2{font-size:20pt;font-weight:900;margin-bottom:3mm}
+.g-r{display:grid;grid-template-columns:88mm 1fr;gap:6mm;align-items:start}
+.grafs{display:flex;flex-wrap:wrap;justify-content:center;gap:2mm 3mm}
+.g-grande{width:100%;text-align:center}
+.g-peq{width:42mm;text-align:center}
+.grafs svg{display:block;margin:0 auto}
+.legenda{margin-top:2.5mm;display:grid;grid-template-columns:1fr 1fr;column-gap:2mm;background:var(--bege);border-radius:3mm;padding:2mm 3mm;font-size:9.5pt;line-height:1.25}
+.legenda b{grid-column:1/-1;display:block;font-family:Nunito;color:var(--destaque);font-size:10pt;margin-bottom:.8mm}
+.leg-i{display:flex;align-items:center;gap:1.5mm;margin:.4mm 0}
+.leg-i svg{flex:none}
+.peca{margin-bottom:3mm}
+.peca h4{font-size:13pt;font-weight:900;border-bottom:1.3px solid var(--rosa);padding-bottom:.8mm;margin-bottom:1.4mm}
+.peca h4 small{font-family:Inter;font-weight:500;font-size:10pt;color:var(--suave);margin-left:1mm}
+.rec{list-style:none;padding:0;margin:0}
+.rec li{display:flex;align-items:flex-start;padding:.55mm 0;line-height:1.35}
+.rec li .chk{margin-top:.6mm}
+.rec li.ini{font-style:italic;color:var(--suave);display:block}
+.obs{display:block;font-size:10.5pt;color:var(--suave);font-style:italic}
+.fim{font-size:10.5pt;color:var(--suave);margin:1mm 0 0}
+.montagem{margin-top:2mm;background:var(--azul-cl);border-radius:4mm;padding:3mm 5mm}
+.montagem h3{margin:0 0 1.5mm}
+.montagem ol{margin:0;padding-left:5.5mm}.montagem li{margin-bottom:.9mm}
+.base .g-grande svg{margin:0 auto}
+
+/* final */
+.final{background:linear-gradient(170deg,var(--rosa-cl) 0%,#fff 45%,var(--azul-cl) 100%)}
+.fim-arte{display:inline-block;margin:0 0 8mm}
+.fim-pg{padding-top:18mm;text-align:center;max-width:150mm;margin:0 auto}
+.fim-pg .lead{font-size:13.5pt}
+.direitos{margin-top:30mm;font-size:10pt;color:var(--suave)}

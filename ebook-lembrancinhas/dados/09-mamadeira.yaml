@@ -1,0 +1,49 @@
+id: mamadeira
+ordem: 9
+nome: Mamadeira
+nivel: Iniciante
+tempo: 50 min
+tamanho: 5 cm de altura com o bico
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Branco, uso: corpo, fio: 5 g}
+  - {nome: Azul-bebê, uso: tampa e risquinhos de medida, fio: 2 g}
+  - {nome: Bege, uso: bico, fio: 1 g}
+resumo: >-
+  Um tubinho de 18 pontos com fundo reto e a faixa da tampa colorida. O bico é
+  feito à parte e costurado no topo. Os risquinhos de medida são bordados.
+pecas:
+  - nome: Corpo
+    qtd: 1
+    cor: Branco e azul-bebê
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4", seq: "18 pb", total: 18, alca: tras, obs: "Só na alça de trás: forma o fundo reto."}
+      - {c: "5-10", seq: "18 pb", total: 18}
+      - {c: "11-12", seq: "18 pb", total: 18, obs: "Troque para o azul-bebê na C11."}
+      - {c: "13", seq: "(1 pb, 1 dim) x6", total: 12, obs: "Encha firme."}
+      - {c: "14", seq: "6 dim", total: 6}
+    final: "Feche passando o fio pelos 6 pontos."
+  - nome: Bico
+    qtd: 1
+    cor: Bege
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2-3", seq: "6 pb", total: 6}
+      - {c: "4", seq: "(1 pb, 1 aum) x3", total: 9}
+      - {c: "5", seq: "9 pb", total: 9}
+    final: "Encha de leve e deixe 20 cm de fio para costurar."
+montagem:
+  - "Costure o bico no centro do topo, sobre o fechamento da C14."
+  - "Com o azul-bebê, borde 3 risquinhos de medida na lateral, entre a C6 e a C10, um a cada 2 carreiras."
+  - "Prenda a argola do chaveiro na base do bico."
+dicas:
+  - "Fazer a tampa em rosa ou verde-sálvia dá variedade ao kit sem mudar nada na receita."
+  - "Se o fundo não ficar reto, confira se a C4 foi mesmo feita só na alça de trás."

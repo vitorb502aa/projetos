@@ -1,0 +1,61 @@
+id: ursinho
+ordem: 5
+nome: Ursinho
+nivel: Iniciante
+tempo: 50 min
+tamanho: 3 cm de altura x 3 cm de largura
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Caramelo, uso: cabeça e orelhas, fio: 6 g}
+  - {nome: Bege, uso: focinho, fio: 1 g}
+  - {nome: Marrom-café, uso: olhos e nariz bordados, fio: 40 cm}
+resumo: >-
+  A cabeça é a bolinha base. Orelhas e focinho são pecinhas de 3 carreiras
+  costuradas depois. Olhos e nariz são bordados.
+pecas:
+  - nome: Cabeça
+    qtd: 1
+    cor: Caramelo
+    tipo: espiral
+    base: true
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4", seq: "(2 pb, 1 aum) x6", total: 24}
+      - {c: "5-8", seq: "24 pb", total: 24}
+      - {c: "9", seq: "(2 pb, 1 dim) x6", total: 18}
+      - {c: "10", seq: "(1 pb, 1 dim) x6", total: 12, obs: "Encha firme com fibra."}
+      - {c: "11", seq: "6 dim", total: 6}
+    final: "Feche passando o fio pelos 6 pontos."
+  - nome: Orelha
+    qtd: 2
+    cor: Caramelo
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "(1 pb, 1 aum) x3", total: 9}
+      - {c: "3", seq: "9 pb", total: 9}
+    final: "Deixe 15 cm de fio. Não encha: achate para costurar."
+  - nome: Focinho
+    qtd: 1
+    cor: Bege
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "12 pb", total: 12}
+    final: "Deixe 20 cm de fio para costurar."
+montagem:
+  - "Costure o focinho entre a C6 e a C9 da cabeça, colocando um tiquinho de fibra antes de fechar a costura."
+  - "Borde o nariz no alto do focinho com 4 ou 5 voltas horizontais de fio marrom e uma reta descendo até a boca."
+  - "Borde os olhos com 3 voltas cada, entre a C6 e a C7, a 2 pontos de cada lado do focinho."
+  - "Costure as orelhas achatadas entre a C3 e a C5, uma de cada lado."
+  - "Prenda a argola do chaveiro no centro do alto da cabeça."
+dicas:
+  - "Faça uma série de cabeças de uma vez e só depois faça todos os focinhos e orelhas. A produção rende bem mais."
+  - "Em branco com focinho rosado vira um ursinho polar."

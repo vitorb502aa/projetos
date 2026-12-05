@@ -1,0 +1,46 @@
+id: coracao
+ordem: 1
+nome: Coração
+nivel: Iniciante
+tempo: 45 min
+tamanho: 3,5 cm de largura x 3 cm de altura
+fio: Fio para amigurumi de cerca de 2 mm (100% algodão)
+agulha: 2,0 mm
+cores:
+  - {nome: Rosa-bebê, uso: peça inteira, fio: 6 g}
+resumo: >-
+  Duas bolinhas pequenas unidas numa só carreira formam o topo do coração.
+  Depois é só diminuir até fechar a ponta. Não leva costura de partes.
+pecas:
+  - nome: Bolinha
+    qtd: 2
+    cor: Rosa-bebê
+    tipo: espiral
+    inicio: {tipo: am}
+    carreiras:
+      - {c: "1", seq: "6 pb no AM", total: 6}
+      - {c: "2", seq: "6 aum", total: 12}
+      - {c: "3", seq: "(1 pb, 1 aum) x6", total: 18}
+      - {c: "4-5", seq: "18 pb", total: 18}
+    final: "Na 1ª bolinha, arremate e corte o fio. Na 2ª, não corte: siga para o corpo."
+  - nome: Corpo
+    qtd: 1
+    cor: Rosa-bebê
+    tipo: espiral
+    inicio: {tipo: uniao, pecas: [{peca: Bolinha, vezes: 2}]}
+    carreiras:
+      - {c: "6", seq: "36 pb", total: 36, obs: "Com a 2ª bolinha na agulha, encoste a 1ª ao lado e una com 1 pbx. Faça 18 pb na 1ª bolinha e 18 pb na 2ª."}
+      - {c: "7", seq: "(4 pb, 1 dim) x6", total: 30}
+      - {c: "8", seq: "30 pb", total: 30}
+      - {c: "9", seq: "(3 pb, 1 dim) x6", total: 24}
+      - {c: "10", seq: "(2 pb, 1 dim) x6", total: 18}
+      - {c: "11", seq: "(1 pb, 1 dim) x6", total: 12, obs: "Encha firme, modelando as duas curvas."}
+      - {c: "12", seq: "6 dim", total: 6}
+    final: "Feche passando o fio pelos 6 pontos."
+montagem:
+  - "Com a sobra de fio da 1ª bolinha, dê 2 ou 3 pontos no vão entre as bolinhas, no topo, para fechar o furinho da união."
+  - "Aperte a ponta de baixo com os dedos para ela ficar mais fina e definida."
+  - "Prenda a argola do chaveiro no centro do topo, entre as duas curvas (veja a página de montagem do chaveiro)."
+dicas:
+  - "Para um coração mais gordinho, encha um pouco mais as curvas antes da C9."
+  - "Em fio vermelho ou rosa-chiclete vira lembrancinha de chá revelação e Dia das Mães."
