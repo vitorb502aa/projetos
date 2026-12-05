@@ -1,0 +1,295 @@
+Você é designer editorial e especialista em crochê e amigurumi. Vamos montar juntos, passo a passo, um e-book chamado "Lembrancinhas de Maternidade": 10 chaveirinhos de crochê de 3 a 5 cm para mulheres brasileiras, iniciantes a intermediárias, que fazem porta-maternidade e querem vender lembrancinhas.
+
+COMO VAMOS TRABALHAR
+- Faça UMA etapa por vez. No fim de cada etapa, pare e escreva: "Etapa X pronta. Digite CONTINUAR para seguir." Só avance quando eu escrever CONTINUAR.
+- NÃO gere PDF agora. Entregue o texto pronto para copiar e as imagens. No final eu vou pedir para você juntar tudo em PDF.
+- Português do Brasil, siglas brasileiras: AM (anel mágico), corr, pbx, pb, mpa, pa, aum (2 pb no mesmo ponto), dim (diminuição invisível).
+- Fio de amigurumi de cerca de 2 mm e agulha 2,0 mm.
+- Segurança: olhos e detalhes sempre bordados, nunca olhos de segurança, botões ou miçangas. Chaveiro é lembrança para adultos, não brinquedo.
+- Nada de emoji.
+- As receitas abaixo já foram conferidas ponto a ponto. Use exatamente como estão: não mude nenhuma carreira, número ou total.
+
+PADRÃO DAS IMAGENS (use em todas, para ficarem iguais entre si)
+Ilustração em aquarela e lápis de cor, delicada, de um chaveirinho de crochê amigurumi pequeno, com a textura dos pontos baixos visível, preso por uma correntinha curta a uma argola de chaveiro dourada. Objeto centralizado, bastante espaço vazio em volta, fundo pastel em aquarela (rosa, azul-bebê, bege ou verde-sálvia), sombra suave, clima de quarto de bebê. Sem texto, sem letras, sem olhos de plástico. Formato horizontal 3:2.
+
+ETAPAS
+1. Capa: gere a imagem da capa (os 10 chaveirinhos juntos, no padrão acima, sobre fundo rosa-claro, com espaço livre em cima para o título) e escreva o texto da capa: título, subtítulo "10 chaveirinhos de 3 a 5 cm com receitas carreira por carreira e montagem passo a passo" e a lista dos modelos.
+2. Boas-vindas: um texto acolhedor curto, o que a leitora vai encontrar, os materiais usados em todo o e-book e um quadro de segurança.
+3. Como ler as receitas: explique o formato "C3: (1 pb, 1 aum) x6 (18)" (carreira, repetição, total de pontos), o que é "C5 a C8", o trabalho em espiral com marcador de ponto e o quadradinho ☐ para marcar cada carreira feita.
+4. Siglas e pontos básicos: tabela de siglas e, em passos numerados, anel mágico, pb, aumento, diminuição invisível, pbx, troca de cor e como fechar a peça.
+5. A bolinha base de 24 pontos: apresente a receita base, que é exatamente a "Cabeça" do Modelo 05 (a mesma do coelhinho, do elefantinho e o corpo do patinho), e diga que ela fica com cerca de 2,3 cm.
+6. Montagem do chaveiro: dois jeitos firmes de prender a argola (alcinha de fio costurada e argolinha de crochê) e dicas de acabamento.
+7 a 16. Um modelo por etapa, na ordem abaixo. Em cada um:
+   a) gere a imagem do modelo no padrão acima, usando a descrição de imagem dada;
+   b) escreva a ficha técnica (nível, tempo, tamanho, fio, agulha, cores com gramas);
+   c) lista de materiais;
+   d) a receita de cada peça, carreira por carreira, com ☐ antes de cada linha, exatamente como está abaixo;
+   e) a montagem em passos numerados e as dicas.
+17. Produção em quantidade: trabalhar por etapas em lote, gabarito de tamanho, cronometrar e uma tabela de prazo realista.
+18. Precificação: a conta preço = material + embalagem + valor do tempo + margem, com um exemplo de um ursinho e o aviso de que os valores são só exemplo.
+19. Dicas de venda: kits por tema, vender junto com o porta-maternidade, fotos, sinal de 50%, personalização com tag e datas fortes (Dia das Mães, Páscoa).
+20. Agradecimento: um texto curto de despedida e uma linha de direitos ("pode vender as peças, não pode copiar nem revender o e-book").
+21. Revisão final: confira se todas as receitas estão idênticas às daqui, se não há emoji e se toda imagem segue o mesmo padrão. Depois espere eu pedir o PDF.
+
+RECEITAS (use exatamente assim)
+
+MODELO 01 - CORAÇÃO
+Descrição da imagem: coração rosa-bebê gordinho, com dois calombos redondos em cima unidos e ponta macia embaixo, sem rosto.
+Nível: Iniciante | Tempo: 45 min | Tamanho: 3,5 cm de largura x 3 cm de altura
+Cores: Rosa-bebê (peça inteira, 6 g)
+Resumo: Duas bolinhas pequenas unidas numa só carreira formam o topo do coração. Depois é só diminuir até fechar a ponta. Não leva costura de partes.
+Bolinha (faça 2, Rosa-bebê):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4 a C5: 18 pb (18)
+  Na 1ª bolinha, arremate e corte o fio. Na 2ª, não corte: siga para o corpo.
+Corpo (faça 1, Rosa-bebê):
+  Continue a contagem das carreiras a partir da última peça.
+  C6: 36 pb (36) (Com a 2ª bolinha na agulha, encoste a 1ª ao lado e una com 1 pbx. Faça 18 pb na 1ª bolinha e 18 pb na 2ª.)
+  C7: (4 pb, 1 dim) x6 (30)
+  C8: 30 pb (30)
+  C9: (3 pb, 1 dim) x6 (24)
+  C10: (2 pb, 1 dim) x6 (18)
+  C11: (1 pb, 1 dim) x6 (12) (Encha firme, modelando as duas curvas.)
+  C12: 6 dim (6)
+  Feche passando o fio pelos 6 pontos.
+Montagem: 1. Com a sobra de fio da 1ª bolinha, dê 2 ou 3 pontos no vão entre as bolinhas, no topo, para fechar o furinho da união. 2. Aperte a ponta de baixo com os dedos para ela ficar mais fina e definida. 3. Prenda a argola do chaveiro no centro do topo, entre as duas curvas (veja a página de montagem do chaveiro).
+Dicas: Para um coração mais gordinho, encha um pouco mais as curvas antes da C9. Em fio vermelho ou rosa-chiclete vira lembrancinha de chá revelação e Dia das Mães.
+
+MODELO 02 - ESTRELINHA
+Descrição da imagem: estrela de cinco pontas amarelo-manteiga, levemente achatada, com carinha bordada de olhos fechados e sorriso em marrom; argola presa numa ponta.
+Nível: Iniciante | Tempo: 50 min | Tamanho: 4 cm de ponta a ponta
+Cores: Amarelo-manteiga (peça inteira, 5 g); Marrom-café (bordado da carinha (opcional), 30 cm)
+Resumo: Cada lado da estrela é um círculo de 20 pontos com cinco pontinhas em carreiras de ida e volta. Duas faces iguais são unidas com uma carreira de pb.
+Centro (faça 2, Amarelo-manteiga):
+  C1: 5 pb no AM (5)
+  C2: 5 aum (10)
+  C3: (1 pb, 1 aum) x5 (15)
+  C4: (2 pb, 1 aum) x5 (20)
+  Não corte o fio: comece a 1ª ponta a partir do ponto seguinte.
+Ponta (5 em cada centro, Amarelo-manteiga):
+  Trabalhe sobre 4 pontos do centro, em carreiras de ida e volta.
+  C1: 4 pb (4) (Sobre 4 pontos da C4 do centro.)
+  C2: 1 dim, 2 pb (3)
+  C3: 1 dim, 1 pb (2)
+  C4: 1 dim (1)
+  Faça 1 corr para virar no início de cada carreira (não conta como ponto). Desça pela lateral da ponta com pbx até o centro e comece a próxima ponta nos 4 pontos seguintes.
+Montagem: 1. Faça as duas faces da estrela. Na 2ª, deixe o fio preso, sem cortar. 2. Se quiser carinha, borde agora numa das faces: dois olhinhos fechados em V invertido e um sorriso pequeno. 3. Junte as faces avesso com avesso, combinando ponta com ponta. 4. Com o fio da 2ª face, una as duas pela borda com pb, pegando um ponto de cada lado. Faça 2 pb no bico de cada ponta para ele ficar bem marcado. 5. Antes de fechar o último lado, coloque só um pouquinho de fibra: a estrela deve ficar macia e achatada. 6. Prenda a argola do chaveiro numa das pontas.
+Dicas: Estrelas em azul-bebê e amarelo formam um par bonito para kits de lembrancinha. Ao descer com pbx entre uma ponta e outra, não aperte demais: o centro precisa ficar plano.
+
+MODELO 03 - NUVEM
+Descrição da imagem: nuvem branca com três calombos em cima (o do meio maior), base reta, olhos fechados bordados em marrom e bochechas rosa bordadas.
+Nível: Iniciante | Tempo: 50 min | Tamanho: 4,5 cm de largura x 3 cm de altura
+Cores: Branco (peça inteira, 7 g); Marrom-café (olhinhos bordados, 30 cm); Rosa-bebê (bochechas bordadas, 20 cm)
+Resumo: Três calombinhos (dois pequenos e um maior) são unidos numa carreira só e viram o corpo da nuvem, que termina com fundo achatado.
+Calombo pequeno (faça 2, Branco):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: 12 pb (12)
+  Arremate e corte o fio dos dois.
+Calombo grande (faça 1, Branco):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4: 18 pb (18)
+  Não corte o fio: siga para o corpo.
+Corpo (faça 1, Branco):
+  Continue a contagem das carreiras a partir da última peça.
+  C5: 42 pb (42) (Encoste um calombo pequeno de cada lado do grande e una com pbx. Faça 9 pb no grande, 12 no 1º pequeno, 9 no grande e 12 no 2º pequeno.)
+  C6: (5 pb, 1 dim) x6 (36)
+  C7: (4 pb, 1 dim) x6 (30)
+  C8: (1 pb, 1 dim) x10 (20) (Encha de leve, achatando a base.)
+  C9: 10 dim (10)
+  C10: 5 dim (5)
+  Feche passando o fio pelos 5 pontos.
+Montagem: 1. Feche com pontinhos os vãos entre os calombos, no alto da nuvem. 2. Borde os olhos fechados em arco, entre a C6 e a C7, com 5 pontos de distância entre eles. 3. Borde as bochechas em rosa com 3 voltas de fio logo abaixo de cada olho. 4. Prenda a argola do chaveiro no topo do calombo grande.
+Dicas: Em azul-bebê com bochechas brancas ela combina com o tema céu e sonhos. Se a base não ficar reta, aperte a nuvem contra a mesa por alguns segundos antes de fechar.
+
+MODELO 04 - CHUPETA
+Descrição da imagem: chupeta de crochê: disco azul-bebê, argolinha azul-bebê em pé na frente, bico bege atrás; a argola dourada passa por dentro da argolinha de crochê.
+Nível: Iniciante | Tempo: 40 min | Tamanho: 3,5 cm de altura
+Cores: Azul-bebê (escudo e argola, 4 g); Bege (bico, 2 g)
+Resumo: Dois discos formam o escudo. O bico é um tubinho que se costura atrás, e a argolinha da frente é feita sobre uma corrente fechada.
+Escudo (faça 2, Azul-bebê):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4: (2 pb, 1 aum) x6 (24)
+  No 1º disco, arremate. No 2º, deixe o fio preso para a união.
+Bico (faça 1, Bege):
+  C1: 6 pb no AM (6)
+  C2: (1 pb, 1 aum) x3 (9)
+  C3 a C5: 9 pb (9) (Encha de leve na C5.)
+  C6: (1 pb, 1 dim) x3 (6)
+  Deixe 20 cm de fio para costurar. Não feche: a abertura vai encostada no escudo.
+Argola (faça 1, Azul-bebê):
+  Comece com 18 corr e feche em anel com 1 pbx.
+  C1: 18 pb (18)
+  Feche com 1 pbx e deixe 20 cm de fio.
+Montagem: 1. Junte os dois discos avesso com avesso e una pela borda com 24 pbx, pegando os dois discos juntos. 2. Costure o bico no centro de um dos lados. 3. No centro do outro lado, costure a base da argola com 3 ou 4 pontos firmes, deixando-a em pé. 4. Passe a argola de metal do chaveiro por dentro da argolinha de crochê.
+Dicas: Faça o escudo em rosa, lilás ou verde-sálvia para variar a coleção com a mesma receita. Corrente com 18 corr deixa a argolinha com cerca de 1,2 cm. Para ficar maior, faça mais corr e a mesma quantidade de pb.
+
+MODELO 05 - URSINHO
+Descrição da imagem: cabeça redonda de ursinho caramelo, orelhas pequenas redondas, focinho bege, nariz e olhos bordados em marrom.
+Nível: Iniciante | Tempo: 50 min | Tamanho: 3 cm de altura x 3 cm de largura
+Cores: Caramelo (cabeça e orelhas, 6 g); Bege (focinho, 1 g); Marrom-café (olhos e nariz bordados, 40 cm)
+Resumo: A cabeça é a bolinha base. Orelhas e focinho são pecinhas de 3 carreiras costuradas depois. Olhos e nariz são bordados.
+Cabeça (faça 1, Caramelo):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4: (2 pb, 1 aum) x6 (24)
+  C5 a C8: 24 pb (24)
+  C9: (2 pb, 1 dim) x6 (18)
+  C10: (1 pb, 1 dim) x6 (12) (Encha firme com fibra.)
+  C11: 6 dim (6)
+  Feche passando o fio pelos 6 pontos.
+Orelha (faça 2, Caramelo):
+  C1: 6 pb no AM (6)
+  C2: (1 pb, 1 aum) x3 (9)
+  C3: 9 pb (9)
+  Deixe 15 cm de fio. Não encha: achate para costurar.
+Focinho (faça 1, Bege):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: 12 pb (12)
+  Deixe 20 cm de fio para costurar.
+Montagem: 1. Costure o focinho entre a C6 e a C9 da cabeça, colocando um tiquinho de fibra antes de fechar a costura. 2. Borde o nariz no alto do focinho com 4 ou 5 voltas horizontais de fio marrom e uma reta descendo até a boca. 3. Borde os olhos com 3 voltas cada, entre a C6 e a C7, a 2 pontos de cada lado do focinho. 4. Costure as orelhas achatadas entre a C3 e a C5, uma de cada lado. 5. Prenda a argola do chaveiro no centro do alto da cabeça.
+Dicas: Faça uma série de cabeças de uma vez e só depois faça todos os focinhos e orelhas. A produção rende bem mais. Em branco com focinho rosado vira um ursinho polar.
+
+MODELO 06 - COELHINHO
+Descrição da imagem: cabeça redonda de coelhinho off-white, duas orelhas compridas em pé com um risco rosa no meio, olhos bordados, focinho em Y e bochechas rosa.
+Nível: Iniciante | Tempo: 55 min | Tamanho: 4,5 cm de altura com as orelhas
+Cores: Branco ou off-white (cabeça e orelhas, 7 g); Rosa-bebê (bochechas e miolo da orelha, 40 cm); Marrom-café (olhos e focinho bordados, 40 cm)
+Resumo: A cabeça é a bolinha base. As orelhas compridas são tubinhos achatados, sem enchimento. Rosto e bochechas são bordados.
+Cabeça (faça 1, Branco):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4: (2 pb, 1 aum) x6 (24)
+  C5 a C8: 24 pb (24)
+  C9: (2 pb, 1 dim) x6 (18)
+  C10: (1 pb, 1 dim) x6 (12) (Encha firme com fibra.)
+  C11: 6 dim (6)
+  Feche passando o fio pelos 6 pontos.
+Orelha (faça 2, Branco):
+  C1: 6 pb no AM (6)
+  C2: (2 pb, 1 aum) x2 (8)
+  C3 a C6: 8 pb (8)
+  C7: (2 pb, 1 dim) x2 (6)
+  Deixe 15 cm de fio. Não encha: achate e dobre a base ao meio para costurar.
+Montagem: 1. Costure as orelhas em pé no alto da cabeça, entre a C2 e a C4, com 3 pontos de distância entre elas. 2. Borde os olhos com 3 voltas cada, entre a C6 e a C7, com 5 pontos de distância entre eles. 3. Borde o focinho com um pequeno Y entre os olhos, uma carreira abaixo. 4. Borde as bochechas em rosa com 3 voltas ao lado de cada olho e um risco rosa no centro de cada orelha. 5. Prenda a argola do chaveiro entre as orelhas.
+Dicas: Dobrar a base da orelha antes de costurar faz ela ficar em pé sem arame. Na Páscoa o coelhinho vende muito: vale ter um lote pronto em março.
+
+MODELO 07 - PATINHO
+Descrição da imagem: bolinha amarela de patinho, bico laranja-claro achatado, asinhas amarelas nas laterais, topete de três voltinhas no alto, olhos bordados.
+Nível: Iniciante | Tempo: 45 min | Tamanho: 3 cm de altura x 3,5 cm de largura com as asas
+Cores: Amarelo-manteiga (corpo e asas, 6 g); Laranja-claro (bico, 1 g); Marrom-café (olhos bordados, 30 cm)
+Resumo: O corpinho redondo é a bolinha base. Bico e asas são pecinhas costuradas, e o topete é feito com três correntinhas presas no alto.
+Corpo (faça 1, Amarelo-manteiga):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4: (2 pb, 1 aum) x6 (24)
+  C5 a C8: 24 pb (24)
+  C9: (2 pb, 1 dim) x6 (18)
+  C10: (1 pb, 1 dim) x6 (12) (Encha firme com fibra.)
+  C11: 6 dim (6)
+  Feche passando o fio pelos 6 pontos.
+Bico (faça 1, Laranja-claro):
+  C1: 6 pb no AM (6)
+  C2: (1 pb, 1 aum) x3 (9)
+  C3: 9 pb (9)
+  Deixe 15 cm de fio. Achate na horizontal, sem encher.
+Asa (faça 2, Amarelo-manteiga):
+  C1: 5 pb no AM (5)
+  C2: 5 aum (10)
+  C3 a C4: 10 pb (10)
+  Deixe 15 cm de fio. Achate, sem encher.
+Montagem: 1. Costure o bico achatado no centro da frente, entre a C6 e a C8. 2. Borde os olhos com 3 voltas cada, logo acima do bico, a 2 pontos de cada lado. 3. Costure as asas nas laterais, entre a C6 e a C9, com a ponta virada para trás. 4. Topete: prenda o fio amarelo no alto da cabeça e faça 5 corr, 1 pbx no mesmo ponto. Repita 3 vezes e arremate por dentro. 5. Prenda a argola do chaveiro logo atrás do topete.
+Dicas: Para uma pata, borde três cílios curtinhos sobre cada olho com o fio marrom. Patinhos em lote ficam lindos num potinho de vidro como lembrancinha de chá de bebê.
+
+MODELO 08 - ELEFANTINHO
+Descrição da imagem: cabeça redonda de elefantinho azul-bebê, tromba curta virada para cima, orelhas grandes redondas e planas, olhos bordados e bochechas rosa.
+Nível: Iniciante a intermediário | Tempo: 60 min | Tamanho: 3,5 cm de altura x 4,5 cm de largura com as orelhas
+Cores: Azul-bebê (cabeça, tromba e orelhas, 8 g); Rosa-bebê (bochechas bordadas, 20 cm); Marrom-café (olhos bordados, 30 cm)
+Resumo: A cabeça é a bolinha base. A tromba é um tubinho que alarga na ponta de encontro ao rosto, e as orelhas são dois discos planos.
+Cabeça (faça 1, Azul-bebê):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4: (2 pb, 1 aum) x6 (24)
+  C5 a C8: 24 pb (24)
+  C9: (2 pb, 1 dim) x6 (18)
+  C10: (1 pb, 1 dim) x6 (12) (Encha firme com fibra.)
+  C11: 6 dim (6)
+  Feche passando o fio pelos 6 pontos.
+Tromba (faça 1, Azul-bebê):
+  C1: 6 pb no AM (6)
+  C2 a C5: 6 pb (6)
+  C6: (1 pb, 1 aum) x3 (9)
+  C7: 9 pb (9)
+  Encha de leve e deixe 20 cm de fio para costurar.
+Orelha (faça 2, Azul-bebê):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  Feche com 1 pbx e deixe 15 cm de fio.
+Montagem: 1. Costure a tromba pela parte larga, centralizada entre a C6 e a C9, com a ponta levemente virada para cima. 2. Borde os olhos com 3 voltas cada, entre a C5 e a C6, a 2 pontos de cada lado da tromba. 3. Dobre cada orelha ao meio só na base e costure nas laterais, entre a C4 e a C8. 4. Borde as bochechas em rosa logo abaixo dos olhos. 5. Prenda a argola do chaveiro no alto da cabeça.
+Dicas: Fazer as orelhas numa cor de contraste (cinza com orelha rosa, por exemplo) muda a peça sem mudar a receita. Costure a tromba antes das orelhas: fica mais fácil achar o centro do rosto.
+
+MODELO 09 - MAMADEIRA
+Descrição da imagem: mamadeira em pé: corpo branco de fundo reto, faixa azul-bebê no alto, bico bege e três risquinhos de medida azuis bordados na lateral.
+Nível: Iniciante | Tempo: 50 min | Tamanho: 5 cm de altura com o bico
+Cores: Branco (corpo, 5 g); Azul-bebê (tampa e risquinhos de medida, 2 g); Bege (bico, 1 g)
+Resumo: Um tubinho de 18 pontos com fundo reto e a faixa da tampa colorida. O bico é feito à parte e costurado no topo. Os risquinhos de medida são bordados.
+Corpo (faça 1, Branco e azul-bebê):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4: 18 pb (18) (Só na alça de trás: forma o fundo reto.)
+  C5 a C10: 18 pb (18)
+  C11 a C12: 18 pb (18) (Troque para o azul-bebê na C11.)
+  C13: (1 pb, 1 dim) x6 (12) (Encha firme.)
+  C14: 6 dim (6)
+  Feche passando o fio pelos 6 pontos.
+Bico (faça 1, Bege):
+  C1: 6 pb no AM (6)
+  C2 a C3: 6 pb (6)
+  C4: (1 pb, 1 aum) x3 (9)
+  C5: 9 pb (9)
+  Encha de leve e deixe 20 cm de fio para costurar.
+Montagem: 1. Costure o bico no centro do topo, sobre o fechamento da C14. 2. Com o azul-bebê, borde 3 risquinhos de medida na lateral, entre a C6 e a C10, um a cada 2 carreiras. 3. Prenda a argola do chaveiro na base do bico.
+Dicas: Fazer a tampa em rosa ou verde-sálvia dá variedade ao kit sem mudar nada na receita. Se o fundo não ficar reto, confira se a C4 foi mesmo feita só na alça de trás.
+
+MODELO 10 - BEBÊ ENROLADINHO
+Descrição da imagem: bebezinho enrolado num cueiro rosa-bebê com uma dobra diagonal bordada, rosto cor de pele, touquinha rosa, olhos fechados e bochechas rosa bordados.
+Nível: Iniciante a intermediário | Tempo: 60 min | Tamanho: 5 cm de altura
+Cores: Rosa-bebê ou azul-bebê (manta e touquinha, 6 g); Cor de pele (rosto, 3 g); Marrom-café (olhinhos bordados, 30 cm); Rosa-bebê (bochechas bordadas, 20 cm)
+Resumo: Corpo e cabeça são uma peça só: começa pela manta e troca para a cor de pele no rosto. A touquinha é uma pecinha à parte, vestida e costurada no fim.
+Corpo e cabeça (faça 1, Manta e pele):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4: (2 pb, 1 aum) x6 (24)
+  C5 a C9: 24 pb (24)
+  C10: (2 pb, 1 dim) x6 (18) (Encha o corpo.)
+  C11: (2 pb, 1 aum) x6 (24) (Troque para a cor de pele.)
+  C12 a C14: 24 pb (24)
+  C15: (2 pb, 1 dim) x6 (18)
+  C16: (1 pb, 1 dim) x6 (12) (Encha a cabeça.)
+  C17: 6 dim (6)
+  Feche passando o fio pelos 6 pontos.
+Touquinha (faça 1, Manta):
+  C1: 6 pb no AM (6)
+  C2: 6 aum (12)
+  C3: (1 pb, 1 aum) x6 (18)
+  C4: (2 pb, 1 aum) x6 (24)
+  C5: (7 pb, 1 aum) x3 (27)
+  C6 a C7: 27 pb (27)
+  Feche com 1 pbx e deixe 25 cm de fio.
+Montagem: 1. Vista a touquinha na cabeça, deixando a borda na altura da C13 na frente e da C11 atrás. 2. Costure a borda da touquinha à cabeça com pontos pequenos. 3. Borde os olhos fechados em arco, entre a C13 e a C14, com 4 pontos de distância. 4. Com o fio da manta, borde uma linha em diagonal na frente do corpo, imitando a dobra do cueiro. 5. Prenda a argola do chaveiro no alto da touquinha.
+Dicas: Em rosa e azul, o par de bebês é a lembrancinha clássica de chá revelação. Bochechas: 3 voltas de fio rosa-bebê ao lado de cada olho deixam o rostinho corado, sem nada que possa soltar.
+
+Comece agora pela Etapa 1.
