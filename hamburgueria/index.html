@@ -4,138 +4,184 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Brasa Negra · Hamburgueria Artesanal · Cardápio Digital</title>
-  <meta name="description" content="Cardápio digital da Brasa Negra Hamburgueria Artesanal. Monte seu pedido e envie pelo WhatsApp.">
-  <meta name="theme-color" content="#FBF6EF">
+  <meta name="description" content="Cardápio da Brasa Negra, hamburgueria artesanal na brasa. Monte sua comanda e envie pelo WhatsApp.">
+  <meta name="theme-color" content="#D5D2CC">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Brasa Negra · Cardápio Digital">
-  <meta property="og:description" content="Hambúrgueres artesanais na brasa. Peça pelo WhatsApp.">
+  <meta property="og:title" content="Brasa Negra · Cardápio">
+  <meta property="og:description" content="Hambúrguer artesanal na brasa. Monte sua comanda e envie pelo WhatsApp.">
   <meta property="og:image" content="img/banner.jpg">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Kaushan+Script&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/banner.jpg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#cardapio">Pular para o cardápio</a>
 
-  <!-- ================= BARRA SUPERIOR ================= -->
-  <header class="appbar" id="appbar">
-    <div class="wrap appbar__row">
-      <a class="logo" href="#topo" aria-label="Início">
-        <img id="logoImg" src="img/logo.svg" width="48" height="48" alt="">
-        <span class="logo__txt">
-          <small id="greeting">Olá! Bateu a fome? 👋</small>
-          <strong id="brandName">Brasa Negra</strong>
-        </span>
+  <!-- ================= BARRA FIXA ================= -->
+  <header class="bar" id="appbar">
+    <div class="bar__row wrap">
+      <a class="bar__brand" href="#topo">
+        <img id="logoImg" src="img/logo.svg" alt="" width="36" height="36">
+        <span id="barName">Brasa Negra</span>
       </a>
-      <nav class="desknav" id="deskNav" aria-label="Categorias"></nav>
-      <div class="appbar__actions">
-        <button class="iconbtn" type="button" id="infoBtn" aria-label="Horários e informações" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        </button>
-        <button class="iconbtn" type="button" id="bagBtn" aria-label="Abrir sacola" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-          <span class="countdot" data-bag-count hidden>0</span>
-        </button>
-        <a class="btn btn--sm desk-only" href="#cardapio-lista" data-scroll-menu>Pedir agora
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-      </div>
+      <button class="bar__hours" type="button" id="infoBtn" aria-haspopup="dialog">Horários e entrega</button>
     </div>
-    <div class="wrap tabsrow">
+    <div class="wrap">
       <nav class="tabs" id="tabs" aria-label="Categorias"></nav>
     </div>
   </header>
 
-  <main id="cardapio" tabindex="-1">
-    <div class="wrap" id="topo">
-      <!-- Status + busca -->
-      <div class="toolbar">
+  <div class="layout wrap" id="topo">
+    <main id="cardapio" class="menu" tabindex="-1">
+
+      <!-- ================= ABERTURA ================= -->
+      <section class="intro">
+        <h1 class="intro__name" id="storeName">Brasa Negra</h1>
+        <p class="intro__desc" id="storeDesc"></p>
         <button class="status" id="statusBtn" type="button" aria-haspopup="dialog">
-          <span class="status__dot"></span>
-          <span class="status__text" id="statusText">Verificando horário…</span>
-          <span class="status__more">Horários</span>
+          <span class="status__dot"></span><span id="statusText">Verificando horário…</span>
         </button>
-        <label class="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <input id="search" type="search" placeholder="Buscar um lanche, porção ou bebida…" autocomplete="off" aria-label="Buscar no cardápio">
-        </label>
-      </div>
+        <dl class="terms" id="terms"></dl>
+      </section>
 
-      <div id="home">
-        <!-- Banners -->
-        <section class="hero" aria-label="Destaques" aria-roledescription="carrossel">
-          <div class="hero__track" id="heroTrack"></div>
-          <div class="hero__dots" id="heroDots"></div>
-        </section>
+      <figure class="cover">
+        <img id="coverImg" src="img/banner.jpg" alt="Hambúrguer com cheddar derretido saindo da chapa" width="1400" height="800">
+      </figure>
 
-        <!-- Diferenciais / informações rápidas -->
-        <ul class="facts" id="facts"></ul>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="search" type="search" placeholder="Procurar no cardápio" autocomplete="off" aria-label="Procurar no cardápio">
+      </label>
 
-        <!-- Categorias em círculo -->
-        <section class="cats-wrap" aria-labelledby="catsTitle">
-          <div class="rowhead"><h2 id="catsTitle">Categorias</h2></div>
-          <nav class="cats" id="cats" aria-label="Atalhos de categoria"></nav>
-        </section>
-
-        <!-- Mais pedidos -->
-        <section id="picks" aria-labelledby="picksTitle">
-          <div class="rowhead">
-            <h2 id="picksTitle">Mais pedidos</h2>
-            <a class="rowhead__link" href="#cardapio-lista" data-scroll-menu>Ver cardápio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-          </div>
-          <div class="picks" id="picksList"></div>
-        </section>
-
-        <!-- Oferta -->
-        <section class="offer" id="offer" hidden></section>
-      </div>
-
-      <div id="cardapio-lista"></div>
       <div id="sections"></div>
-      <p class="empty-search" id="emptySearch" hidden>Nada encontrado com esse nome. Tente outra palavra.</p>
+      <p class="empty-search" id="emptySearch" hidden>Nada com esse nome. Tente “bacon”, “batata” ou “suco”.</p>
 
-      <ul class="trust" id="trust"></ul>
-    </div>
-  </main>
+      <footer class="footer" id="footer"></footer>
+    </main>
 
-  <footer class="footer" id="footer"></footer>
+    <!-- ================= COMANDA (sacola + checkout) ================= -->
+    <aside class="sheet sheet--cart" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden tabindex="-1">
+      <div class="sheet__scroll">
+        <div class="ticket">
+          <div class="ticket__head">
+            <img src="img/logo.svg" alt="" width="40" height="40">
+            <div>
+              <h2 id="cartTitle">Comanda</h2>
+              <p id="ticketMeta">Brasa Negra</p>
+            </div>
+            <button class="sheet__close" type="button" data-close aria-label="Fechar comanda">✕</button>
+          </div>
 
-  <!-- ================= NAVEGAÇÃO INFERIOR (celular) ================= -->
-  <nav class="tabbar" aria-label="Navegação">
-    <a href="#topo" class="tabbar__item" data-go-top>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Início</a>
-    <a href="#cardapio-lista" class="tabbar__item" data-scroll-menu>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Cardápio</a>
-    <button class="tabbar__bag" type="button" id="bagBtn2" aria-haspopup="dialog" aria-label="Abrir sacola">
-      <span class="tabbar__bagicon">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
-        <span class="countdot" data-bag-count hidden>0</span>
-      </span>
-      <span id="tabTotal">Sacola</span>
-    </button>
-    <button class="tabbar__item" type="button" id="infoBtn2" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Horários</button>
-    <a class="tabbar__item" id="waLink" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"/></svg>Contato</a>
-  </nav>
+          <div id="cartEmpty" class="ticket__empty" hidden>
+            <p>A comanda está em branco.</p>
+            <p>Toque em <b>+</b> num lanche para começar.</p>
+          </div>
 
-  <!-- Sacola flutuante (computador) -->
-  <button class="cartbar" id="cartBar" type="button" hidden aria-haspopup="dialog">
-    <span class="cartbar__count" id="cartBarCount">0</span>
-    <span class="cartbar__label">Ver sacola</span>
-    <span class="cartbar__total" id="cartBarTotal">R$ 0,00</span>
+          <div id="cartContent">
+            <ul class="lines" id="cartList"></ul>
+            <div class="sums" aria-live="polite">
+              <div class="sums__row"><span>Subtotal</span><span id="sSubtotal">R$ 0,00</span></div>
+              <div class="sums__row" id="sFeeRow"><span id="sFeeLabel">Entrega</span><span id="sFee">R$ 0,00</span></div>
+              <div class="sums__row sums__row--total"><span>Total</span><span id="sTotal">R$ 0,00</span></div>
+            </div>
+            <p class="warn" id="minWarn" hidden></p>
+            <p class="warn" id="closedWarn" hidden></p>
+          </div>
+        </div>
+
+        <form id="checkoutForm" class="checkout" novalidate autocomplete="on">
+          <fieldset class="step">
+            <legend>Entrega ou retirada</legend>
+            <div class="choice" id="modeSeg">
+              <label><input type="radio" name="modo" value="entrega" checked><span>Entregar em casa<small id="modeDeliveryTime"></small></span></label>
+              <label id="pickupOption"><input type="radio" name="modo" value="retirada"><span>Retirar na loja<small id="modePickupTime"></small></span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend>Seus dados</legend>
+            <div class="field">
+              <label for="fNome">Nome</label>
+              <input id="fNome" name="nome" type="text" autocomplete="name" maxlength="60" placeholder="Como chamamos você na entrega">
+              <p class="field__error" data-for="fNome"></p>
+            </div>
+            <div id="addressFields">
+              <div class="field" id="bairroField">
+                <label for="fBairro">Bairro</label>
+                <select id="fBairro" name="bairro"></select>
+                <input id="fBairroTxt" name="bairroTxt" type="text" maxlength="60" placeholder="Seu bairro" autocomplete="address-level3">
+                <p class="field__error" data-for="fBairro"></p>
+              </div>
+              <div class="row">
+                <div class="field field--grow">
+                  <label for="fRua">Rua</label>
+                  <input id="fRua" name="rua" type="text" autocomplete="address-line1" maxlength="90" placeholder="Rua ou avenida">
+                  <p class="field__error" data-for="fRua"></p>
+                </div>
+                <div class="field field--num">
+                  <label for="fNumero">Número</label>
+                  <input id="fNumero" name="numero" type="text" inputmode="numeric" maxlength="10" placeholder="Nº">
+                  <p class="field__error" data-for="fNumero"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fComp">Complemento <span class="opt-tag">opcional</span></label>
+                <input id="fComp" name="complemento" type="text" autocomplete="address-line2" maxlength="60" placeholder="Apto, bloco, casa">
+              </div>
+              <div class="field">
+                <label for="fRef">Ponto de referência <span class="opt-tag">opcional</span></label>
+                <input id="fRef" name="referencia" type="text" maxlength="80" placeholder="Ex.: portão verde, ao lado da padaria">
+              </div>
+            </div>
+            <p class="pickup-info" id="pickupInfo" hidden></p>
+          </fieldset>
+
+          <fieldset class="step">
+            <legend>Pagamento na entrega</legend>
+            <p class="step__hint">Nada é cobrado agora. Você paga ao receber ou ao retirar.</p>
+            <div class="paylist" id="payList"></div>
+            <p class="field__error" data-for="pagamento"></p>
+            <div id="changeBox" class="change" hidden>
+              <label class="check"><input type="checkbox" id="fSemTroco"><span>Vou pagar o valor exato</span></label>
+              <div class="field" id="trocoField">
+                <label for="fTroco">Troco para quanto?</label>
+                <div class="money"><span>R$</span><input id="fTroco" name="troco" type="text" inputmode="decimal" placeholder="0,00" maxlength="10"></div>
+                <p class="field__hint" id="trocoHint"></p>
+                <p class="field__error" data-for="fTroco"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <p class="privacy">Sem cadastro. Seu nome e endereço vão só na mensagem que você envia.</p>
+        </form>
+      </div>
+      <div class="sheet__footer" id="cartFooter">
+        <button class="btn btn--send" type="submit" form="checkoutForm" id="sendBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          <span>Enviar comanda pelo WhatsApp</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Canhoto da comanda (celular) -->
+  <button class="stub" id="stub" type="button" hidden aria-haspopup="dialog">
+    <span class="stub__label">Comanda</span>
+    <span class="stub__count" id="stubCount">0 itens</span>
+    <span class="stub__total" id="stubTotal">R$ 0,00</span>
+    <span class="stub__cta">Ver</span>
   </button>
 
-  
-<div class="backdrop" id="backdrop" hidden></div>
+  <div class="backdrop" id="backdrop" hidden></div>
 
-  <!-- ================= MODAL DO PRODUTO ================= -->
+  <!-- ================= PRODUTO ================= -->
   <section class="sheet sheet--product" id="productSheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden tabindex="-1">
-    <button class="sheet__close" type="button" data-close aria-label="Fechar">✕</button>
+    <button class="sheet__close sheet__close--float" type="button" data-close aria-label="Fechar">✕</button>
     <div class="sheet__scroll">
       <div class="pimg"><img id="pImg" alt="" width="720" height="540"></div>
       <div class="sheet__body">
@@ -144,14 +190,14 @@
         <p class="pprice" id="pPrice"></p>
         <form id="pForm" novalidate>
           <div id="pGroups"></div>
-          <div class="group">
+          <div class="group group--obs">
             <div class="group__head">
               <div>
-                <h3 class="group__title"><label for="pObs">Alguma observação?</label></h3>
-                <p class="group__hint">Ex.: sem cebola, molho à parte…</p>
+                <h3 class="group__title"><label for="pObs">Observação para a cozinha</label></h3>
+                <p class="group__hint">Ex.: sem cebola, molho à parte</p>
               </div>
             </div>
-            <textarea id="pObs" maxlength="140" rows="2" placeholder="Escreva aqui (opcional)"></textarea>
+            <textarea id="pObs" maxlength="140" rows="2" placeholder="Opcional"></textarea>
             <p class="counter"><span id="pObsCount">0</span>/140</p>
           </div>
         </form>
@@ -163,151 +209,35 @@
         <output id="pQty" aria-live="polite">1</output>
         <button type="button" id="pPlus" aria-label="Aumentar quantidade">+</button>
       </div>
-      <button class="btn btn--primary btn--grow" type="submit" form="pForm" id="pAdd">
-        <span>Adicionar</span><span id="pAddTotal">R$ 0,00</span>
+      <button class="btn btn--add" type="submit" form="pForm" id="pAdd">
+        <span>Pôr na comanda</span><span id="pAddTotal">R$ 0,00</span>
       </button>
     </div>
   </section>
 
-  <!-- ================= SACOLA / CHECKOUT ================= -->
-  <section class="sheet sheet--cart" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden tabindex="-1">
-    <header class="sheet__header">
-      <h2 id="cartTitle">Sua sacola</h2>
-      <button class="sheet__close sheet__close--inline" type="button" data-close aria-label="Fechar">✕</button>
-    </header>
-    <div class="sheet__scroll">
-      <div class="sheet__body">
-        <div id="cartEmpty" class="cart-empty" hidden>
-          <div class="cart-empty__icon">🍔</div>
-          <p>Sua sacola está vazia.</p>
-          <button class="btn btn--ghost" type="button" data-close>Ver cardápio</button>
-        </div>
-
-        <div id="cartContent">
-          <ul class="cart-list" id="cartList"></ul>
-          <button class="link-btn" type="button" data-close>+ Adicionar mais itens</button>
-
-          <form id="checkoutForm" novalidate autocomplete="on">
-            <!-- Entrega ou retirada -->
-            <fieldset class="block">
-              <legend class="block__title">Como você quer receber?</legend>
-              <div class="segmented" id="modeSeg">
-                <label><input type="radio" name="modo" value="entrega" checked><span>🛵 Entrega<small id="modeDeliveryTime"></small></span></label>
-                <label id="pickupOption"><input type="radio" name="modo" value="retirada"><span>🏃 Retirada<small id="modePickupTime"></small></span></label>
-              </div>
-            </fieldset>
-
-            <!-- Dados do cliente -->
-            <fieldset class="block">
-              <legend class="block__title">Seus dados</legend>
-              <div class="field">
-                <label for="fNome">Nome *</label>
-                <input id="fNome" name="nome" type="text" autocomplete="name" maxlength="60" placeholder="Como devemos te chamar?">
-                <p class="field__error" data-for="fNome"></p>
-              </div>
-
-              <div id="addressFields">
-                <div class="field" id="bairroField">
-                  <label for="fBairro">Bairro *</label>
-                  <select id="fBairro" name="bairro"></select>
-                  <input id="fBairroTxt" name="bairroTxt" type="text" maxlength="60" placeholder="Seu bairro" autocomplete="address-level3">
-                  <p class="field__error" data-for="fBairro"></p>
-                </div>
-                <div class="row">
-                  <div class="field field--grow">
-                    <label for="fRua">Rua / Avenida *</label>
-                    <input id="fRua" name="rua" type="text" autocomplete="address-line1" maxlength="90" placeholder="Nome da rua">
-                    <p class="field__error" data-for="fRua"></p>
-                  </div>
-                  <div class="field field--num">
-                    <label for="fNumero">Número *</label>
-                    <input id="fNumero" name="numero" type="text" inputmode="numeric" maxlength="10" placeholder="Nº">
-                    <p class="field__error" data-for="fNumero"></p>
-                  </div>
-                </div>
-                <div class="field">
-                  <label for="fComp">Complemento</label>
-                  <input id="fComp" name="complemento" type="text" autocomplete="address-line2" maxlength="60" placeholder="Apto, bloco, casa (opcional)">
-                </div>
-                <div class="field">
-                  <label for="fRef">Ponto de referência</label>
-                  <input id="fRef" name="referencia" type="text" maxlength="80" placeholder="Opcional">
-                </div>
-              </div>
-              <p class="pickup-info" id="pickupInfo" hidden></p>
-            </fieldset>
-
-            <!-- Pagamento -->
-            <fieldset class="block">
-              <legend class="block__title">Forma de pagamento</legend>
-              <p class="block__hint">O pagamento é feito na entrega ou na retirada. Nada é cobrado aqui.</p>
-              <div class="paylist" id="payList"></div>
-              <p class="field__error" data-for="pagamento"></p>
-
-              <div id="changeBox" class="change" hidden>
-                <label class="check">
-                  <input type="checkbox" id="fSemTroco">
-                  <span>Não preciso de troco</span>
-                </label>
-                <div class="field" id="trocoField">
-                  <label for="fTroco">Troco para quanto?</label>
-                  <div class="money">
-                    <span>R$</span>
-                    <input id="fTroco" name="troco" type="text" inputmode="decimal" placeholder="0,00" maxlength="10">
-                  </div>
-                  <p class="field__hint" id="trocoHint"></p>
-                  <p class="field__error" data-for="fTroco"></p>
-                </div>
-              </div>
-            </fieldset>
-
-            <!-- Resumo -->
-            <div class="block summary" aria-live="polite">
-              <div class="summary__row"><span>Subtotal</span><span id="sSubtotal">R$ 0,00</span></div>
-              <div class="summary__row" id="sFeeRow"><span id="sFeeLabel">Taxa de entrega</span><span id="sFee">R$ 0,00</span></div>
-              <div class="summary__row summary__row--total"><span>Total</span><span id="sTotal">R$ 0,00</span></div>
-              <p class="summary__warn" id="minWarn" hidden></p>
-              <p class="summary__warn" id="closedWarn" hidden></p>
-            </div>
-
-            <p class="privacy">🔒 Não pedimos cadastro e não guardamos seus dados. Eles só aparecem na mensagem que você envia pelo WhatsApp.</p>
-          </form>
-        </div>
-      </div>
-    </div>
-    <div class="sheet__footer" id="cartFooter">
-      <button class="btn btn--whats btn--grow" type="submit" form="checkoutForm" id="sendBtn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-        <span>Enviar pedido pelo WhatsApp</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- ================= INFORMAÇÕES / HORÁRIOS ================= -->
+  <!-- ================= HORÁRIOS E ENTREGA ================= -->
   <section class="sheet sheet--info" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden tabindex="-1">
-    <header class="sheet__header">
-      <h2 id="infoTitle">Informações</h2>
-      <button class="sheet__close sheet__close--inline" type="button" data-close aria-label="Fechar">✕</button>
-    </header>
+    <div class="sheet__head">
+      <h2 id="infoTitle">Horários e entrega</h2>
+      <button class="sheet__close" type="button" data-close aria-label="Fechar">✕</button>
+    </div>
     <div class="sheet__scroll"><div class="sheet__body" id="infoBody"></div></div>
   </section>
 
-  <!-- ================= PEDIDO ENVIADO ================= -->
+  <!-- ================= COMANDA ENVIADA ================= -->
   <section class="sheet sheet--done" id="doneSheet" role="dialog" aria-modal="true" aria-labelledby="doneTitle" hidden tabindex="-1">
     <div class="sheet__scroll">
       <div class="sheet__body done">
-        <div class="done__icon">✓</div>
-        <h2 id="doneTitle">Pedido pronto para envio!</h2>
+        <h2 id="doneTitle">Comanda pronta</h2>
         <p id="doneMsg"></p>
-        <a class="btn btn--whats" id="doneLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Abrir o WhatsApp</span></a>
-        <button class="btn btn--ghost" type="button" id="doneNew">Fazer um novo pedido</button>
-        <button class="link-btn" type="button" id="doneBack">Voltar e alterar o pedido</button>
+        <a class="btn btn--send" id="doneLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg><span>Abrir o WhatsApp</span></a>
+        <button class="btn btn--quiet" type="button" id="doneNew">Começar outra comanda</button>
+        <button class="link-btn" type="button" id="doneBack">Voltar e alterar</button>
       </div>
     </div>
   </section>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <noscript><p class="noscript">Ative o JavaScript para usar o cardápio.</p></noscript>
 
   <script src="js/config.js"></script>
