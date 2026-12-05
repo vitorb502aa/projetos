@@ -16,6 +16,7 @@ window.CARDAPIO_CONFIG = {
     nome: "Brasa Negra",
     subtitulo: "Hamburgueria Artesanal",
     descricao: "Blends de 160 g moídos na casa, pão brioche selado na manteiga e molhos autorais. Feito na brasa, do nosso jeito.",
+    saudacao: "Olá! Bateu a fome? 👋", // aparece no topo, acima do nome
     // WhatsApp que RECEBE os pedidos: código do país + DDD + número, só dígitos.
     whatsapp: "5511999999999",
     // Telefone exibido no cabeçalho (apenas visual).
@@ -217,12 +218,65 @@ window.CARDAPIO_CONFIG = {
     },
   },
 
-  /* Categorias, na ordem em que aparecem. */
+  /* Banners do topo (passam sozinhos, como um carrossel).
+     titulo + destaque (o destaque aparece em letra cursiva).
+     produto: id de um produto (o botão abre o produto) ou vazio (o botão leva ao cardápio). */
+  banners: [
+    {
+      selo: "Artesanal · Na brasa",
+      titulo: "Burger artesanal",
+      destaque: "feito na brasa",
+      texto: "Blend de 160 g moído na casa e pão brioche selado na manteiga.",
+      botao: "Ver cardápio",
+      produto: "",
+      imagem: "img/banner.jpg",
+    },
+    {
+      selo: "Novidade",
+      titulo: "Smash Duplo",
+      destaque: "crosta caramelizada",
+      texto: "Dois smash de 90 g, duplo cheddar e molho especial.",
+      botao: "Quero esse",
+      produto: "smash-duplo",
+      imagem: "img/produtos/smash-duplo.jpg",
+    },
+    {
+      selo: "Combo",
+      titulo: "Combo da Casa",
+      destaque: "burger + batata + bebida",
+      texto: "O Clássico Cheddar com batata rústica e bebida.",
+      botao: "Pedir combo",
+      produto: "combo-casa",
+      imagem: "img/produtos/combo-casa.jpg",
+    },
+  ],
+
+  /* Faixa de oferta no meio do cardápio (deixe null para ocultar).
+     Se o produto tiver precoAntigo, o desconto em % é calculado sozinho. */
+  oferta: {
+    selo: "Oferta da casa",
+    titulo: "Combo da Casa",
+    texto: "Clássico Cheddar + batata rústica + bebida",
+    produto: "combo-casa",
+    imagem: "img/produtos/combo-casa.jpg",
+  },
+
+  /* Diferenciais mostrados no topo (computador) e no rodapé.
+     icone: folha, fogo, moto, cartao, relogio ou whatsapp */
+  diferenciais: [
+    { icone: "folha", texto: "Ingredientes frescos" },
+    { icone: "fogo", texto: "Feito na hora" },
+    { icone: "moto", texto: "Entrega ou retirada" },
+    { icone: "cartao", texto: "Pague na entrega" },
+  ],
+
+  /* Categorias, na ordem em que aparecem.
+     imagem: foto redonda do atalho de categoria. */
   categorias: [
-    { id: "burgers", nome: "Hambúrgueres", icone: "🍔" },
-    { id: "combos", nome: "Combos", icone: "🔥" },
-    { id: "porcoes", nome: "Porções", icone: "🍟" },
-    { id: "bebidas", nome: "Bebidas", icone: "🥤" },
+    { id: "burgers", nome: "Hambúrgueres", curto: "Burgers", imagem: "img/produtos/classico-cheddar.jpg" },
+    { id: "combos", nome: "Combos", curto: "Combos", imagem: "img/produtos/combo-smash.jpg" },
+    { id: "porcoes", nome: "Porções", curto: "Porções", imagem: "img/produtos/batata-rustica.jpg" },
+    { id: "bebidas", nome: "Bebidas", curto: "Bebidas", imagem: "img/produtos/milkshake.jpg" },
   ],
 
   /* Produtos.

@@ -129,30 +129,45 @@
     return toCents(ENTREGA.taxaFixa);
   }
 
+  const ICONS = {
+    folha: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
+    fogo: '<path d="M12 21c-3.9 0-7-2.8-7-6.5 0-3.4 2.6-5.3 4-8.5 1 2.3 2.3 3.3 3.5 3.8C12.8 7.7 13.5 5 15 3c.4 3.4 4 6 4 11.5 0 3.7-3.1 6.5-7 6.5z"/>',
+    moto: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h5l2-6h-4M14 6h3l1 5M6 14l2-3h5"/>',
+    cartao: '<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    whatsapp: '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1z"/>',
+    sacola: '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+    pino: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  };
+  const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.fogo}</svg>`;
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
+
   function renderHeader() {
     document.title = `${LOJA.nome} · ${LOJA.subtitulo} · Cardápio Digital`;
-    $("#heroName").textContent = LOJA.nome || "";
-    $("#heroSubtitle").textContent = LOJA.subtitulo || "";
-    $("#heroDesc").textContent = LOJA.descricao || "";
-    if (LOJA.logo) $("#heroLogo").src = LOJA.logo;
-    if (LOJA.banner) $("#heroBanner").src = LOJA.banner;
-    $("#heroLogo").alt = `Logotipo ${LOJA.nome}`;
-    imgFallback($("#heroBanner"));
+    $("#brandName").textContent = LOJA.nome || "";
+    $("#greeting").textContent = LOJA.saudacao || LOJA.subtitulo || "";
+    if (LOJA.logo) $("#logoImg").src = LOJA.logo;
+    $("#waLink").href = `https://wa.me/${String(LOJA.whatsapp || "").replace(/\D/g, "")}`;
 
     const fee = minDeliveryFee();
-    const feeTxt = fee === 0 ? "Grátis" : money(fee);
     const facts = [
-      ["Entrega", LOJA.tempoEntrega || "—"],
-      [BAIRROS.length && fee !== 0 ? "Taxa a partir" : "Taxa", feeTxt],
-      PEDIDO_MIN > 0 ? ["Pedido mín.", money(PEDIDO_MIN)] : ["Retirada", LOJA.tempoRetirada || "—"],
+      ["moto", "Entrega", LOJA.tempoEntrega || "—"],
+      ["pino", BAIRROS.length && fee !== 0 ? "Taxa desde" : "Taxa", fee === 0 ? "Grátis" : money(fee)],
+      PEDIDO_MIN > 0 ? ["sacola", "Pedido mínimo", money(PEDIDO_MIN)] : ["relogio", "Retirada", LOJA.tempoRetirada || "—"],
     ];
-    $("#facts").innerHTML = facts.map(([k, v]) => `<li><small>${esc(k)}</small><strong title="${esc(v)}">${esc(v)}</strong></li>`).join("");
+    $("#facts").innerHTML = facts.map(([ic, k, v]) => `<li><span class="facts__ic">${icon(ic)}</span><span><small>${esc(k)}</small><strong>${esc(v)}</strong></span></li>`).join("");
+
+    const difs = CFG.diferenciais || [];
+    $("#trust").innerHTML = difs.map((d) => `<li>${icon(d.icone)}<span>${esc(d.texto)}</span></li>`).join("");
+    $("#trust").hidden = !difs.length;
 
     $("#footer").innerHTML = `
-      <p><strong>${esc(LOJA.nome)}</strong> · ${esc(LOJA.subtitulo)}</p>
-      <p>${esc(LOJA.endereco || "")}</p>
-      <p>${LOJA.telefoneExibicao ? `WhatsApp ${esc(LOJA.telefoneExibicao)}` : ""}${LOJA.instagram ? ` · <a href="https://instagram.com/${encodeURIComponent(LOJA.instagram)}" target="_blank" rel="noopener">@${esc(LOJA.instagram)}</a>` : ""}</p>
-      <p>Imagens meramente ilustrativas. Preços sujeitos a alteração.</p>`;
+      <div class="wrap footer__in">
+        <div class="footer__brand"><img src="${esc(LOJA.logo || "img/logo.svg")}" alt="" width="44" height="44"><div><strong>${esc(LOJA.nome)}</strong><span>${esc(LOJA.subtitulo || "")}</span></div></div>
+        <p>${esc(LOJA.endereco || "")}</p>
+        <p>${LOJA.telefoneExibicao ? `WhatsApp ${esc(LOJA.telefoneExibicao)}` : ""}${LOJA.instagram ? ` · <a href="https://instagram.com/${encodeURIComponent(LOJA.instagram)}" target="_blank" rel="noopener">@${esc(LOJA.instagram)}</a>` : ""}</p>
+        <p class="footer__small">Imagens meramente ilustrativas. Preços sujeitos a alteração.</p>
+      </div>`;
 
     updateStatus();
     setInterval(updateStatus, 60 * 1000);
@@ -203,109 +218,205 @@
   /* ------------------------------------------------------------------
      Cardápio
      ------------------------------------------------------------------ */
-  function cardHTML(p) {
-    const img = esc(p.imagem || PLACEHOLDER);
-    return `
-      <button class="card" type="button" data-product="${esc(p.id)}" aria-label="${esc(p.nome)}, ${esc(money(toCents(p.preco)))}">
-        <span class="card__body">
-          ${p.selo ? `<span class="badge">${esc(p.selo)}</span>` : ""}
-          <span class="card__name">${esc(p.nome)}</span>
-          <span class="card__desc">${esc(p.descricao || "")}</span>
-          <span class="card__foot">
-            <span class="price">${groupsOf(p).length && hasPricedRequired(p) ? "a partir de " : ""}${money(toCents(p.preco))}</span>
-            ${p.precoAntigo ? `<span class="price-old">${money(toCents(p.precoAntigo))}</span>` : ""}
-            <span class="card__qty" data-qty-for="${esc(p.id)}" hidden></span>
-          </span>
-        </span>
-        <span class="card__media">
-          <img src="${img}" alt="" loading="lazy" decoding="async" width="360" height="270">
-          <span class="card__add" aria-hidden="true">+</span>
-        </span>
-      </button>`;
-  }
-
   // Retorna true se o produto tem grupo obrigatório com opções de preços diferentes
   function hasPricedRequired(p) {
     return groupsOf(p).some((g) => GRUPOS[g].min > 0 && GRUPOS[g].opcoes.some((o) => toCents(o.preco) > 0));
   }
 
-  function renderMenu() {
-    // Destaques: produtos com selo
-    const feats = PRODUTOS.filter((p) => p.selo && p.categoria !== "bebidas").slice(0, 6);
-    if (feats.length) {
-      $("#featured").innerHTML = `
-        <h2 class="featured__title">Destaques da casa</h2>
-        <div class="carousel">
-          ${feats.map((p) => `
-            <button class="feat" type="button" data-product="${esc(p.id)}">
-              <img src="${esc(p.imagem || PLACEHOLDER)}" alt="" loading="lazy" decoding="async" width="720" height="540">
-              <span class="feat__info">
-                <span class="badge">${esc(p.selo)}</span>
-                <span class="feat__name">${esc(p.nome)}</span>
-                <span class="feat__price">${money(toCents(p.preco))}</span>
-              </span>
-            </button>`).join("")}
-        </div>`;
-    } else {
-      $("#featured").hidden = true;
-    }
+  function priceHTML(p) {
+    return `
+      <span class="price">
+        ${hasPricedRequired(p) ? '<small>a partir de</small>' : ""}
+        <span>${money(toCents(p.preco))}${p.precoAntigo ? ` <s>${money(toCents(p.precoAntigo))}</s>` : ""}</span>
+      </span>`;
+  }
 
-    $("#tabs").innerHTML = CATEGORIAS.map(
-      (c, i) => `<a class="tab" href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}" ${i === 0 ? 'aria-current="true"' : ""}>${esc(c.icone || "")} ${esc(c.nome)}</a>`
+  function cardHTML(p, extraClass = "") {
+    return `
+      <button class="card ${extraClass}" type="button" data-product="${esc(p.id)}" aria-label="${esc(p.nome)}, ${esc(money(toCents(p.preco)))}">
+        <span class="card__media">
+          <img src="${esc(p.imagem || PLACEHOLDER)}" alt="" loading="lazy" decoding="async" width="360" height="270">
+          ${p.selo ? `<span class="badge">${esc(p.selo)}</span>` : ""}
+          <span class="card__qty" data-qty-for="${esc(p.id)}" hidden></span>
+        </span>
+        <span class="card__body">
+          <span class="card__name">${esc(p.nome)}</span>
+          <span class="card__desc">${esc(p.descricao || "")}</span>
+          <span class="card__foot">${priceHTML(p)}<span class="card__add" aria-hidden="true">+</span></span>
+        </span>
+      </button>`;
+  }
+
+  function renderHero() {
+    const banners = (CFG.banners || []).filter((b) => b && b.titulo);
+    const hero = $(".hero");
+    if (!banners.length) { hero.hidden = true; return; }
+    $("#heroTrack").innerHTML = banners.map((b, i) => {
+      const action = b.produto && PROD_BY_ID[b.produto]
+        ? `data-product="${esc(b.produto)}"`
+        : "data-scroll-menu";
+      return `
+        <article class="slide" aria-roledescription="slide" aria-label="${i + 1} de ${banners.length}">
+          <img class="slide__img" src="${esc(b.imagem || LOJA.banner || PLACEHOLDER)}" alt="" ${i ? 'loading="lazy"' : ""} width="1400" height="800">
+          <div class="slide__txt">
+            ${b.selo ? `<span class="slide__kicker">${esc(b.selo)}</span>` : ""}
+            <h2 class="slide__title">${esc(b.titulo)}${b.destaque ? `<span class="script">${esc(b.destaque)}</span>` : ""}</h2>
+            ${b.texto ? `<p class="slide__desc">${esc(b.texto)}</p>` : ""}
+            <button class="btn" type="button" ${action}>${esc(b.botao || "Ver cardápio")} ${ARROW}</button>
+          </div>
+        </article>`;
+    }).join("");
+    $$("#heroTrack img").forEach(imgFallback);
+
+    const track = $("#heroTrack");
+    const dots = $("#heroDots");
+    dots.innerHTML = banners.length > 1
+      ? banners.map((_, i) => `<button type="button" aria-label="Banner ${i + 1}" ${i === 0 ? 'aria-current="true"' : ""} data-slide="${i}"></button>`).join("")
+      : "";
+    const goTo = (i) => track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    const current = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    dots.addEventListener("click", (e) => {
+      const d = e.target.closest("[data-slide]");
+      if (d) { goTo(+d.dataset.slide); restart(); }
+    });
+    track.addEventListener("scroll", () => {
+      const c = current();
+      $$("button", dots).forEach((d, i) => d.toggleAttribute("aria-current", i === c));
+    }, { passive: true });
+
+    // Avança sozinho a cada 5 s (pausa quando o cliente toca ou passa o mouse)
+    let timer = null;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function restart() {
+      clearInterval(timer);
+      if (reduce || banners.length < 2) return;
+      timer = setInterval(() => {
+        if (document.hidden || stack.length) return;
+        goTo((current() + 1) % banners.length);
+      }, 5000);
+    }
+    ["pointerdown", "mouseenter", "focusin"].forEach((ev) => track.addEventListener(ev, () => clearInterval(timer), { passive: true }));
+    ["mouseleave", "focusout"].forEach((ev) => track.addEventListener(ev, restart, { passive: true }));
+    track.addEventListener("touchend", () => setTimeout(restart, 3000), { passive: true });
+    restart();
+  }
+
+  function renderOffer() {
+    const o = CFG.oferta;
+    const p = o && PROD_BY_ID[o.produto];
+    if (!p) return;
+    const pct = p.precoAntigo ? Math.round((1 - toCents(p.preco) / toCents(p.precoAntigo)) * 100) : 0;
+    const box = $("#offer");
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="offer__txt">
+        ${o.selo ? `<span class="offer__kicker">${esc(o.selo)}</span>` : ""}
+        <h3>${esc(o.titulo || p.nome)}</h3>
+        <p>${esc(o.texto || p.descricao || "")}</p>
+        <p class="offer__price">${money(toCents(p.preco))}${p.precoAntigo ? ` <s>${money(toCents(p.precoAntigo))}</s>` : ""}</p>
+        <button class="btn btn--sm" type="button" data-product="${esc(p.id)}">Pedir agora ${ARROW}</button>
+      </div>
+      <div class="offer__media">
+        <img src="${esc(o.imagem || p.imagem || PLACEHOLDER)}" alt="" loading="lazy" width="720" height="540">
+        ${pct > 0 ? `<span class="offer__badge"><b>${pct}%</b>OFF</span>` : ""}
+      </div>`;
+    imgFallback($("img", box));
+  }
+
+  function renderMenu() {
+    renderHero();
+
+    $("#cats").innerHTML = CATEGORIAS.map((c) => `
+      <a class="cat" href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}">
+        <span class="cat__img"><img src="${esc(c.imagem || (PRODUTOS.find((p) => p.categoria === c.id) || {}).imagem || PLACEHOLDER)}" alt="" loading="lazy" width="120" height="120"></span>
+        <span class="cat__name">${esc(c.curto || c.nome)}</span>
+      </a>`).join("");
+
+    const picks = PRODUTOS.filter((p) => p.selo && p.categoria !== "bebidas").slice(0, 8);
+    $("#picksList").innerHTML = picks.map((p) => cardHTML(p, "card--pick")).join("");
+    $("#picks").hidden = !picks.length;
+
+    renderOffer();
+
+    const tabLinks = (cls) => CATEGORIAS.map(
+      (c, i) => `<a class="${cls}" href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}" ${i === 0 ? 'aria-current="true"' : ""}>${esc(c.nome)}</a>`
     ).join("");
+    $("#tabs").innerHTML = tabLinks("tab");
+    $("#deskNav").innerHTML = tabLinks("desknav__link");
 
     $("#sections").innerHTML = CATEGORIAS.map((c) => {
       const items = PRODUTOS.filter((p) => p.categoria === c.id);
       return `
         <section class="section" id="cat-${esc(c.id)}" data-section="${esc(c.id)}">
-          <h2 class="section__title">${esc(c.nome)}</h2>
+          <div class="rowhead rowhead--section">
+            <h2 class="section__title">${esc(c.nome)}</h2>
+            <span class="section__count">${items.length} ${items.length === 1 ? "item" : "itens"}</span>
+          </div>
           ${c.descricao ? `<p class="section__sub">${esc(c.descricao)}</p>` : ""}
-          <div class="grid">${items.map(cardHTML).join("")}</div>
+          <div class="grid">${items.map((p) => cardHTML(p)).join("")}</div>
         </section>`;
     }).join("");
 
     $$("#cardapio img").forEach(imgFallback);
 
     document.addEventListener("click", (e) => {
-      const el = e.target.closest("[data-product]");
-      if (el) openProduct(el.dataset.product);
+      const prod = e.target.closest("[data-product]");
+      if (prod) { e.preventDefault(); openProduct(prod.dataset.product); return; }
+      const menu = e.target.closest("[data-scroll-menu]");
+      if (menu) { e.preventDefault(); scrollToEl($("#sections")); return; }
+      const top = e.target.closest("[data-go-top]");
+      if (top) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }
     });
 
     setupTabs();
     setupSearch();
   }
 
+  const headerOffset = () => $("#appbar").offsetHeight;
+  function scrollToEl(el) {
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - headerOffset() + 2;
+    window.scrollTo({ top, behavior: "smooth" });
+  }
+
   function setupTabs() {
-    const tabs = $$("#tabs .tab");
+    const links = () => $$("#tabs [data-cat], #deskNav [data-cat], #cats [data-cat]");
     const setActive = (id) => {
-      tabs.forEach((t) => {
+      links().forEach((t) => {
         const on = t.dataset.cat === id;
-        if (on) {
-          if (t.getAttribute("aria-current") !== "true") {
-            t.setAttribute("aria-current", "true");
-            const bar = $("#tabs");
-            bar.scrollTo({ left: t.offsetLeft - bar.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
-          }
-        } else t.removeAttribute("aria-current");
+        if (on && t.getAttribute("aria-current") !== "true") {
+          t.setAttribute("aria-current", "true");
+          const bar = t.parentElement;
+          if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - bar.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
+        } else if (!on) t.removeAttribute("aria-current");
       });
     };
 
     let lock = 0;
-    tabs.forEach((t) =>
+    links().forEach((t) =>
       t.addEventListener("click", (e) => {
         e.preventDefault();
         const sec = document.getElementById("cat-" + t.dataset.cat);
         if (!sec) return;
         setActive(t.dataset.cat);
         lock = Date.now() + 900;
-        const top = sec.getBoundingClientRect().top + window.scrollY - $("#topbar").offsetHeight + 2;
-        window.scrollTo({ top, behavior: "smooth" });
+        // Mostra a barra de abas antes de calcular a posição
+        $("#appbar").classList.add("show-tabs");
+        requestAnimationFrame(() => scrollToEl(sec));
       })
     );
 
+    const appbar = $("#appbar");
     const onScroll = () => {
+      // A linha de abas aparece quando os atalhos redondos saem da tela
+      const cats = $(".cats-wrap");
+      const homeVisible = !$("#home").hidden;
+      const past = !homeVisible || (cats && cats.getBoundingClientRect().bottom < appbar.offsetHeight);
+      appbar.classList.toggle("show-tabs", past || Date.now() < lock);
+      appbar.classList.toggle("is-scrolled", window.scrollY > 4);
+
       if (Date.now() < lock) return;
-      const offset = $("#topbar").offsetHeight + 40;
+      const offset = headerOffset() + 40;
       let current = CATEGORIAS[0] && CATEGORIAS[0].id;
       $$(".section").forEach((s) => {
         if (!s.hidden && s.getBoundingClientRect().top - offset <= 0) current = s.dataset.section;
@@ -320,10 +431,8 @@
     window.addEventListener("scroll", () => {
       if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; }
     }, { passive: true });
-
-    const setTopbarVar = () => document.documentElement.style.setProperty("--topbar-h", $("#topbar").offsetHeight + "px");
-    setTopbarVar();
-    window.addEventListener("resize", setTopbarVar);
+    window.addEventListener("resize", onScroll);
+    onScroll();
   }
 
   function setupSearch() {
@@ -342,8 +451,9 @@
         sec.hidden = count === 0;
         if (count) any = true;
       });
-      $("#featured").hidden = !!q || !$("#featured").children.length;
+      $("#home").hidden = !!q;
       $("#emptySearch").hidden = any;
+      window.dispatchEvent(new Event("scroll"));
     });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); input.blur(); }
@@ -561,8 +671,10 @@
     current = null;
     closeModal();
     toast("Adicionado à sacola ✓");
-    const bar = $("#cartBar");
-    bar.classList.remove("bump"); void bar.offsetWidth; bar.classList.add("bump");
+    ["#cartBar", "#bagBtn2", "#bagBtn"].forEach((sel) => {
+      const el = $(sel);
+      el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    });
   });
 
   /* ------------------------------------------------------------------
@@ -629,7 +741,13 @@
     bar.hidden = n === 0;
     $("#cartBarCount").textContent = n;
     $("#cartBarTotal").textContent = money(subtotal());
-    bar.setAttribute("aria-label", `Ver sacola: ${n} ${n === 1 ? "item" : "itens"}, ${money(subtotal())}`);
+    const label = `Ver sacola: ${n} ${n === 1 ? "item" : "itens"}, ${money(subtotal())}`;
+    bar.setAttribute("aria-label", label);
+    $$("[data-bag-count]").forEach((el) => { el.hidden = n === 0; el.textContent = n > 99 ? "99+" : n; });
+    $("#tabTotal").textContent = n ? money(subtotal()) : "Sacola";
+    $("#bagBtn").setAttribute("aria-label", n ? label : "Abrir sacola");
+    $("#bagBtn2").setAttribute("aria-label", n ? label : "Abrir sacola");
+    $("#bagBtn2").classList.toggle("has-items", n > 0);
 
     // Marcador de quantidade nos cards
     const perProduct = {};
@@ -637,11 +755,8 @@
     $$("[data-qty-for]").forEach((el) => {
       const q = perProduct[el.dataset.qtyFor] || 0;
       el.hidden = !q;
-      el.textContent = q ? `${q} na sacola` : "";
-      const card = el.closest(".card");
-      const mark = $(".card__incart", card);
-      if (q && !mark) card.insertAdjacentHTML("afterbegin", '<span class="card__incart" aria-hidden="true"></span>');
-      if (!q && mark) mark.remove();
+      el.textContent = q ? `${q}×` : "";
+      el.closest(".card").classList.toggle("in-cart", q > 0);
     });
 
     $("#cartEmpty").hidden = n > 0;
@@ -700,14 +815,14 @@
     renderCart();
   });
 
-  $("#cartBar").addEventListener("click", () => {
+  ["#cartBar", "#bagBtn", "#bagBtn2"].forEach((sel) => $(sel).addEventListener("click", () => {
     renderCart();
     openModal($("#cartSheet"));
-  });
-  $("#statusBtn").addEventListener("click", () => {
+  }));
+  ["#statusBtn", "#infoBtn", "#infoBtn2"].forEach((sel) => $(sel).addEventListener("click", () => {
     renderInfo();
     openModal($("#infoSheet"));
-  });
+  }));
 
   /* ------------------------------------------------------------------
      Checkout
