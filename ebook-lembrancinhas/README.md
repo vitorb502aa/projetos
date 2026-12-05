@@ -5,6 +5,7 @@
 ## Pastas
 - `dados/`: uma receita por arquivo YAML (a fonte de tudo: texto, gráficos e contagens).
 - `gerado/`: PDF final, HTML, relatório de validação e as páginas em PNG usadas na revisão.
+- `ilustracoes/`: uma ilustração de cada modelo (usada na página do modelo e na página "Conheça os modelos").
 - `fontes/`: Nunito (títulos). O corpo usa Inter.
 
 ## Como gerar de novo

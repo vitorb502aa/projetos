@@ -49,6 +49,28 @@ def bloco_receita(p):
             f'<ul class="rec">{extra}{linhas}</ul><p class="fim">{E(p["final"])}</p></div>')
 
 
+def ilustracao(m):
+    nome = f'{m["ordem"]:02d}-{m["id"]}.jpg'
+    return nome if os.path.exists(os.path.join(AQUI, 'ilustracoes', nome)) else None
+
+
+def foto(m):
+    img = ilustracao(m)
+    if not img:
+        return '<div class="foto"><span>FOTO DA PEÇA PRONTA</span></div>'
+    return (f'<div class="foto com-img"><img src="../ilustracoes/{img}" alt="Ilustração do chaveirinho {E(m["nome"].lower())} pronto">'
+            '<span class="ilus-tag">Ilustração da peça pronta</span></div>')
+
+
+def galeria(ms):
+    cards = ''.join(f'<figure class="gal-i"><img src="../ilustracoes/{ilustracao(m)}" alt=""><figcaption><b>{m["ordem"]:02d}</b> {E(m["nome"])}</figcaption></figure>'
+                    for m in ms if ilustracao(m))
+    return pagina(f'''<h2 class="t1">Conheça os modelos</h2>
+      <p>Os 10 chaveirinhos deste e-book, todos de 3 a 5 cm. As imagens são ilustrações para você ter uma ideia de como
+      cada peça fica pronta; a cor e o acabamento da sua dependem do fio que você escolher.</p>
+      <div class="galeria">{cards}</div>''')
+
+
 def modelo_pag1(m):
     cores = ''.join(f'<li><b>{E(c["nome"])}</b>: {E(c["uso"])} <span class="g">({E(c["fio"])})</span></li>' for c in m['cores'])
     pecas = ', '.join(f'{p["nome"].lower()} ({p.get("qtd_texto") or p["qtd"]})' for p in m['pecas'])
@@ -61,7 +83,7 @@ def modelo_pag1(m):
       <h2 class="titulo-modelo">{E(m["nome"])}</h2>
       <p class="resumo">{E(m["resumo"])}</p>
       <dl class="ficha">{ficha_html}</dl>
-      <div class="foto"><span>FOTO DA PEÇA PRONTA</span></div>
+      {foto(m)}
       <div class="duas">
         <div><h3>Materiais</h3><ul class="mat">{cores}
           <li>Agulha de crochê {E(m["agulha"])}</li>
@@ -141,9 +163,9 @@ def boas_vindas():
 
 
 def sumario(modelos):
-    itens = [('Como ler gráficos e receitas', 4), ('Siglas e símbolos', 5), ('Pontos básicos passo a passo', 6),
-             ('A bolinha base de 24 pontos', 8), ('Montagem do chaveiro', 9)]
-    pag = 10
+    itens = [('Conheça os modelos', 4), ('Como ler gráficos e receitas', 5), ('Siglas e símbolos', 6), ('Pontos básicos passo a passo', 7),
+             ('A bolinha base de 24 pontos', 9), ('Montagem do chaveiro', 10)]
+    pag = 11
     for m in modelos:
         itens.append((f'{m["ordem"]:02d}. {m["nome"]}', pag)); pag += 2
     itens += [('Produção em quantidade', pag), ('Precificação e dicas de venda', pag + 1), ('Obrigada', pag + 3)]
@@ -385,7 +407,7 @@ def obrigada(base):
 def montar_html(modelos):
     base = next(m for m in modelos if m['id'] == 'bolinha-base')['pecas'][0]
     ms = sorted((m for m in modelos if m['id'] != 'bolinha-base'), key=lambda m: m['ordem'])
-    corpo = [capa(base), boas_vindas(), sumario(ms), como_ler(base), siglas(), pontos_basicos(),
+    corpo = [capa(base), boas_vindas(), sumario(ms), galeria(ms), como_ler(base), siglas(), pontos_basicos(),
              pagina_base(base), montagem_chaveiro()]
     for m in ms:
         corpo += [modelo_pag1(m), modelo_pag2(m)]
