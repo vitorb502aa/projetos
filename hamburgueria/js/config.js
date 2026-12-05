@@ -28,7 +28,19 @@ window.CARDAPIO_CONFIG = {
     tempoRetirada: "20–30 min",
     pedidoMinimo: 20.0, // valor mínimo dos produtos (sem a taxa). Use 0 para desativar.
     fusoHorario: "America/Sao_Paulo",
+    // Palavra gigante ao fundo dos destaques (curta fica melhor).
+    palavraFundo: "BRASA",
   },
+
+  /* Destaques do topo (carrossel). Use fotos com fundo preto: elas se
+     misturam à fumaça. "camadas" diz, em % da altura da foto, onde
+     termina o pão de cima e onde começa a base: o lanche se monta em
+     três partes. Sem "camadas", a foto só desce no lugar. */
+  destaques: [
+    { produto: "bbq-bacon", camadas: [34, 68] },
+    { produto: "smash-duplo", camadas: [40, 66] },
+    { produto: "cheese-salada", camadas: [56, 78] },
+  ],
 
   /* Horários de atendimento.
      0 = domingo, 1 = segunda ... 6 = sábado.

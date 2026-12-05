@@ -3,14 +3,15 @@
 Cardápio digital para uma hamburgueria artesanal. O cliente monta o pedido no celular e o envia pronto pelo WhatsApp da loja.
 Site estático: só HTML, CSS e JavaScript puro, sem framework, sem build e sem servidor.
 
-**Conceito visual: a comanda.** O carrinho é uma comanda de papel térmico (bordas serrilhadas, fonte de impressora, pontilhado entre item e preço) que vai sendo "impressa" enquanto o cliente escolhe. No celular, o canhoto da comanda fica preso no rodapé; no computador, a comanda fica aberta ao lado do cardápio. Fundo cinza-cinza de carvão, texto carvão e laranja-brasa só nas ações.
+**Visual:** noite, fumaça e brasa. O topo é um carrossel de destaques: o lanche entra em três camadas (pão, recheio e base) e se monta no lugar, sobre fumaça animada e o nome da casa em letras gigantes. Abaixo, categorias com foto redonda e a grade de produtos. O carrinho é uma comanda de papel térmico (bordas serrilhadas, fonte de impressora, pontilhado entre item e preço) que vai sendo "impressa" a cada item.
 
 > **Versão demonstrativa:** loja, produtos, preços, telefone e chave Pix são fictícios. As imagens são ilustrativas (Unsplash).
 
 ## Funcionalidades
 
 - **Cabeçalho:** logotipo, banner, descrição, status *Aberto agora / Fechado* calculado pelo horário e pelo fuso da loja, tempo de entrega, taxa e pedido mínimo. Um toque abre os horários da semana, o endereço, o contato e as taxas por bairro.
-- **Cardápio:** abas fixas por categoria que acompanham a rolagem, e busca sem diferenciar acentos.
+- **Destaques:** carrossel no topo com setas, miniaturas, deslizar no celular e troca automática (pausa ao interagir e respeita "reduzir movimento").
+- **Cardápio:** filtro por categoria (com "Todos") e busca sem diferenciar acentos, que funcionam juntos.
 - **Cards** com foto, selo, descrição, preço e preço antigo riscado. Cada card mostra quantas unidades daquele produto já estão na comanda. Selos ("Mais pedido", "Novo") aparecem como carimbo.
 - **Produto:** adicionais obrigatórios e opcionais, com escolha única ou múltipla e limites de mínimo e máximo. Também há observação (até 140 caracteres), quantidade e total atualizado na hora.
 - **Comanda (carrinho):** alterar a quantidade e remover itens. Itens iguais (mesmas opções e mesma observação) são somados numa linha só.
@@ -23,7 +24,7 @@ Site estático: só HTML, CSS e JavaScript puro, sem framework, sem build e sem 
 - **Validações:** campos obrigatórios, pedido mínimo e loja fechada (bloqueio opcional). Os erros aparecem destacados no próprio campo.
 - **WhatsApp:** gera uma mensagem organizada com o número do pedido, os itens, os adicionais com preço, as observações, as quantidades, o subtotal, a taxa e o total. Inclui também a forma de pagamento, o troco e o endereço ou o local de retirada. Abre `https://wa.me/<número>?text=<mensagem codificada>` para o cliente revisar e enviar.
 - **Privacidade:** não há cadastro nem pagamento online. Nome e endereço ficam só na memória da página e na mensagem enviada. Apenas os itens da comanda ficam salvos no navegador, e por até 6 horas.
-- **Mobile first:** a tela de produto sobe de baixo (bottom sheet), o botão "voltar" do celular fecha a janela aberta e o layout respeita a área segura do iPhone. No computador, a comanda fica fixa ao lado do cardápio. Também tem manifesto PWA (dá para adicionar à tela inicial).
+- **Mobile first:** a tela de produto sobe de baixo (bottom sheet), o botão "voltar" do celular fecha a janela aberta e o layout respeita a área segura do iPhone. No computador, a comanda abre como gaveta lateral pelo botão do cabeçalho, que mostra o total. Também tem manifesto PWA (dá para adicionar à tela inicial).
 
 ## Estrutura
 
@@ -54,7 +55,8 @@ hamburgueria/
 | Retirada no local | `entrega.permitirRetirada` |
 | Formas de pagamento e chave Pix | `pagamento` |
 | Adicionais (ponto da carne, extras, molhos, bebida do combo…) | `gruposAdicionais` |
-| Categorias e ordem | `categorias` |
+| Categorias e ordem | `categorias` (opcional: `imagem` para a foto redonda) |
+| Destaques do topo | `destaques`: produto e `camadas` (onde cortar a foto para a montagem); `loja.palavraFundo` é a palavra gigante |
 | Produtos | `produtos`: `id`, `categoria`, `nome`, `descricao`, `preco`, `imagem`, `adicionais`, e opcionalmente `selo`, `precoAntigo` e `disponivel: false` |
 
 Preços usam ponto decimal (`32.9` = R$ 32,90). Os cálculos são feitos em centavos inteiros, sem erros de arredondamento.

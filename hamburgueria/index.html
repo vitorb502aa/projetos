@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Brasa Negra · Hamburgueria Artesanal · Cardápio Digital</title>
   <meta name="description" content="Cardápio da Brasa Negra, hamburgueria artesanal na brasa. Monte sua comanda e envie pelo WhatsApp.">
-  <meta name="theme-color" content="#D5D2CC">
+  <meta name="theme-color" content="#0E0E10">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Brasa Negra · Cardápio">
   <meta property="og:description" content="Hambúrguer artesanal na brasa. Monte sua comanda e envie pelo WhatsApp.">
@@ -16,53 +16,93 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="img/banner.jpg">
+  <link rel="preload" as="image" href="img/produtos/bbq-bacon.jpg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#cardapio">Pular para o cardápio</a>
 
-  <!-- ================= BARRA FIXA ================= -->
+  <!-- ================= CABEÇALHO ================= -->
   <header class="bar" id="appbar">
     <div class="bar__row wrap">
-      <a class="bar__brand" href="#topo">
-        <img id="logoImg" src="img/logo.svg" alt="" width="36" height="36">
+      <a class="bar__brand" href="#topo" aria-label="Brasa Negra, início">
+        <img id="logoImg" src="img/logo.svg" alt="" width="40" height="40">
         <span id="barName">Brasa Negra</span>
       </a>
-      <button class="bar__hours" type="button" id="infoBtn" aria-haspopup="dialog">Horários e entrega</button>
-    </div>
-    <div class="wrap">
-      <nav class="tabs" id="tabs" aria-label="Categorias"></nav>
+      <nav class="bar__nav" aria-label="Principal">
+        <a href="#topo" aria-current="true">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <button type="button" id="infoBtn" aria-haspopup="dialog">Horários e entrega</button>
+      </nav>
+      <div class="bar__actions">
+        <button class="bar__search" type="button" id="searchBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <span>Buscar no cardápio</span>
+        </button>
+        <button class="bar__cart" type="button" id="cartBtn" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
+          <span class="bar__cart-txt"><strong id="cartBtnLabel">Comanda vazia</strong><small id="cartBtnTotal">R$ 0,00</small></span>
+          <span class="bar__cart-count" id="cartBtnCount" hidden>0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <div class="layout wrap" id="topo">
-    <main id="cardapio" class="menu" tabindex="-1">
+  <main id="topo">
+    <!-- ================= DESTAQUES ================= -->
+    <section class="hero" aria-roledescription="carrossel" aria-label="Destaques da casa">
+      <div class="hero__smoke" aria-hidden="true"></div>
+      <p class="hero__word" id="heroWord" aria-hidden="true">BRASA</p>
+      <div class="hero__inner wrap">
+        <div class="hero__stage" id="heroStage" aria-hidden="true"></div>
+        <div class="hero__copy" id="heroCopy" aria-live="polite">
+          <h1 class="hero__title" id="heroTitle"></h1>
+          <p class="hero__desc" id="heroDesc"></p>
+          <div class="hero__buy">
+            <span class="hero__price" id="heroPrice"></span>
+            <button class="btn btn--fire" type="button" id="heroAdd">Pôr na comanda</button>
+          </div>
+        </div>
+        <div class="hero__nav">
+          <div class="hero__arrows">
+            <button type="button" id="heroPrev" aria-label="Destaque anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" id="heroNext" aria-label="Próximo destaque"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="hero__thumbs" id="heroThumbs" role="tablist" aria-label="Escolher destaque"></div>
+        </div>
+        <div class="hero__foot">
+          <p class="hero__note" id="storeDesc"></p>
+          <div class="hero__dots" id="heroDots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
 
-      <!-- ================= ABERTURA ================= -->
-      <section class="intro">
-        <h1 class="intro__name" id="storeName">Brasa Negra</h1>
-        <p class="intro__desc" id="storeDesc"></p>
-        <button class="status" id="statusBtn" type="button" aria-haspopup="dialog">
-          <span class="status__dot"></span><span id="statusText">Verificando horário…</span>
-        </button>
-        <dl class="terms" id="terms"></dl>
-      </section>
+    <!-- ================= LOJA ================= -->
+    <section class="store wrap" aria-label="Informações da loja">
+      <h2 class="visually-hidden" id="storeName">Brasa Negra</h2>
+      <button class="status" id="statusBtn" type="button" aria-haspopup="dialog">
+        <span class="status__dot"></span><span id="statusText">Verificando horário…</span>
+      </button>
+      <dl class="terms" id="terms"></dl>
+    </section>
 
-      <figure class="cover">
-        <img id="coverImg" src="img/banner.jpg" alt="Hambúrguer com cheddar derretido saindo da chapa" width="1400" height="800">
-      </figure>
-
+    <!-- ================= CARDÁPIO ================= -->
+    <section class="menu wrap" id="cardapio" tabindex="-1" aria-labelledby="menuTitle">
+      <div class="menu__head">
+        <h2 class="menu__title" id="menuTitle">Cardápio da Brasa</h2>
+        <p class="menu__count" id="menuCount"></p>
+      </div>
+      <div class="cats" id="tabs" role="group" aria-label="Filtrar por categoria"></div>
       <label class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <input id="search" type="search" placeholder="Procurar no cardápio" autocomplete="off" aria-label="Procurar no cardápio">
+        <input id="search" type="search" placeholder="Procurar lanche, porção ou bebida" autocomplete="off" aria-label="Procurar no cardápio">
       </label>
-
       <div id="sections"></div>
       <p class="empty-search" id="emptySearch" hidden>Nada com esse nome. Tente “bacon”, “batata” ou “suco”.</p>
+    </section>
 
-      <footer class="footer" id="footer"></footer>
-    </main>
+    <footer class="footer wrap" id="footer"></footer>
+  </main>
 
     <!-- ================= COMANDA (sacola + checkout) ================= -->
     <aside class="sheet sheet--cart" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden tabindex="-1">

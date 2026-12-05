@@ -135,8 +135,6 @@
     $("#barName").textContent = LOJA.nome || "";
     $("#storeDesc").textContent = LOJA.descricao || "";
     if (LOJA.logo) { $("#logoImg").src = LOJA.logo; $$(".ticket__head img").forEach((i) => (i.src = LOJA.logo)); }
-    if (LOJA.banner) $("#coverImg").src = LOJA.banner;
-    imgFallback($("#coverImg"));
 
     const fee = minDeliveryFee();
     const terms = [
@@ -217,31 +215,36 @@
 
   function cardHTML(p) {
     return `
-      <button class="card" type="button" data-product="${esc(p.id)}" aria-label="${esc(p.nome)}, ${esc(money(toCents(p.preco)))}">
+      <button class="card" type="button" data-product="${esc(p.id)}" aria-label="${esc(p.nome)}, ${hasPricedRequired(p) ? "a partir de " : ""}${esc(money(toCents(p.preco)))}">
         <span class="card__photo">
           <img src="${esc(p.imagem || PLACEHOLDER)}" alt="" loading="lazy" decoding="async" width="360" height="270">
           ${p.selo ? `<span class="stamp">${esc(p.selo)}</span>` : ""}
           <span class="card__qty" data-qty-for="${esc(p.id)}" hidden></span>
-        </span>
-        <span class="card__name">${esc(p.nome)}</span>
-        <span class="card__desc">${esc(p.descricao || "")}</span>
-        <span class="card__foot">
-          <span class="card__price">${hasPricedRequired(p) ? '<small>a partir de</small>' : ""}${money(toCents(p.preco))}${p.precoAntigo ? ` <s>${money(toCents(p.precoAntigo))}</s>` : ""}</span>
           <span class="card__add" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
         </span>
+        <span class="card__row">
+          <span class="card__name">${esc(p.nome)}</span>
+          <span class="card__price">${hasPricedRequired(p) ? "<small>a partir de</small>" : ""}${money(toCents(p.preco))}${p.precoAntigo ? `<s>${money(toCents(p.precoAntigo))}</s>` : ""}</span>
+        </span>
+        <span class="card__desc">${esc(p.descricao || "")}</span>
       </button>`;
   }
 
+  const catImage = (c) => c.imagem || (PRODUTOS.find((p) => p.categoria === c.id && p.imagem) || {}).imagem || PLACEHOLDER;
+
   function renderMenu() {
-    $("#tabs").innerHTML = CATEGORIAS.map(
-      (c, i) => `<a class="tab" href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}" ${i === 0 ? 'aria-current="true"' : ""}>${esc(c.nome)}</a>`
-    ).join("");
+    const all = { id: "", nome: "Todos", img: (CFG.destaques && CFG.destaques[0] && PROD_BY_ID[CFG.destaques[0].produto] || PRODUTOS[0] || {}).imagem };
+    $("#tabs").innerHTML = [all, ...CATEGORIAS.map((c) => ({ id: c.id, nome: c.nome, img: catImage(c) }))].map((c) => `
+      <button class="cat" type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === "" ? "true" : "false"}">
+        <span class="cat__img"><img src="${esc(c.img || PLACEHOLDER)}" alt="" width="64" height="64" loading="lazy"></span>
+        <span class="cat__name">${esc(c.nome)}</span>
+      </button>`).join("");
 
     $("#sections").innerHTML = CATEGORIAS.map((c) => {
       const items = PRODUTOS.filter((p) => p.categoria === c.id);
       return `
         <section class="section" id="cat-${esc(c.id)}" data-section="${esc(c.id)}">
-          <h2 class="section__title">${esc(c.nome)} <span>${items.length}</span></h2>
+          <h3 class="section__title">${esc(c.nome)} <span>${items.length}</span></h3>
           ${c.descricao ? `<p class="section__sub">${esc(c.descricao)}</p>` : ""}
           <div class="grid">${items.map(cardHTML).join("")}</div>
         </section>`;
@@ -254,80 +257,170 @@
       if (prod) { e.preventDefault(); openProduct(prod.dataset.product); }
     });
 
-    setupTabs();
-    setupSearch();
+    setupFilters();
+    setupNav();
   }
 
   const headerOffset = () => $("#appbar").offsetHeight;
 
-  function setupTabs() {
-    const tabs = $$("#tabs [data-cat]");
-    const setActive = (id) => {
-      tabs.forEach((t) => {
-        const on = t.dataset.cat === id;
-        if (on && t.getAttribute("aria-current") !== "true") {
-          t.setAttribute("aria-current", "true");
-          const bar = $("#tabs");
-          if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: t.offsetLeft - bar.clientWidth / 2 + t.clientWidth / 2, behavior: "smooth" });
-        } else if (!on) t.removeAttribute("aria-current");
+  // Filtro por categoria + busca (os dois juntos)
+  let activeCat = "";
+  function applyFilter() {
+    const q = norm($("#search").value.trim());
+    let shown = 0;
+    $$(".section").forEach((sec) => {
+      let count = 0;
+      const catOk = !activeCat || sec.dataset.section === activeCat;
+      $$(".card", sec).forEach((card) => {
+        const p = PROD_BY_ID[card.dataset.product];
+        const match = catOk && (!q || norm(p.nome + " " + (p.descricao || "")).includes(q));
+        card.hidden = !match;
+        if (match) count++;
       });
-    };
+      sec.hidden = count === 0;
+      shown += count;
+    });
+    $("#emptySearch").hidden = shown > 0;
+    const catName = activeCat ? (CATEGORIAS.find((c) => c.id === activeCat) || {}).nome : "Todos";
+    $("#menuCount").textContent = `${shown} ${shown === 1 ? "item" : "itens"} em ${catName}${q ? ` com “${$("#search").value.trim()}”` : ""}`;
+  }
 
-    let lock = 0;
-    tabs.forEach((t) =>
-      t.addEventListener("click", (e) => {
-        e.preventDefault();
-        const sec = document.getElementById("cat-" + t.dataset.cat);
-        if (!sec) return;
-        setActive(t.dataset.cat);
-        lock = Date.now() + 900;
-        const top = sec.getBoundingClientRect().top + window.scrollY - headerOffset() + 2;
-        window.scrollTo({ top, behavior: "smooth" });
-      })
-    );
+  function setupFilters() {
+    $$("#tabs [data-cat]").forEach((b) => b.addEventListener("click", () => {
+      activeCat = b.dataset.cat;
+      $$("#tabs [data-cat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      applyFilter();
+      const menuTop = $("#tabs").getBoundingClientRect().top + window.scrollY - headerOffset() - 12;
+      if (window.scrollY > menuTop + 40) window.scrollTo({ top: menuTop, behavior: "smooth" });
+    }));
+    const input = $("#search");
+    input.addEventListener("input", applyFilter);
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); input.blur(); } });
+    applyFilter();
+  }
 
+  // Cabeçalho: sombra ao rolar e item ativo do menu
+  function setupNav() {
+    const links = $$(".bar__nav a");
     const onScroll = () => {
       $("#appbar").classList.toggle("is-scrolled", window.scrollY > 8);
-      if (Date.now() < lock) return;
-      const offset = headerOffset() + 40;
-      let current = CATEGORIAS[0] && CATEGORIAS[0].id;
-      $$(".section").forEach((s) => {
-        if (!s.hidden && s.getBoundingClientRect().top - offset <= 0) current = s.dataset.section;
+      const inMenu = $("#cardapio").getBoundingClientRect().top - headerOffset() < window.innerHeight * 0.4;
+      links.forEach((a) => {
+        const on = (a.getAttribute("href") === "#cardapio") === inMenu;
+        if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
-        const visible = $$(".section").filter((s) => !s.hidden);
-        if (visible.length) current = visible[visible.length - 1].dataset.section;
-      }
-      setActive(current);
     };
     let ticking = false;
     window.addEventListener("scroll", () => {
       if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; }
     }, { passive: true });
     onScroll();
+    $("#searchBtn").addEventListener("click", () => {
+      const top = $("#cardapio").getBoundingClientRect().top + window.scrollY - headerOffset() - 8;
+      window.scrollTo({ top, behavior: "smooth" });
+      setTimeout(() => $("#search").focus({ preventScroll: true }), 450);
+    });
   }
 
-  function setupSearch() {
-    const input = $("#search");
-    input.addEventListener("input", () => {
-      const q = norm(input.value.trim());
-      let any = false;
-      $$(".section").forEach((sec) => {
-        let count = 0;
-        $$(".card", sec).forEach((card) => {
-          const p = PROD_BY_ID[card.dataset.product];
-          const match = !q || norm(p.nome + " " + (p.descricao || "")).includes(q);
-          card.hidden = !match;
-          if (match) count++;
-        });
-        sec.hidden = count === 0;
-        if (count) any = true;
-      });
-      $("#emptySearch").hidden = any;
+  /* ------------------------------------------------------------------
+     Destaques (carrossel do topo)
+     O lanche entra "desmontado" em três camadas e se monta no lugar.
+     ------------------------------------------------------------------ */
+  const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const HERO = (CFG.destaques || [])
+    .map((d) => (typeof d === "string" ? { produto: d } : d))
+    .filter((d) => PROD_BY_ID[d.produto]);
+  let heroIdx = 0;
+  let heroTimer = null;
+
+  function heroStageHTML(d) {
+    const p = PROD_BY_ID[d.produto];
+    const src = esc(p.imagem || PLACEHOLDER);
+    const [a, b] = Array.isArray(d.camadas) && d.camadas.length === 2 ? d.camadas : [null, null];
+    if (a == null) return `<div class="burger burger--drop"><img class="burger__full" src="${src}" alt=""></div>`;
+    // Três faixas da mesma foto, com bordas suaves; ao final a foto inteira assume.
+    return `
+      <div class="burger" style="--a:${+a}%;--b:${+b}%">
+        <img class="burger__layer burger__layer--top" src="${src}" alt="">
+        <img class="burger__layer burger__layer--mid" src="${src}" alt="">
+        <img class="burger__layer burger__layer--base" src="${src}" alt="">
+        <img class="burger__full" src="${src}" alt="">
+      </div>`;
+  }
+
+  function showHero(i, user) {
+    if (!HERO.length) return;
+    heroIdx = (i + HERO.length) % HERO.length;
+    const d = HERO[heroIdx];
+    const p = PROD_BY_ID[d.produto];
+    $("#heroStage").innerHTML = heroStageHTML(d);
+    $$("#heroStage img").forEach(imgFallback);
+    const copy = $("#heroCopy");
+    copy.classList.remove("is-in"); void copy.offsetWidth; copy.classList.add("is-in");
+    $("#heroTitle").textContent = p.nome;
+    $("#heroDesc").textContent = p.descricao || "";
+    $("#heroPrice").innerHTML = `${hasPricedRequired(p) ? "<small>a partir de</small>" : ""}${money(toCents(p.preco))}`;
+    $("#heroAdd").setAttribute("aria-label", `Pôr ${p.nome} na comanda`);
+    $$("#heroThumbs [data-hero]").forEach((t, k) => {
+      t.setAttribute("aria-selected", String(k === heroIdx));
+      t.tabIndex = k === heroIdx ? 0 : -1;
     });
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") { e.preventDefault(); input.blur(); }
+    $$("#heroDots span").forEach((s, k) => s.classList.toggle("on", k === heroIdx));
+    if (user) restartHeroTimer();
+  }
+
+  function restartHeroTimer() {
+    clearInterval(heroTimer);
+    if (REDUCED.matches || HERO.length < 2) return;
+    heroTimer = setInterval(() => {
+      if (!document.hidden && !stack.length && !heroHold) showHero(heroIdx + 1);
+    }, 6500);
+  }
+  let heroHold = false;
+
+  function setupHero() {
+    const hero = $(".hero");
+    if (!HERO.length) { hero.hidden = true; return; }
+    $("#heroWord").textContent = String(LOJA.palavraFundo || (LOJA.nome || "").split(" ")[0] || "").toUpperCase();
+    $("#heroThumbs").innerHTML = HERO.map((d, k) => {
+      const p = PROD_BY_ID[d.produto];
+      return `<button type="button" role="tab" data-hero="${k}" aria-label="${esc(p.nome)}"><img src="${esc(p.imagem || PLACEHOLDER)}" alt="" width="72" height="72"></button>`;
+    }).join("");
+    $("#heroDots").innerHTML = HERO.map(() => "<span></span>").join("");
+    $$("#heroThumbs img").forEach(imgFallback);
+    $("#heroThumbs").addEventListener("click", (e) => {
+      const t = e.target.closest("[data-hero]");
+      if (t) showHero(+t.dataset.hero, true);
     });
+    $("#heroThumbs").addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      showHero(heroIdx + (e.key === "ArrowRight" ? 1 : -1), true);
+      $(`#heroThumbs [data-hero="${heroIdx}"]`).focus();
+    });
+    $("#heroPrev").addEventListener("click", () => showHero(heroIdx - 1, true));
+    $("#heroNext").addEventListener("click", () => showHero(heroIdx + 1, true));
+    $("#heroAdd").addEventListener("click", () => openProduct(HERO[heroIdx].produto));
+    if (HERO.length < 2) $(".hero__nav").hidden = true;
+
+    // Pausa quando a pessoa está interagindo com o carrossel
+    hero.addEventListener("pointerenter", () => (heroHold = true));
+    hero.addEventListener("pointerleave", () => (heroHold = false));
+    hero.addEventListener("focusin", () => (heroHold = true));
+    hero.addEventListener("focusout", () => (heroHold = false));
+
+    // Deslizar no celular
+    let x0 = null;
+    hero.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) showHero(heroIdx + (dx < 0 ? 1 : -1), true);
+      x0 = null;
+    });
+
+    showHero(0);
+    restartHeroTimer();
   }
 
   /* ------------------------------------------------------------------
@@ -541,14 +634,15 @@
     current = null;
     closeModal();
     toast("Na comanda");
-    const stub = $("#stub");
-    stub.classList.remove("bump"); void stub.offsetWidth; stub.classList.add("bump");
+    ["#stub", "#cartBtn"].forEach((sel) => {
+      const el = $(sel);
+      el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+    });
   });
 
   /* ------------------------------------------------------------------
      Carrinho (somente itens; nenhum dado pessoal é salvo)
      ------------------------------------------------------------------ */
-  const DESK = window.matchMedia("(min-width: 1100px)");
   const CART_KEY = "cardapio-sacola-v1";
   const CART_TTL = 6 * 60 * 60 * 1000; // 6 horas
   let cart = [];
@@ -608,13 +702,17 @@
   let printKey = null; // linha recém-adicionada: ganha a animação de impressão
   function renderCart() {
     const n = count();
-    const docked = DESK.matches;
     const stub = $("#stub");
-    stub.hidden = n === 0 || docked;
+    stub.hidden = n === 0;
     $("#stubCount").textContent = `${n} ${n === 1 ? "item" : "itens"}`;
     $("#stubTotal").textContent = money(subtotal());
     stub.setAttribute("aria-label", `Ver comanda: ${n} ${n === 1 ? "item" : "itens"}, ${money(subtotal())}`);
     document.body.classList.toggle("has-stub", !stub.hidden);
+    $("#cartBtnLabel").textContent = n ? `Comanda (${n} ${n === 1 ? "item" : "itens"})` : "Comanda vazia";
+    $("#cartBtnTotal").textContent = money(subtotal());
+    $("#cartBtnCount").hidden = n === 0;
+    $("#cartBtnCount").textContent = n > 99 ? "99+" : n;
+    $("#cartBtn").setAttribute("aria-label", n ? `Abrir comanda: ${n} ${n === 1 ? "item" : "itens"}, ${money(subtotal())}` : "Abrir comanda (vazia)");
 
     // Marcador de quantidade nos cards
     const perProduct = {};
@@ -681,10 +779,10 @@
 
   function openCart() {
     renderCart();
-    if (DESK.matches) { $("#cartSheet").focus({ preventScroll: true }); return; }
     openModal($("#cartSheet"));
   }
   $("#stub").addEventListener("click", openCart);
+  $("#cartBtn").addEventListener("click", openCart);
   ["#statusBtn", "#infoBtn"].forEach((sel) => $(sel).addEventListener("click", () => {
     renderInfo();
     openModal($("#infoSheet"));
@@ -987,8 +1085,7 @@
       ? `Abrimos o WhatsApp com a comanda <strong>#${code}</strong>. Confira e toque em <strong>enviar</strong>. O pedido só chega à loja depois disso.`
       : `A comanda <strong>#${code}</strong> está pronta. Abra o WhatsApp, confira a mensagem e toque em <strong>enviar</strong>.`;
     $("#doneLink").lastElementChild.textContent = w ? "Abrir o WhatsApp de novo" : "Abrir o WhatsApp";
-    if (DESK.matches) openModal($("#doneSheet"));
-    else swapModal($("#doneSheet"));
+    swapModal($("#doneSheet"));
   }
 
   $("#doneNew").addEventListener("click", () => {
@@ -1002,30 +1099,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
     toast("Comanda nova, em branco");
   });
-  $("#doneBack").addEventListener("click", () => {
-    if (DESK.matches) closeModal();
-    else swapModal($("#cartSheet"));
-  });
-
-  /* Computador: a comanda fica sempre aberta ao lado do cardápio */
-  function applyLayout() {
-    const cs = $("#cartSheet");
-    if (DESK.matches) {
-      const i = stack.indexOf(cs);
-      if (i >= 0) { stack.splice(i, 1); if (!stack.length) { $("#backdrop").hidden = true; document.body.classList.remove("lock"); } }
-      cs.hidden = false;
-      cs.classList.add("is-docked");
-      cs.setAttribute("role", "region");
-      cs.removeAttribute("aria-modal");
-    } else {
-      cs.classList.remove("is-docked");
-      cs.setAttribute("role", "dialog");
-      cs.setAttribute("aria-modal", "true");
-      if (!stack.includes(cs)) cs.hidden = true;
-    }
-    renderCart();
-  }
-  if (DESK.addEventListener) DESK.addEventListener("change", applyLayout); else DESK.addListener(applyLayout);
+  $("#doneBack").addEventListener("click", () => swapModal($("#cartSheet")));
 
   // Exposto para testes automatizados e depuração
   window.__cardapio = { buildMessage, subtotal, total, deliveryFee, parseMoney, storeStatus, get cart() { return cart; } };
@@ -1037,5 +1111,6 @@
   renderMenu();
   setupCheckout();
   cart = loadCart();
-  applyLayout();
+  renderCart();
+  setupHero();
 })();
