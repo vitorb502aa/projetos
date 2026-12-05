@@ -7,7 +7,7 @@
 <meta name="description" content="50 videoaulas de crochê para fazer porta-maternidade: personagens, apliques e montagem, num app com 5 bônus.">
 <meta name="theme-color" content="#42182f">
 <link rel="preload" href="fonts/poppins-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/app-hero-720.webp" imagesrcset="img/app-hero-720.webp 720w, img/app-hero.webp 1100w" imagesizes="(max-width: 760px) 92vw, 30rem" fetchpriority="high">
+<link rel="preload" as="image" href="img/app-hero-720.webp" imagesrcset="img/app-hero-540.webp 540w, img/app-hero-720.webp 720w, img/app-hero.webp 1100w" imagesizes="(max-width: 760px) 240px, 30rem" fetchpriority="high">
 <style>
 @font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-400.woff2) format('woff2')}
 @font-face{font-family:Poppins;font-weight:600;font-display:swap;src:url(fonts/poppins-600.woff2) format('woff2')}
@@ -143,7 +143,7 @@ footer p{opacity:.8}
 <section class="hero"><div class="wrap">
   <p class="kicker">Biblioteca de videoaulas em crochê</p>
   <h1>50 receitas em vídeo para fazer <em>porta-maternidade em crochê</em><span class="addon">+ passo a passo no app e 5 bônus</span></h1>
-  <img class="hero-pic" src="img/app-hero-720.webp" srcset="img/app-hero-720.webp 720w, img/app-hero.webp 1100w" sizes="(max-width: 760px) 92vw, 30rem" width="1100" height="722" fetchpriority="high" decoding="async" alt="O app do Ateliê aberto no notebook e no celular">
+  <img class="hero-pic" src="img/app-hero-720.webp" srcset="img/app-hero-540.webp 540w, img/app-hero-720.webp 720w, img/app-hero.webp 1100w" sizes="(max-width: 760px) 240px, 30rem" width="1100" height="722" fetchpriority="high" alt="O app do Ateliê aberto no notebook e no celular">
   <p class="lead">Escolha o tema do quartinho e siga as videoaulas para fazer os personagens, os apliques e a montagem do seu porta-maternidade. Assista no celular e volte a qualquer etapa quando precisar.</p>
   <a class="button" href="#oferta">Quero ver o acervo</a>
   <p class="note">Coleção digital · Videoaulas no app · Garantia de 7 dias</p>
@@ -184,7 +184,7 @@ footer p{opacity:.8}
 <section class="section" style="background:var(--soft)"><div class="wrap">
   <div class="delivery">
     <h2 class="center">Tudo o que você vai receber</h2>
-    <figure><img src="img/app-recebe-720.webp" srcset="img/app-recebe-720.webp 720w, img/app-recebe.webp 1100w" sizes="(max-width: 640px) 88vw, 560px" width="1100" height="791" loading="lazy" decoding="async" alt="O app no tablet e no celular, com os 5 bônus em volta"></figure>
+    <figure><img src="img/app-recebe-720.webp" srcset="img/app-recebe-720.webp 720w, img/app-recebe.webp 1100w" sizes="(max-width: 640px) 240px, 560px" width="1100" height="791" loading="lazy" decoding="async" alt="O app no tablet e no celular, com os 5 bônus em volta"></figure>
     <h3>Acervo de porta-maternidade em crochê</h3>
     <ul class="checks">
       <li><strong>50 videoaulas.</strong> Aulas de personagens, apliques e montagem para criar seu porta-maternidade em crochê.</li>
@@ -292,7 +292,7 @@ footer p{opacity:.8}
   const modelos = [['ursinho-mdf','Ursinho com base de MDF'],['acrilico','Coelhinho em base acrílica'],['safari','Leãozinho safári'],['baloes','Ursinho com balões'],['coala','Coala com folhas'],['boneca','Boneca em crochê']];
   const depo = ['aline','fernanda','patricia','juliana','renata','camila'];
   const lista = (html, copia) => `<ul${copia ? ' class="copia" aria-hidden="true"' : ''}>${html}</ul>`;
-  const m = modelos.map(([f, t]) => `<li><figure><img src="modelos/${f}.webp" width="400" height="400" decoding="async" alt=""><figcaption>${t}</figcaption></figure></li>`).join('');
+  const m = modelos.map(([f, t]) => `<li><figure><img src="modelos/${f}.webp" width="400" height="400" loading="lazy" decoding="async" alt=""><figcaption>${t}</figcaption></figure></li>`).join('');
   document.getElementById('faixa-modelos').innerHTML = lista(m) + lista(m, true);
   const d = depo.map(f => `<li><img src="depoimentos/${f}.webp" width="560" height="995" loading="lazy" decoding="async" alt="Depoimento de aluna"></li>`).join('');
   document.getElementById('faixa-depo').innerHTML = lista(d) + lista(d, true);
