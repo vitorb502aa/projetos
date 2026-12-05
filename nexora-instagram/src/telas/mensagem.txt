@@ -1,0 +1,38 @@
+*NOVO PEDIDO #34000*
+Brasa Negra - Hamburgueria Artesanal
+------------------------------
+*Cliente:* Marina
+*Tipo:* Entrega
+
+*ITENS DO PEDIDO*
+
+*1x Clássico Cheddar* - R$ 43,40
+   Preço base: R$ 32,90
+   Ponto da carne: Ao ponto
+   Escolha o pão: Brioche
+   + Bacon crocante (+R$ 6,00)
+   + Cheddar inglês (+R$ 4,50)
+   _Obs.: Sem cebola, por favor_
+
+*1x Batata Cheddar & Bacon* - R$ 32,90
+   Preço base: R$ 32,90
+
+*2x Refrigerante Lata* - R$ 14,00
+   Preço base: R$ 7,00
+   Sabor: Cola
+   (2 x R$ 7,00)
+
+------------------------------
+Subtotal: R$ 90,30
+Taxa de entrega (Centro): R$ 5,00
+*TOTAL: R$ 95,30*
+------------------------------
+*Pagamento:* Pix
+Chave Pix: pedidos@brasanegra.demo
+
+*ENDEREÇO DE ENTREGA*
+Rua das Palmeiras, 210
+Bairro: Centro
+Previsão: 40–60 min
+
+Pedido enviado pelo cardápio digital.

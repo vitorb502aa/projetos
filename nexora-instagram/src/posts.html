@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nexora Web · Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+/* ============================================================
+   NEXORA WEB · Identidade visual para Instagram
+   Cores: papel #F5F3EF · tinta #0F1115 · cobalto #2346FF
+          cobalto claro #8EA2FF · névoa #E7EBFF · verde #1DBF73
+   Fontes: Sora (títulos) + Manrope (textos)
+   Formato dos posts: 1080 x 1350 (4:5)
+   ============================================================ */
+:root{
+  --paper:#F5F3EF; --ink:#0F1115; --cobalt:#2346FF; --cobalt-2:#8EA2FF; --mist:#E7EBFF;
+  --mint:#1DBF73; --muted:#5D6270; --line:rgba(15,17,21,.12);
+  --h:"Sora",system-ui,sans-serif; --b:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:var(--b);color:var(--ink);display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.frame{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--paper);flex:none}
+.sq{height:1080px}.story{height:1920px}
+.t-cobalt{background:var(--cobalt);color:#fff}
+.t-ink{background:var(--ink);color:#fff}
+
+/* ---------- marca ---------- */
+.mark{width:64px;height:64px;flex:none}
+.brand{display:flex;align-items:center;gap:16px;font-family:var(--h);font-weight:700;font-size:30px;letter-spacing:-.02em}
+.brand b{font-weight:700}.brand span{color:var(--cobalt)}
+.t-cobalt .brand span{color:#C9D3FF}.t-ink .brand span{color:var(--cobalt-2)}
+
+/* ---------- moldura dos posts ---------- */
+.top{position:absolute;left:72px;right:72px;top:64px;display:flex;align-items:center;justify-content:space-between}
+.tag{font-family:var(--b);font-weight:800;font-size:22px;padding:12px 22px;border-radius:999px;border:2px solid currentColor;opacity:.9}
+.bot{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:24px;opacity:.75}
+.h1{font-family:var(--h);font-weight:700;letter-spacing:-.035em;line-height:1.02}
+.lead{font-size:34px;line-height:1.38;font-weight:600}
+.muted{color:var(--muted)}
+.t-cobalt .muted{color:#D6DDFF}.t-ink .muted{color:#A9AEBB}
+.hl{color:var(--cobalt)}.t-ink .hl{color:var(--cobalt-2)}
+
+/* ---------- celular ---------- */
+.phone{position:absolute;aspect-ratio:390/844;border-radius:64px;background:#101216;padding:16px;
+  box-shadow:0 60px 90px -40px rgba(15,17,21,.55),0 0 0 2px rgba(255,255,255,.06) inset}
+.phone::before{content:"";position:absolute;top:30px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#101216;z-index:2}
+.phone .scr{width:100%;height:100%;border-radius:50px;overflow:hidden;background:#fff}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+
+/* ---------- chips ---------- */
+.chip{position:absolute;display:flex;align-items:center;gap:18px;background:#fff;color:var(--ink);border-radius:26px;padding:22px 28px;
+  box-shadow:0 30px 60px -24px rgba(15,17,21,.45);font-weight:700;font-size:26px;line-height:1.25}
+.chip small{display:block;font-weight:600;font-size:21px;color:var(--muted)}
+.dot{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--mint);color:#fff}
+.dot svg{width:30px;height:30px}
+.dot.c{background:var(--cobalt)}
+
+/* ---------- conversa ---------- */
+.chat{position:absolute;border-radius:40px;overflow:hidden;background:#EFE9E1;box-shadow:0 50px 90px -40px rgba(0,0,0,.6)}
+.chat__head{display:flex;align-items:center;gap:16px;background:#fff;padding:22px 26px;border-bottom:1px solid var(--line)}
+.ava{width:56px;height:56px;border-radius:50%;background:#0b0b0c url(../../hamburgueria/img/logo.svg) center/100% no-repeat;flex:none}
+.ava.p{background:#C9CED8;display:grid;place-items:center;font-weight:800;color:#fff;font-size:24px}
+.chat__name{font-weight:800;font-size:25px;color:var(--ink)}.chat__name small{display:block;font-weight:600;font-size:19px;color:var(--muted)}
+.chat__body{padding:24px;display:flex;flex-direction:column;gap:12px}
+.msg{align-self:flex-end;max-width:92%;background:#D9FDD3;color:#111;border-radius:20px 6px 20px 20px;padding:16px 20px 12px;
+  font-size:20.5px;line-height:1.42;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.08);font-family:var(--b);font-weight:500}
+.msg b{font-weight:800}.msg i{color:#555}
+.msg.in{align-self:flex-start;background:#fff;border-radius:6px 20px 20px 20px}
+.msg .time{display:block;text-align:right;font-size:15px;color:#7a8a7a;margin-top:4px}
+
+/* ---------- listas ---------- */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fi{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:26px;padding:26px}
+.fi .ic{width:58px;height:58px;border-radius:18px;background:var(--cobalt);display:grid;place-items:center;flex:none}
+.fi .ic svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fi b{display:block;font-family:var(--h);font-weight:600;font-size:27px;letter-spacing:-.01em;line-height:1.2}
+.fi span{display:block;font-size:20px;color:#A9AEBB;margin-top:6px;line-height:1.35}
+
+.pills{display:flex;flex-wrap:wrap;gap:14px}
+.pill{font-weight:700;font-size:24px;padding:14px 22px;border-radius:999px;background:#fff;border:1.5px solid var(--line)}
+.pill i{font-style:normal;color:var(--cobalt);margin-right:8px}
+
+.steps{display:flex;flex-direction:column;gap:0}
+.st{display:grid;grid-template-columns:96px 1fr;gap:28px;padding:30px 0;border-top:2px solid rgba(255,255,255,.22)}
+.st:last-child{border-bottom:2px solid rgba(255,255,255,.22)}
+.st .n{font-family:var(--h);font-weight:700;font-size:56px;line-height:1;color:#C9D3FF}
+.st b{font-family:var(--h);font-weight:600;font-size:36px;letter-spacing:-.02em;display:block}
+.st span{font-size:24px;line-height:1.4;color:#D6DDFF;display:block;margin-top:6px}
+
+.cta{display:inline-flex;align-items:center;gap:16px;background:#fff;color:var(--cobalt);font-family:var(--h);font-weight:700;font-size:32px;padding:26px 38px;border-radius:24px}
+.cta svg{width:34px;height:34px}
+
+.cmp{position:absolute;top:460px;width:440px}
+.bad .msg{font-size:19px;padding:11px 16px 8px}
+.cmp h3{font-family:var(--h);font-weight:700;font-size:30px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.cmp h3 em{font-style:normal;font-size:20px;font-family:var(--b);font-weight:800;padding:6px 14px;border-radius:999px}
+.bad em{background:#FFE1DE;color:#C2261B}.good em{background:#D9F6E7;color:#0F8A50}
+.note{position:absolute;font-size:21px;font-weight:600;color:var(--muted)}
+
+/* ---------- destaques / perfil ---------- */
+.hl-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:760px;height:760px;border-radius:50%;background:var(--cobalt);display:grid;place-items:center}
+.hl-ring svg{width:330px;height:330px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hl-label{position:absolute;left:0;right:0;top:calc(50% + 430px);text-align:center;font-family:var(--h);font-weight:600;font-size:64px;color:var(--ink);letter-spacing:-.02em}
+
+/* ---------- guia ---------- */
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.swc{border-radius:24px;height:160px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;font-weight:800;font-size:24px;border:1.5px solid var(--line)}
+.swc small{font-weight:600;font-size:19px;opacity:.75}
+</style>
+</head>
+<body>
+
+<!-- Símbolo reutilizável -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="nx" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="18" fill="currentColor"/>
+      <path d="M19 46V18l26 28V18" fill="none" stroke="var(--nx-fg,#fff)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="45" cy="18" r="5.2" fill="var(--nx-dot,#8EA2FF)"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ====================== POST 1 · APRESENTAÇÃO ====================== -->
+<section class="frame t-cobalt" id="post-01">
+  <div class="top">
+    <div class="brand"><svg class="mark" style="color:#fff;--nx-fg:var(--cobalt);--nx-dot:var(--cobalt)"><use href="#nx"/></svg><b>nexora</b><span>web</span></div>
+    <div class="tag">Quem somos</div>
+  </div>
+  <div style="position:absolute;left:72px;top:210px;width:600px">
+    <h1 class="h1" style="font-size:68px">Seu cardápio no celular do cliente.<br><span style="color:#C9D3FF">O pedido pronto no seu WhatsApp.</span></h1>
+    <p class="lead muted" style="margin-top:32px;width:520px;font-size:31px">Criamos sites e cardápios digitais para negócios locais venderem com menos troca de mensagens.</p>
+  </div>
+  <div class="phone" style="width:380px;left:668px;top:390px;transform:rotate(4deg)"><div class="scr"><img src="telas/menu.jpg" alt=""></div></div>
+  <div class="chip" style="left:470px;top:1040px">
+    <div class="dot"><svg><use href="#i-check"/></svg></div>
+    <div>Novo pedido #17911<small>3 itens · R$ 95,30 · Entrega</small></div>
+  </div>
+  <div class="bot"><span>Sites · Cardápios digitais · Landing pages</span><span>@nexoraweb</span></div>
+</section>
+
+<!-- ====================== POST 2 · PROJETO ====================== -->
+<section class="frame" id="post-02">
+  <div class="top">
+    <div class="brand"><svg class="mark" style="color:var(--cobalt)"><use href="#nx"/></svg><b>nexora</b><span>web</span></div>
+    <div class="tag hl">Projeto</div>
+  </div>
+  <div style="position:absolute;left:72px;top:200px;right:72px">
+    <p style="font-weight:800;font-size:26px;color:var(--cobalt);margin-bottom:14px">Cardápio digital · Hamburgueria</p>
+    <h1 class="h1" style="font-size:76px">Brasa Negra</h1>
+    <p class="lead muted" style="margin-top:18px;width:820px">Cardápio completo com fotos, adicionais e pedido enviado direto para o WhatsApp da loja.</p>
+  </div>
+  <div class="phone" style="width:316px;left:150px;top:560px;transform:rotate(-3deg)"><div class="scr"><img src="telas/lista.jpg" alt=""></div></div>
+  <div class="phone" style="width:316px;left:600px;top:540px;transform:rotate(3deg)"><div class="scr"><img src="telas/produto.jpg" alt=""></div></div>
+  <div class="pills" style="position:absolute;left:72px;right:72px;top:440px">
+    <span class="pill"><i>●</i>Categorias e busca</span>
+    <span class="pill"><i>●</i>Adicionais</span>
+    <span class="pill"><i>●</i>Pedido no WhatsApp</span>
+  </div>
+  <div class="bot"><span>Projeto demonstrativo · marca fictícia</span><span>@nexoraweb</span></div>
+</section>
+
+<!-- ====================== POST 3 · COMO O PEDIDO CHEGA ====================== -->
+<section class="frame t-ink" id="post-03">
+  <div class="top">
+    <div class="brand"><svg class="mark" style="color:var(--cobalt)"><use href="#nx"/></svg><b>nexora</b><span>web</span></div>
+    <div class="tag">Como funciona</div>
+  </div>
+  <div style="position:absolute;left:72px;top:200px;right:72px">
+    <h1 class="h1" style="font-size:72px">É assim que o pedido<br><span class="hl">chega para você.</span></h1>
+    <p class="lead muted" style="margin-top:22px;font-size:30px">Itens, adicionais, total, endereço e pagamento. Tudo numa mensagem só.</p>
+  </div>
+  <div class="phone" style="width:300px;left:90px;top:540px"><div class="scr"><img src="telas/checkout.jpg" alt=""></div></div>
+  <svg style="position:absolute;left:420px;top:840px;width:64px;height:64px;color:var(--cobalt-2)"><use href="#i-arrow"/></svg>
+  <div class="chat" style="left:510px;top:520px;width:500px">
+    <div class="chat__head"><div class="ava"></div><div class="chat__name">Brasa Negra<small>WhatsApp da loja</small></div></div>
+    <div class="chat__body">
+<div class="msg"><b>NOVO PEDIDO #17911</b>
+<b>Cliente:</b> Marina · <b>Entrega</b>
+
+<b>1x Clássico Cheddar</b> – R$ 43,40
+   Ponto: Ao ponto
+   + Bacon crocante (+R$ 6,00)
+   + Cheddar inglês (+R$ 4,50)
+   <i>Obs.: sem cebola, por favor</i>
+<b>1x Batata Cheddar & Bacon</b> – R$ 32,90
+<b>2x Refrigerante Lata</b> – R$ 14,00
+
+Subtotal: R$ 90,30
+Taxa (Centro): R$ 5,00
+<b>TOTAL: R$ 95,30</b>
+<b>Pagamento:</b> Pix
+Rua das Palmeiras, 210 · Centro<span class="time">20:14 ✓✓</span></div>
+    </div>
+  </div>
+  <div class="bot"><span>Exemplo real gerado pelo cardápio</span><span>@nexoraweb</span></div>
+</section>
+
+<!-- ====================== POST 4 · ANTES E DEPOIS ====================== -->
+<section class="frame" id="post-04">
+  <div class="top">
+    <div class="brand"><svg class="mark" style="color:var(--cobalt)"><use href="#nx"/></svg><b>nexora</b><span>web</span></div>
+    <div class="tag hl">Antes e depois</div>
+  </div>
+  <div style="position:absolute;left:72px;top:200px;right:72px">
+    <h1 class="h1" style="font-size:72px">Menos idas e vindas.<br><span class="hl">Pedidos completos.</span></h1>
+  </div>
+  <div class="note" style="left:72px;top:400px;width:936px;font-size:28px">O mesmo pedido, com e sem cardápio digital:</div>
+
+  <div class="cmp bad" style="left:72px">
+    <h3>Sem cardápio <em>Antes</em></h3>
+    <div class="chat" style="position:relative;width:440px">
+      <div class="chat__head"><div class="ava p">M</div><div class="chat__name">Cliente<small>visto por último 20:31</small></div></div>
+      <div class="chat__body" style="gap:9px;padding:20px">
+        <div class="msg in">oi, boa noite! tem cardápio?<span class="time">20:02</span></div>
+        <div class="msg in">quanto fica o cheddar com bacon?<span class="time">20:09</span></div>
+        <div class="msg in">entrega no centro? qual a taxa?<span class="time">20:10</span></div>
+        <div class="msg">R$ 5,00. Qual o endereço?<span class="time">20:16</span></div>
+        <div class="msg in">ah e aceita pix?<span class="time">20:22</span></div>
+        <div class="msg in">esqueci, sem cebola 🙏<span class="time">20:31</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cmp good" style="left:568px">
+    <h3>Com cardápio <em>Depois</em></h3>
+    <div class="chat" style="position:relative;width:440px">
+      <div class="chat__head"><div class="ava p" style="background:var(--cobalt)">M</div><div class="chat__name">Cliente<small>online</small></div></div>
+      <div class="chat__body">
+<div class="msg" style="font-size:19.5px"><b>NOVO PEDIDO #17911</b>
+<b>1x Clássico Cheddar</b> – R$ 43,40
+   + Bacon crocante · + Cheddar
+   <i>Obs.: sem cebola</i>
+<b>1x Batata Cheddar & Bacon</b>
+<b>2x Refrigerante Lata</b>
+Taxa (Centro): R$ 5,00
+<b>TOTAL: R$ 95,30</b>
+<b>Pagamento:</b> Pix
+Rua das Palmeiras, 210<span class="time">20:02 ✓✓</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="bot"><span>Conversas ilustrativas</span><span>@nexoraweb</span></div>
+</section>
+
+<!-- ====================== POST 5 · O QUE ENTREGAMOS ====================== -->
+<section class="frame t-ink" id="post-05">
+  <div class="top">
+    <div class="brand"><svg class="mark" style="color:var(--cobalt)"><use href="#nx"/></svg><b>nexora</b><span>web</span></div>
+    <div class="tag">O que entregamos</div>
+  </div>
+  <div style="position:absolute;left:72px;top:200px;right:72px">
+    <h1 class="h1" style="font-size:70px">Tudo o que vai<br><span class="hl">no seu cardápio.</span></h1>
+  </div>
+  <div class="feat" style="position:absolute;left:72px;right:72px;top:430px">
+    <div class="fi"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><div><b>Feito para o celular</b><span>Rápido e fácil de usar na tela do cliente.</span></div></div>
+    <div class="fi"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg></div><div><b>Fotos e categorias</b><span>Produtos organizados, com busca.</span></div></div>
+    <div class="fi"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div><b>Adicionais e observações</b><span>Com preços somados na hora.</span></div></div>
+    <div class="fi"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><b>Entrega ou retirada</b><span>Taxa fixa ou por bairro.</span></div></div>
+    <div class="fi"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg></div><div><b>Pix, cartão ou dinheiro</b><span>Com cálculo do troco.</span></div></div>
+    <div class="fi"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"/></svg></div><div><b>Pedido no WhatsApp</b><span>Mensagem pronta e organizada.</span></div></div>
+    <div class="fi"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div><div><b>Domínio e hospedagem</b><span>Publicado com HTTPS.</span></div></div>
+    <div class="fi"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div><div><b>Fácil de atualizar</b><span>Preços, horários e produtos.</span></div></div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;bottom:124px;font-size:25px;font-weight:600;color:#A9AEBB">Sem cadastro para o cliente e sem pagamento online: ele escolhe, confere e envia.</div>
+  <div class="bot"><span>Sites · Cardápios digitais · Landing pages</span><span>@nexoraweb</span></div>
+</section>
+
+<!-- ====================== POST 6 · COMO TRABALHAMOS ====================== -->
+<section class="frame t-cobalt" id="post-06">
+  <div class="top">
+    <div class="brand"><svg class="mark" style="color:#fff;--nx-fg:var(--cobalt);--nx-dot:var(--cobalt)"><use href="#nx"/></svg><b>nexora</b><span>web</span></div>
+    <div class="tag">Como trabalhamos</div>
+  </div>
+  <div style="position:absolute;left:72px;top:200px;right:72px">
+    <h1 class="h1" style="font-size:72px">Do primeiro contato<br><span style="color:#C9D3FF">ao site no ar.</span></h1>
+  </div>
+  <div class="steps" style="position:absolute;left:72px;right:72px;top:430px">
+    <div class="st"><div class="n">1</div><div><b>Conversa</b><span>Entendemos seu negócio, seus produtos e como você atende hoje.</span></div></div>
+    <div class="st"><div class="n">2</div><div><b>Layout</b><span>Montamos o visual com a sua marca, suas fotos e seus preços.</span></div></div>
+    <div class="st"><div class="n">3</div><div><b>Ajustes</b><span>Você testa no celular e pedimos as mudanças que quiser.</span></div></div>
+    <div class="st"><div class="n">4</div><div><b>No ar</b><span>Publicamos com domínio, hospedagem e link pronto para a bio.</span></div></div>
+  </div>
+  <div style="position:absolute;left:72px;bottom:130px" class="cta">Chame no direct<svg><use href="#i-arrow"/></svg></div>
+  <div class="bot"><span>Atendimento pelo direct</span><span>@nexoraweb</span></div>
+</section>
+
+<!-- ====================== FOTO DE PERFIL ====================== -->
+<section class="frame sq t-cobalt" id="perfil" style="display:grid;place-items:center">
+  <svg viewBox="0 0 64 64" style="width:620px;height:620px">
+    <path d="M19 46V18l26 28V18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="45" cy="18" r="5" fill="#C9D3FF"/>
+  </svg>
+</section>
+
+<!-- ====================== CAPAS DOS DESTAQUES ====================== -->
+<section class="frame story" id="destaque-projetos" style="background:var(--paper)">
+  <div class="hl-ring"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+</section>
+<section class="frame story" id="destaque-servicos" style="background:var(--paper)">
+  <div class="hl-ring"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+</section>
+<section class="frame story" id="destaque-como-funciona" style="background:var(--paper)">
+  <div class="hl-ring"><svg viewBox="0 0 24 24"><path d="M4 18.5V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8z"/><path d="M8.5 10.5l2 2 4-4"/></svg></div>
+</section>
+<section class="frame story" id="destaque-duvidas" style="background:var(--paper)">
+  <div class="hl-ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17h.01"/></svg></div>
+</section>
+<section class="frame story" id="destaque-contato" style="background:var(--paper)">
+  <div class="hl-ring"><svg viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
+</section>
+
+<!-- ====================== GUIA DA MARCA ====================== -->
+<section class="frame" id="guia-da-marca">
+  <div class="top">
+    <div class="brand"><svg class="mark" style="color:var(--cobalt)"><use href="#nx"/></svg><b>nexora</b><span>web</span></div>
+    <div class="tag hl">Guia da marca</div>
+  </div>
+  <div style="position:absolute;left:72px;right:72px;top:190px">
+    <div style="display:flex;gap:24px;align-items:center">
+      <div style="flex:1;height:260px;border-radius:32px;background:var(--cobalt);display:grid;place-items:center">
+        <div class="brand" style="color:#fff;font-size:50px;gap:20px"><svg style="width:96px;height:96px;color:#fff;--nx-fg:var(--cobalt);--nx-dot:var(--cobalt)"><use href="#nx"/></svg><b>nexora</b><span style="color:#C9D3FF">web</span></div>
+      </div>
+      <div style="width:260px;height:260px;border-radius:32px;background:var(--ink);display:grid;place-items:center">
+        <svg style="width:150px;height:150px;color:var(--cobalt)"><use href="#nx"/></svg>
+      </div>
+    </div>
+    <p style="font-weight:800;font-size:24px;margin:44px 0 16px">Cores</p>
+    <div class="sw">
+      <div class="swc" style="background:var(--cobalt);color:#fff">Cobalto<small>#2346FF · destaque</small></div>
+      <div class="swc" style="background:var(--ink);color:#fff">Tinta<small>#0F1115 · textos e fundos</small></div>
+      <div class="swc" style="background:var(--paper)">Papel<small>#F5F3EF · fundo</small></div>
+      <div class="swc" style="background:var(--cobalt-2)">Cobalto claro<small>#8EA2FF · detalhes</small></div>
+      <div class="swc" style="background:var(--mist)">Névoa<small>#E7EBFF · apoio</small></div>
+      <div class="swc" style="background:var(--mint);color:#fff">Verde<small>#1DBF73 · só “pedido ok”</small></div>
+    </div>
+    <p style="font-weight:800;font-size:24px;margin:44px 0 16px">Tipografia</p>
+    <div style="display:flex;gap:24px">
+      <div style="flex:1;background:#fff;border-radius:24px;padding:28px;border:1.5px solid var(--line)"><div class="h1" style="font-size:64px">Aa Sora</div><div class="muted" style="font-size:22px;margin-top:8px;font-weight:600">Títulos · 600 e 700</div></div>
+      <div style="flex:1;background:#fff;border-radius:24px;padding:28px;border:1.5px solid var(--line)"><div style="font-size:64px;font-weight:700;letter-spacing:-.02em">Aa Manrope</div><div class="muted" style="font-size:22px;margin-top:8px;font-weight:600">Textos · 500 a 800</div></div>
+    </div>
+  </div>
+  <div class="bot"><span>Tom de voz: claro, direto, sem exagero</span><span>@nexoraweb</span></div>
+</section>
+
+</body>
+</html>
