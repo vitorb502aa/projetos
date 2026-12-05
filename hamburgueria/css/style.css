@@ -1,5 +1,6 @@
 /* =====================================================================
-   Brasa Negra · Cardápio digital
+   Grill Mania · Cardápio digital
+   Paleta da logo: preto, laranja-brasa e creme.
    Visual: noite, fumaça e brasa. O topo é um palco escuro onde o lanche
    em destaque se monta camada por camada; o carrinho é uma comanda de
    papel térmico que vai sendo impressa enquanto o cliente escolhe.
@@ -7,23 +8,25 @@
 
 :root {
   /* Cores */
-  --night: #0e0e10;      /* fundo */
-  --coal: #16171a;       /* superfícies (cards, folhas) */
-  --coal-2: #1e1f23;     /* campos, botões secundários */
-  --edge: #2c2e33;       /* bordas */
-  --smoke: #1f2128;      /* a palavra gigante ao fundo */
-  --text: #f4f2ef;
-  --muted: #a8a49f;      /* texto de apoio (AA sobre --night e --coal) */
-  --fire: #e0231a;       /* brasa: botões e destaques */
-  --fire-hi: #c41c14;
-  --fire-ink: #ff6a5c;   /* brasa para texto pequeno sobre escuro */
-  --paper: #fffdf8;      /* papel térmico da comanda */
+  --night: #0c0c0c;      /* fundo */
+  --coal: #161412;       /* superfícies (cards, folhas) */
+  --coal-2: #1f1c1a;     /* campos, botões secundários */
+  --edge: #2f2b28;       /* bordas */
+  --smoke: #1f1b18;      /* a palavra gigante ao fundo */
+  --text: #f6e9dc;
+  --muted: #b3a89d;      /* texto de apoio (AA sobre --night e --coal) */
+  --fire: #c94711;       /* laranja da logo (um tom abaixo, para o texto branco passar no contraste AA) */
+  --logo-orange: #d44c14;
+  --fire-hi: #b83f0f;
+  --fire-ink: #f0763f;   /* laranja para texto pequeno sobre escuro */
+  --paper: #fbf3ea;      /* papel térmico da comanda (creme da logo) */
   --ink: #262321;
   --ink-muted: #5b5650;
   --wa: #0e7a3e;
   --danger: #ff7a70;
 
   /* Tipografia */
+  --slab: "Alfa Slab One", "Rockwell", Georgia, serif;
   --sans: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "Courier Prime", "Courier New", ui-monospace, monospace;
 
@@ -682,3 +685,42 @@ a { color: inherit; }
 @media (min-width: 1100px) {
   .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* =====================================================================
+   Grill Mania: logo, fonte serifada da marca e faíscas
+   ===================================================================== */
+.bar__brand img { width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 0 1px #2f2b28; }
+.hero__word, .hero__title, .menu__title, .ptitle, .done h2, .ticket__head h2, .stub__label, .footer .footer__name {
+  font-family: var(--slab); font-weight: 400; font-stretch: 100%; letter-spacing: 0;
+}
+.hero__word { color: var(--smoke); font-size: clamp(120px, 33vw, 380px); }
+.hero__title { line-height: .98; font-size: clamp(34px, 9vw, 60px); text-transform: uppercase; }
+.menu__title { font-size: clamp(28px, 7vw, 40px); }
+.ticket__head h2 { font-size: 24px; text-transform: uppercase; color: var(--logo-orange); }
+.stub__label { font-size: 17px; color: var(--logo-orange); }
+.section__title { text-transform: uppercase; letter-spacing: .01em; font-weight: 900; font-stretch: 85%; font-size: 24px; }
+.cat[aria-pressed="true"] { background: var(--fire); color: #fff; }
+.cat[aria-pressed="true"] span { color: #fff; }
+.card__tag { color: var(--fire-ink); }
+.ticket__empty b { color: var(--fire-hi); }
+.btn--fire, .btn--add, .stub__cta { color: #fff; }
+.info-list li.today { color: var(--fire-ink); }
+
+/* faíscas subindo no topo, como no cartaz de horários */
+.hero__sparks { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.hero__sparks i {
+  position: absolute; bottom: -10px; width: 3px; height: 3px; border-radius: 50%;
+  background: #ff8a3d; box-shadow: 0 0 6px 1px rgba(255, 110, 40, .8);
+  animation: spark linear infinite; opacity: 0;
+}
+@keyframes spark {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: .9; }
+  80% { opacity: .5; }
+  100% { transform: translate3d(var(--dx, 20px), -85vh, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .hero__sparks { display: none; } }
+.bar__brand { gap: 12px; }
+.bar__brand span { font-family: var(--slab); font-weight: 400; font-stretch: 100%; letter-spacing: .01em; font-size: 20px; color: var(--text); text-transform: uppercase; }
+@media (min-width: 900px) { .bar__brand img { width: 54px; height: 54px; } .bar__brand span { font-size: 22px; } }
+@media (max-width: 380px) { .bar__brand span { display: none; } }

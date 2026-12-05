@@ -1,4 +1,4 @@
-# 🍔 Brasa Negra · Cardápio Digital
+# 🍔 Grill Mania · Cardápio Digital
 
 Cardápio digital para uma hamburgueria artesanal. O cliente monta o pedido no celular e o envia pronto pelo WhatsApp da loja.
 Site estático: só HTML, CSS e JavaScript puro, sem framework, sem build e sem servidor.

@@ -1,5 +1,5 @@
 /* =====================================================================
-   Brasa Negra · Cardápio digital
+   Cardápio digital
    Lógica do cardápio, carrinho, checkout e envio pelo WhatsApp.
    Não é preciso editar este arquivo para personalizar a loja:
    use js/config.js.
@@ -133,6 +133,8 @@
     document.title = `${LOJA.nome} · ${LOJA.subtitulo} · Cardápio Digital`;
     $("#storeName").textContent = LOJA.nome || "";
     $("#barName").textContent = LOJA.nome || "";
+    $("#menuTitle").textContent = `Cardápio ${LOJA.nome || ""}`.trim();
+    $(".bar__brand").setAttribute("aria-label", `${LOJA.nome || ""}, início`);
     $("#storeDesc").textContent = LOJA.descricao || "";
     if (LOJA.logo) { $("#logoImg").src = LOJA.logo; $$(".ticket__head img").forEach((i) => (i.src = LOJA.logo)); }
 
@@ -161,7 +163,7 @@
     btn.classList.toggle("is-open", STATUS.open);
     btn.classList.toggle("is-closed", !STATUS.open);
     $("#statusText").textContent = STATUS.open
-      ? `Brasa acesa até ${fmtHour(STATUS.closesAt)}`
+      ? `Aberto agora, até ${STATUS.closesAt === "00:00" || STATUS.closesAt === "24:00" ? "meia-noite" : fmtHour(STATUS.closesAt)}`
       : STATUS.opensAt
         ? `Fechado agora. Abre ${STATUS.opensWhen} às ${fmtHour(STATUS.opensAt)}`
         : "Fechado no momento";

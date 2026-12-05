@@ -13,23 +13,23 @@
 
 window.CARDAPIO_CONFIG = {
   loja: {
-    nome: "Brasa Negra",
+    nome: "Grill Mania",
     subtitulo: "Hamburgueria Artesanal",
-    descricao: "Blends de 160 g moídos na casa, pão brioche selado na manteiga e molhos autorais. Feito na brasa, do nosso jeito.",
+    descricao: "Hambúrguer na chapa quente, blends moídos na casa e molhos da casa. Todo dia a partir das 18h, menos às quartas.",
     // WhatsApp que RECEBE os pedidos: código do país + DDD + número, só dígitos.
     whatsapp: "5511999999999",
     // Telefone exibido no cabeçalho (apenas visual).
     telefoneExibicao: "(11) 99999-9999",
-    endereco: "Rua das Brasas, 123 · Centro · São Paulo/SP",
-    instagram: "brasanegra.demo", // sem @. Deixe "" para ocultar.
-    logo: "img/logo.svg",
+    endereco: "Rua Exemplo, 123, Centro, São Paulo/SP",
+    instagram: "", // sem @. Deixe "" para ocultar.
+    logo: "img/logo.webp",
     banner: "img/banner.jpg",
     tempoEntrega: "40–60 min",
     tempoRetirada: "20–30 min",
     pedidoMinimo: 20.0, // valor mínimo dos produtos (sem a taxa). Use 0 para desativar.
     fusoHorario: "America/Sao_Paulo",
     // Palavra gigante ao fundo dos destaques (curta fica melhor).
-    palavraFundo: "BRASA",
+    palavraFundo: "GRILL",
   },
 
   /* Destaques do topo (carrossel). "imagem" é a foto RECORTADA (fundo
@@ -48,13 +48,13 @@ window.CARDAPIO_CONFIG = {
      Intervalos que passam da meia-noite funcionam: ["18:00", "02:00"].
      Dia fechado: [] (lista vazia). */
   horarios: {
-    0: [["18:00", "23:30"]],
-    1: [],
-    2: [["18:00", "23:00"]],
-    3: [["18:00", "23:00"]],
-    4: [["18:00", "23:00"]],
-    5: [["18:00", "00:30"]],
-    6: [["12:00", "15:00"], ["18:00", "00:30"]],
+    0: [["18:00", "00:00"]],
+    1: [["18:00", "00:00"]],
+    2: [["18:00", "00:00"]],
+    3: [],
+    4: [["18:00", "00:00"]],
+    5: [["18:00", "00:00"]],
+    6: [["18:00", "00:00"]],
   },
 
   /* Se false, o botão de finalizar fica bloqueado fora do horário.
@@ -88,7 +88,7 @@ window.CARDAPIO_CONFIG = {
     pix: true,
     cartao: true, // cartão na entrega (maquininha)
     dinheiro: true,
-    chavePix: "pedidos@brasanegra.demo", // aparece na mensagem quando o cliente escolhe Pix
+    chavePix: "pix@grillmania.demo", // aparece na mensagem quando o cliente escolhe Pix
     bandeiras: "Visa, Master, Elo, Hipercard e VR/Alelo",
   },
 

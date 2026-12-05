@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Brasa Negra · Hamburgueria Artesanal · Cardápio Digital</title>
-  <meta name="description" content="Cardápio da Brasa Negra, hamburgueria artesanal na brasa. Monte sua comanda e envie pelo WhatsApp.">
-  <meta name="theme-color" content="#0E0E10">
+  <title>Grill Mania · Hamburgueria · Cardápio Digital</title>
+  <meta name="description" content="Cardápio da Grill Mania. Monte sua comanda e envie pelo WhatsApp.">
+  <meta name="theme-color" content="#0C0C0C">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Brasa Negra · Cardápio">
-  <meta property="og:description" content="Hambúrguer artesanal na brasa. Monte sua comanda e envie pelo WhatsApp.">
-  <meta property="og:image" content="img/banner.jpg">
-  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <meta property="og:title" content="Grill Mania · Cardápio">
+  <meta property="og:description" content="Hambúrguer na chapa. Monte sua comanda e envie pelo WhatsApp.">
+  <meta property="og:image" content="img/logo.png">
+  <link rel="icon" href="img/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wdth,wght@62..125,400..900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/destaques/bbq-bacon.webp">
   <link rel="stylesheet" href="css/style.css?v=202612051952">
 </head>
@@ -25,9 +25,9 @@
   <!-- ================= CABEÇALHO ================= -->
   <header class="bar" id="appbar">
     <div class="bar__row wrap">
-      <a class="bar__brand" href="#topo" aria-label="Brasa Negra, início">
-        <img id="logoImg" src="img/logo.svg" alt="" width="40" height="40">
-        <span id="barName">Brasa Negra</span>
+      <a class="bar__brand" href="#topo" aria-label="Grill Mania, início">
+        <img id="logoImg" src="img/logo.webp" alt="" width="52" height="52">
+        <span id="barName">Grill Mania</span>
       </a>
       <nav class="bar__nav" aria-label="Principal">
         <a href="#topo" aria-current="true">Início</a>
@@ -52,7 +52,8 @@
     <!-- ================= DESTAQUES ================= -->
     <section class="hero" aria-roledescription="carrossel" aria-label="Destaques da casa">
       <div class="hero__smoke" aria-hidden="true"></div>
-      <p class="hero__word" id="heroWord" aria-hidden="true">BRASA</p>
+      <div class="hero__sparks" aria-hidden="true"><i style="left:33%;animation-duration:7.8s;animation-delay:6.5s;--dx:1px"></i><i style="left:22%;animation-duration:6.5s;animation-delay:0.2s;--dx:10px"></i><i style="left:40%;animation-duration:10.8s;animation-delay:6.9s;--dx:-32px"></i><i style="left:69%;animation-duration:9.2s;animation-delay:2.5s;--dx:-38px"></i><i style="left:16%;animation-duration:7.6s;animation-delay:8.5s;--dx:-57px"></i><i style="left:85%;animation-duration:10.8s;animation-delay:7.2s;--dx:-36px"></i><i style="left:24%;animation-duration:7.9s;animation-delay:5.6s;--dx:33px"></i><i style="left:50%;animation-duration:6.5s;animation-delay:5.5s;--dx:25px"></i><i style="left:52%;animation-duration:9.0s;animation-delay:1.6s;--dx:0px"></i><i style="left:38%;animation-duration:6.5s;animation-delay:8.4s;--dx:50px"></i><i style="left:73%;animation-duration:11.0s;animation-delay:0.1s;--dx:-23px"></i><i style="left:76%;animation-duration:10.2s;animation-delay:2.8s;--dx:37px"></i><i style="left:68%;animation-duration:7.2s;animation-delay:3.8s;--dx:-24px"></i><i style="left:58%;animation-duration:8.7s;animation-delay:2.1s;--dx:-27px"></i><i style="left:8%;animation-duration:6.5s;animation-delay:4.2s;--dx:-25px"></i><i style="left:69%;animation-duration:9.2s;animation-delay:4.2s;--dx:-17px"></i></div>
+      <p class="hero__word" id="heroWord" aria-hidden="true">GRILL</p>
       <div class="hero__inner wrap">
         <div class="hero__stage" id="heroStage" aria-hidden="true"></div>
         <div class="hero__copy" id="heroCopy" aria-live="polite">
@@ -79,7 +80,7 @@
 
     <!-- ================= LOJA ================= -->
     <section class="store wrap" aria-label="Informações da loja">
-      <h2 class="visually-hidden" id="storeName">Brasa Negra</h2>
+      <h2 class="visually-hidden" id="storeName">Grill Mania</h2>
       <button class="status" id="statusBtn" type="button" aria-haspopup="dialog">
         <span class="status__dot"></span><span id="statusText">Verificando horário…</span>
       </button>
@@ -89,7 +90,7 @@
     <!-- ================= CARDÁPIO ================= -->
     <section class="menu wrap" id="cardapio" tabindex="-1" aria-labelledby="menuTitle">
       <div class="menu__head">
-        <h2 class="menu__title" id="menuTitle">Cardápio da Brasa</h2>
+        <h2 class="menu__title" id="menuTitle">Cardápio Grill Mania</h2>
         <p class="menu__count" id="menuCount"></p>
       </div>
       <div class="cats" id="tabs" role="group" aria-label="Filtrar por categoria"></div>
@@ -109,10 +110,10 @@
       <div class="sheet__scroll">
         <div class="ticket">
           <div class="ticket__head">
-            <img src="img/logo.svg" alt="" width="40" height="40">
+            <img src="img/logo.webp" alt="" width="40" height="40">
             <div>
               <h2 id="cartTitle">Comanda</h2>
-              <p id="ticketMeta">Brasa Negra</p>
+              <p id="ticketMeta">Grill Mania</p>
             </div>
             <button class="sheet__close" type="button" data-close aria-label="Fechar comanda">✕</button>
           </div>

@@ -1,11 +1,11 @@
 {
-  "name": "Brasa Negra · Cardápio Digital",
-  "short_name": "Brasa Negra",
+  "name": "Grill Mania · Cardápio Digital",
+  "short_name": "Grill Mania",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0E0E10",
-  "theme_color": "#0E0E10",
+  "background_color": "#0C0C0C",
+  "theme_color": "#0C0C0C",
   "lang": "pt-BR",
   "icons": [
     { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
