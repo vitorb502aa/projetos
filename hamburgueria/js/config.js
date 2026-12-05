@@ -32,14 +32,14 @@ window.CARDAPIO_CONFIG = {
     palavraFundo: "BRASA",
   },
 
-  /* Destaques do topo (carrossel). Use fotos com fundo preto: elas se
-     misturam à fumaça. "camadas" diz, em % da altura da foto, onde
-     termina o pão de cima e onde começa a base: o lanche se monta em
-     três partes. Sem "camadas", a foto só desce no lugar. */
+  /* Destaques do topo (carrossel). "imagem" é a foto RECORTADA (fundo
+     transparente, .webp ou .png) que flutua sobre a fumaça. "camadas"
+     diz, em % da altura dessa imagem, onde termina o pão de cima e onde
+     começa a base: o lanche se monta em três partes. Sem "camadas", a
+     foto só desce no lugar. */
   destaques: [
-    { produto: "bbq-bacon", camadas: [34, 68] },
-    { produto: "smash-duplo", camadas: [40, 66] },
-    { produto: "cheese-salada", camadas: [56, 78] },
+    { produto: "bbq-bacon", imagem: "img/destaques/bbq-bacon.webp", camadas: [32, 72] },
+    { produto: "veggie-verde", imagem: "img/destaques/veggie-verde.webp" },
   ],
 
   /* Horários de atendimento.

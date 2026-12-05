@@ -214,31 +214,29 @@
   }
 
   function cardHTML(p) {
+    const from = hasPricedRequired(p);
     return `
-      <button class="card" type="button" data-product="${esc(p.id)}" aria-label="${esc(p.nome)}, ${hasPricedRequired(p) ? "a partir de " : ""}${esc(money(toCents(p.preco)))}">
+      <button class="card" type="button" data-product="${esc(p.id)}" aria-label="${esc(p.nome)}, ${from ? "a partir de " : ""}${esc(money(toCents(p.preco)))}">
         <span class="card__photo">
-          <img src="${esc(p.imagem || PLACEHOLDER)}" alt="" loading="lazy" decoding="async" width="360" height="270">
-          ${p.selo ? `<span class="stamp">${esc(p.selo)}</span>` : ""}
+          <img src="${esc(p.imagem || PLACEHOLDER)}" alt="" loading="lazy" decoding="async" width="720" height="540">
           <span class="card__qty" data-qty-for="${esc(p.id)}" hidden></span>
-          <span class="card__add" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
         </span>
-        <span class="card__row">
+        <span class="card__body">
+          ${p.selo ? `<span class="card__tag">${esc(p.selo)}</span>` : ""}
           <span class="card__name">${esc(p.nome)}</span>
-          <span class="card__price">${hasPricedRequired(p) ? "<small>a partir de</small>" : ""}${money(toCents(p.preco))}${p.precoAntigo ? `<s>${money(toCents(p.precoAntigo))}</s>` : ""}</span>
+          <span class="card__desc">${esc(p.descricao || "")}</span>
+          <span class="card__foot">
+            <span class="card__price">${from ? "<small>a partir de</small>" : ""}${money(toCents(p.preco))}${p.precoAntigo ? ` <s>${money(toCents(p.precoAntigo))}</s>` : ""}</span>
+            <span class="card__add" aria-hidden="true">Adicionar</span>
+          </span>
         </span>
-        <span class="card__desc">${esc(p.descricao || "")}</span>
       </button>`;
   }
 
-  const catImage = (c) => c.imagem || (PRODUTOS.find((p) => p.categoria === c.id && p.imagem) || {}).imagem || PLACEHOLDER;
-
   function renderMenu() {
-    const all = { id: "", nome: "Todos", img: (CFG.destaques && CFG.destaques[0] && PROD_BY_ID[CFG.destaques[0].produto] || PRODUTOS[0] || {}).imagem };
-    $("#tabs").innerHTML = [all, ...CATEGORIAS.map((c) => ({ id: c.id, nome: c.nome, img: catImage(c) }))].map((c) => `
-      <button class="cat" type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === "" ? "true" : "false"}">
-        <span class="cat__img"><img src="${esc(c.img || PLACEHOLDER)}" alt="" width="64" height="64" loading="lazy"></span>
-        <span class="cat__name">${esc(c.nome)}</span>
-      </button>`).join("");
+    const all = { id: "", nome: "Todos" };
+    $("#tabs").innerHTML = [all, ...CATEGORIAS].map((c) => `
+      <button class="cat" type="button" data-cat="${esc(c.id)}" aria-pressed="${c.id === "" ? "true" : "false"}">${esc(c.nome)}<span>${c.id ? PRODUTOS.filter((p) => p.categoria === c.id).length : PRODUTOS.length}</span></button>`).join("");
 
     $("#sections").innerHTML = CATEGORIAS.map((c) => {
       const items = PRODUTOS.filter((p) => p.categoria === c.id);
@@ -335,9 +333,9 @@
 
   function heroStageHTML(d) {
     const p = PROD_BY_ID[d.produto];
-    const src = esc(p.imagem || PLACEHOLDER);
+    const src = esc(d.imagem || p.imagem || PLACEHOLDER);
     const [a, b] = Array.isArray(d.camadas) && d.camadas.length === 2 ? d.camadas : [null, null];
-    if (a == null) return `<div class="burger burger--drop"><img class="burger__full" src="${src}" alt=""></div>`;
+    if (a == null) return `<div class="burger burger--drop"><img class="burger__full" src="${src}" alt=""></div><span class="burger__shadow"></span>`;
     // Três faixas da mesma foto, com bordas suaves; ao final a foto inteira assume.
     return `
       <div class="burger" style="--a:${+a}%;--b:${+b}%">
@@ -345,7 +343,8 @@
         <img class="burger__layer burger__layer--mid" src="${src}" alt="">
         <img class="burger__layer burger__layer--base" src="${src}" alt="">
         <img class="burger__full" src="${src}" alt="">
-      </div>`;
+      </div>
+      <span class="burger__shadow"></span>`;
   }
 
   function showHero(i, user) {
@@ -384,7 +383,7 @@
     $("#heroWord").textContent = String(LOJA.palavraFundo || (LOJA.nome || "").split(" ")[0] || "").toUpperCase();
     $("#heroThumbs").innerHTML = HERO.map((d, k) => {
       const p = PROD_BY_ID[d.produto];
-      return `<button type="button" role="tab" data-hero="${k}" aria-label="${esc(p.nome)}"><img src="${esc(p.imagem || PLACEHOLDER)}" alt="" width="72" height="72"></button>`;
+      return `<button type="button" role="tab" data-hero="${k}" aria-label="${esc(p.nome)}"><img src="${esc(d.imagem || p.imagem || PLACEHOLDER)}" alt="" width="72" height="72"></button>`;
     }).join("");
     $("#heroDots").innerHTML = HERO.map(() => "<span></span>").join("");
     $$("#heroThumbs img").forEach(imgFallback);
