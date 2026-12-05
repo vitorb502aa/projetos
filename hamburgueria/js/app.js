@@ -44,7 +44,7 @@
   const PLACEHOLDER =
     "data:image/svg+xml;charset=utf-8," +
     encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2f"/><stop offset="1" stop-color="#17171a"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><text x="200" y="170" font-size="80" text-anchor="middle">🍔</text></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f4f1"/><stop offset="1" stop-color="#e4e0db"/></linearGradient></defs><rect width="400" height="300" fill="url(#g)"/><text x="200" y="170" font-size="80" text-anchor="middle">🍔</text></svg>'
     );
   function imgFallback(img) {
     img.addEventListener("error", () => { if (img.src !== PLACEHOLDER) img.src = PLACEHOLDER; }, { once: true });
