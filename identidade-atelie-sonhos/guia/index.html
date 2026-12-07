@@ -1,0 +1,194 @@
+<title>Ateliê Sonhos da Marina</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,100&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, tender: a craft brand guide for a crochet atelier
+   IDEA the brand book a small atelier would keep beside its hoops: the profile as it will look, then the parts
+   PICTURE a phone showing the finished Instagram profile (avatar, bio, highlights, 3x3 grid) beside the logo
+   COLOUR creme ground, terracota leads, cacau ink, salvia and mel support, argila soft
+   TYPE Fraunces soft (display) + Poppins (text)
+   LAYOUT laptop: logo + intro left, phone right; phone: title, phone, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#FBF4EC,#231a1b);--ink:light-dark(#3B2A2C,#f6ece3);--soft:light-dark(#6b585a,#cdbdb6);--card:light-dark(#ffffff,#2f2425);--line:light-dark(#ead9cc,#45383a);--terra:#B85C3E;--salvia:#8DA383;--mel:#E3A857;--argila:#EBC6B6;--cacau:#3B2A2C;--creme:#FBF4EC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,serif;font-variation-settings:'SOFT' 100;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:10px}
+h3{font-size:21px}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--soft);max-width:56ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,72px);align-items:center}
+.logo{width:min(100%,520px);display:block;margin-bottom:28px}
+.logo.claro{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo.esc{display:none}:root:not([data-theme=light]) .logo.claro{display:block}}
+:root[data-theme=dark] .logo.esc{display:none}:root[data-theme=dark] .logo.claro{display:block}
+.pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.pilares div{border-top:3px solid var(--terra);padding-top:10px;font-size:15px;color:var(--soft)}
+.pilares b{display:block;color:var(--ink);font-size:16px}
+.phone{background:#fff;color:#262626;border-radius:44px;padding:16px 14px 18px;box-shadow:0 0 0 10px #2b2022,0 18px 40px #3b2a2c33;font-family:system-ui,-apple-system,sans-serif;font-size:13px;line-height:1.4;max-width:400px;width:100%;justify-self:center}
+.top{display:flex;justify-content:space-between;font-weight:600;font-size:15px;padding:4px 8px 10px}
+.prof{display:flex;align-items:center;gap:18px;padding:0 6px}
+.prof img{width:84px;height:84px;border-radius:50%;flex:none}
+.nums{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:12px}
+.nums b{display:block;font-size:15px}
+.bio{padding:10px 6px 4px}
+.bio b{font-size:13.5px}
+.bio a{color:#00376b;font-weight:600;text-decoration:none}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 6px}
+.btns span{background:#efefef;border-radius:8px;text-align:center;padding:6px;font-weight:600}
+.hl{display:flex;gap:12px;overflow-x:auto;padding:8px 6px 12px;scrollbar-width:none}
+.hl figure{margin:0;text-align:center;font-size:11px;flex:none;width:58px}
+.hl img{width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #dbdbdb}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:0 -14px}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.sect{border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cor{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.cor i{display:block;height:92px}
+.cor div{padding:10px 14px 12px;font-size:14px;color:var(--soft)}
+.cor b{display:block;color:var(--ink);font-size:15px}
+.cor code{font:500 13px ui-monospace,monospace;color:var(--ink)}
+.tipo{display:grid;gap:14px}
+.tipo div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.tipo .f{font-family:Fraunces,serif;font-variation-settings:'SOFT' 100;font-weight:600;font-size:40px;line-height:1.05}
+.tipo .p{font-size:20px;font-weight:500}
+.tipo small{display:block;color:var(--soft);font-size:14px;margin-top:6px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.post{margin:0}
+.post img{width:100%;display:block;border-radius:14px;border:1px solid var(--line)}
+.post figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.post figcaption b{color:var(--ink);display:block;font-size:15px}
+.dest{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:18px}
+.dest figure{margin:0;text-align:center;font-size:14px}
+.dest img{width:100%;max-width:120px;border-radius:50%;display:block;margin:0 auto 8px}
+.bioc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;font-size:16px;line-height:1.7;white-space:pre-line}
+.copy{margin-top:12px;font:600 15px Poppins,sans-serif;background:var(--terra);color:#fff;border:0;border-radius:99px;padding:11px 22px;cursor:pointer;min-height:44px}
+.copy:focus-visible{outline:3px solid var(--mel);outline-offset:2px}
+.regras{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.regras li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:15px;color:var(--soft)}
+.regras b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.nao{background:light-dark(#f6e3da,#3a2a26)!important}
+.nota{font-size:14px;color:var(--soft);margin-top:14px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.dest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.cores,.regras,.pilares{grid-template-columns:minmax(0,1fr)}.cores{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section class="band"><div class="wrap hero">
+  <div>
+    <img class="logo esc" src="logo.png" alt="Logo Ateliê Sonhos da Marina">
+    <img class="logo claro" src="logo-claro.png" alt="">
+    <h1>Identidade visual para o Instagram</h1>
+    <p class="lead">Um bastidor com lua e estrela, nas cores das suas próprias peças: terracota, mel, creme e sálvia. Tudo pensado para a pessoa que chega pelo anúncio reconhecer um ateliê de verdade em poucos segundos.</p>
+    <div class="pilares">
+      <div><b>Peça real</b>fotos das suas peças, nunca imagem genérica</div>
+      <div><b>Rosto real</b>a Marina aparece, fala e mostra as mãos</div>
+      <div><b>Prova real</b>só prints de alunas, com autorização</div>
+    </div>
+  </div>
+  <div class="phone" aria-label="Prévia do perfil no Instagram">
+    <div class="top"><span>ateliesonhosdamarina</span><span>&#8801;</span></div>
+    <div class="prof"><img src="perfil.png" alt=""><div class="nums"><div><b>9</b>posts</div><div><b>&middot;</b>seguidores</div><div><b>&middot;</b>seguindo</div></div></div>
+    <div class="bio"><b>Ateliê Sonhos da Marina</b><br>Porta-maternidade em crochê feito à mão<br>Receitas em vídeo para você fazer os seus<br>Encomendas e curso no link abaixo<br><a href="https://lucrocerto.site/">lucrocerto.site</a></div>
+    <div class="btns"><span>Seguir</span><span>Mensagem</span></div>
+    <div class="hl">
+      <figure><img src="destaque-comece.png" alt="">Comece aqui</figure>
+      <figure><img src="destaque-receitas.png" alt="">Receitas</figure>
+      <figure><img src="destaque-alunas.png" alt="">Alunas</figure>
+      <figure><img src="destaque-bastidores.png" alt="">Bastidores</figure>
+      <figure><img src="destaque-duvidas.png" alt="">Dúvidas</figure>
+      <figure><img src="destaque-quero.png" alt="">Quero o meu</figure>
+    </div>
+    <div class="grid">
+      <img src="post-apresentacao.png" alt=""><img src="safari.jpg" alt=""><img src="post-dica-capa.png" alt="">
+      <img src="coala.jpg" alt=""><img src="post-peca.png" alt=""><img src="post-depoimento.png" alt="">
+      <img src="post-dica-slide.png" alt=""><img src="boneca.jpg" alt=""><img src="baloes.jpg" alt="">
+    </div>
+  </div>
+</div></section>
+
+<section class="band sect"><div class="wrap two">
+  <div><h2>Cores das suas peças</h2><p class="lead">Tiradas da foto da coleção. A terracota lidera e aparece em todo post; o cacau é a cor do texto, escura o bastante para ler bem no celular.</p></div>
+  <div class="cores">
+    <div class="cor"><i style="background:#B85C3E"></i><div><b>Terracota</b><code>#B85C3E</code><br>cor principal, fundos e títulos</div></div>
+    <div class="cor"><i style="background:#3B2A2C"></i><div><b>Cacau</b><code>#3B2A2C</code><br>texto</div></div>
+    <div class="cor"><i style="background:#FBF4EC;box-shadow:inset 0 -1px #ead9cc"></i><div><b>Creme</b><code>#FBF4EC</code><br>fundo claro</div></div>
+    <div class="cor"><i style="background:#8DA383"></i><div><b>Sálvia</b><code>#8DA383</code><br>apoio e destaques</div></div>
+    <div class="cor"><i style="background:#E3A857"></i><div><b>Mel</b><code>#E3A857</code><br>só na lua e em detalhes</div></div>
+    <div class="cor"><i style="background:#EBC6B6"></i><div><b>Argila</b><code>#EBC6B6</code><br>fundo suave dos depoimentos</div></div>
+  </div>
+</div></section>
+
+<section class="band sect"><div class="wrap two">
+  <div><h2>Duas fontes, sempre as mesmas</h2><p class="lead">A Fraunces, macia e arredondada, dá o tom artesanal aos títulos. A Poppins é a mesma da sua página de vendas, então quem clica no link sente que continua no mesmo lugar.</p><p class="nota">As duas são gratuitas no Google Fonts e existem no Canva.</p></div>
+  <div class="tipo">
+    <div><span class="f">Fraunces para títulos</span><small>Peso semibold. No máximo duas linhas por post.</small></div>
+    <div><span class="p">Poppins para textos e legendas</span><small>Regular no texto, medium nas etiquetas pequenas.</small></div>
+  </div>
+</div></section>
+
+<section class="band sect"><div class="wrap">
+  <h2>Foto de perfil e destaques</h2>
+  <p class="lead">O símbolo fica bem no círculo pequeno do perfil. Os destaques alternam terracota e sálvia e seguem a ordem que o lead precisa: entender, ver, confiar, comprar.</p>
+  <div class="dest">
+    <figure><img src="perfil.png" alt="">Perfil</figure>
+    <figure><img src="destaque-comece.png" alt="">Comece aqui</figure>
+    <figure><img src="destaque-receitas.png" alt="">Receitas</figure>
+    <figure><img src="destaque-alunas.png" alt="">Alunas</figure>
+    <figure><img src="destaque-bastidores.png" alt="">Bastidores</figure>
+    <figure><img src="destaque-quero.png" alt="">Quero o meu</figure>
+  </div>
+  <p class="nota">Também tem a capa "Dúvidas" no pacote. Se a Marina quiser aparecer no perfil, uma foto dela sorrindo com uma peça na mão passa ainda mais confiança que o símbolo.</p>
+</div></section>
+
+<section class="band sect"><div class="wrap">
+  <h2>Modelos de post</h2>
+  <p class="lead">Cinco formatos que se repetem e um story. O feed mistura fotos reais das peças com esses modelos, para não ficar só propaganda.</p>
+  <div class="posts">
+    <figure class="post"><img src="post-apresentacao.png" alt=""><figcaption><b>Apresentação</b>Post fixado no topo. Troque o círculo pela foto da Marina.</figcaption></figure>
+    <figure class="post"><img src="post-peca.png" alt=""><figcaption><b>Peça pronta</b>Foto real grande e o nome da peça.</figcaption></figure>
+    <figure class="post"><img src="post-dica-capa.png" alt=""><figcaption><b>Carrossel de dica: capa</b>Ensinar algo útil mostra que ela sabe o que faz.</figcaption></figure>
+    <figure class="post"><img src="post-dica-slide.png" alt=""><figcaption><b>Carrossel de dica: slide</b>Um passo por slide, número grande.</figcaption></figure>
+    <figure class="post"><img src="post-depoimento.png" alt=""><figcaption><b>Depoimento</b>Moldura para o print real de uma aluna.</figcaption></figure>
+    <figure class="post"><img src="story-novidade.png" alt=""><figcaption><b>Story de novidade</b>Peça nova e o adesivo de link na faixa clara.</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band sect"><div class="wrap two">
+  <div><h2>Bio pronta</h2><p class="lead">Diz em quatro linhas o que é, para quem é e onde clicar. Sem números que ainda não dá para provar.</p>
+    <div class="bioc" id="bio">Ateliê Sonhos da Marina
+Porta-maternidade em crochê feito à mão
+Receitas em vídeo para você fazer os seus
+Encomendas e curso no link abaixo</div>
+    <button class="copy" id="copiar" type="button">Copiar bio</button>
+    <p class="nota">O @ ateliesonhosdamarina dos modelos é uma sugestão; se o seu for outro, me diga que eu atualizo as artes.</p>
+  </div>
+  <div><h2>O que passa confiança</h2>
+    <ul class="regras">
+      <li><b>Rosto e mãos</b>Reels curtos da Marina fazendo os pontos valem mais que qualquer arte.</li>
+      <li><b>Sempre as mesmas cores</b>Quem vê três posts seguidos reconhece o ateliê sem ler o nome.</li>
+      <li><b>Prints de verdade</b>Depoimentos com nome e conversa real, com autorização da aluna.</li>
+      <li><b>Responder rápido</b>Direct e comentários respondidos no mesmo dia mostram que tem alguém ali.</li>
+      <li><b>Garantia visível</b>Os 7 dias de garantia aparecem no destaque "Quero o meu" e na página.</li>
+      <li class="nao"><b>Evite</b>Fotos de banco, números inventados de alunas e promessas de renda.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band sect"><div class="wrap">Todos os arquivos (PNG em tamanho do Instagram e logo em SVG) foram enviados junto com esta página. As fotos das peças são as da sua página de vendas.</div></footer>
+
+<script>
+{
+  const b = document.getElementById('copiar');
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(document.getElementById('bio').textContent); b.textContent = 'Bio copiada'; }
+    catch (e) { b.textContent = 'Selecione o texto e copie'; }
+    setTimeout(() => { b.textContent = 'Copiar bio'; }, 2200);
+  });
+}
+</script>
