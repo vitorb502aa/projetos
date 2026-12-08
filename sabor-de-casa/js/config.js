@@ -74,15 +74,15 @@ window.SITE_CONFIG = {
       itens: ["Mini enrolado de salsicha", "Mini esfiha", "Hambúrguer (recheio de hambúrguer e tomate)", "Mini pastel assado", "Joelho"] },
     { id: "tortas", nome: "Tortas", destaque: "Caseiras",
       descricao: "Tortas caseiras que reúnem a família em volta da mesa.",
-      imagem: "assets/img/torta-frango.webp", recorte: "assets/png/tortas.webp",
+      imagem: "assets/img/torta-frango.webp", recorte: "assets/png/torta.webp",
       itens: ["Torta de frango", "Torta salgada caseira"] },          // [EDITAR] tortas que vocês fazem
     { id: "pudins", nome: "Pudins", destaque: "Cremosos",
       descricao: "Cremosos, lisinhos e com aquela calda de caramelo brilhante.",
-      imagem: "assets/img/pudim.webp", recorte: "assets/png/pudim.webp",
+      imagem: "assets/img/pudim.webp", recorte: "assets/png/pudim-real.webp",
       itens: ["Pudim de leite condensado"] },                         // [EDITAR] pudins que vocês fazem
     { id: "paes", nome: "Pão caseiro",
       descricao: "Feito toda sexta-feira, somente por reserva.",
-      imagem: "assets/img/pao-forma.webp", recorte: "assets/png/pao-forma.webp",
+      imagem: "assets/img/pao-forma.webp", recorte: "assets/png/pao-caseiro.webp",
       itens: ["Pão caseiro tradicional"],
       botao: "Reservar pão da sexta", link: "#pao-da-sexta" },
   ],
