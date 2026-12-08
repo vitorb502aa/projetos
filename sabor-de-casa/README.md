@@ -34,7 +34,7 @@ endereço `https://seu-site.netlify.app`. Troque o mesmo endereço em `robots.tx
 
 ## Design
 
-Versão divertida (2026-12): topo marrom com borda “derretendo” no creme, tipografia arredondada Bagel Fat One + Outfit. Paleta oficial: #543322 (marrom), #C58B32 (caramelo), #FFF5E5 (creme), #181818 (quase preto) e #FFFFFF — definida no topo de css/styles.css. Os produtos aparecem como **fotos recortadas, sem fundo** (`assets/png/*.webp`, com transparência), flutuando sobre a página. “Nossas opções” é um carrossel com abas, setas e arraste no celular (moldura vermelha inclinada), seguido de fitas com os nomes dos itens, Pão da Sexta em caramelo com contagem regressiva real, grade de eventos com cards bege, barra fixa “Faça sua encomenda” no celular e botão flutuante no desktop.
+Versão clara (2026-12): fundo creme e branco separado por ondas, títulos que misturam letra cursiva (Allura) com letra forte (Plus Jakarta Sans), selos redondos com traço desenhado e cards coloridos (marrom e caramelo) com a foto recortada do produto saindo pelo topo. Menu em gaveta lateral, “Nossas opções” em trilho de cards com setas (arraste no celular). Paleta oficial: #543322 (marrom), #C58B32 (caramelo), #FFF5E5 (creme), #181818 e #FFFFFF — definida no topo de css/styles.css.
 
 **Trocar as fotos recortadas:** cada categoria em `js/config.js` tem o campo `recorte`. Use uma foto real do produto com fundo removido (PNG ou WebP transparente — ex.: remove.bg, Canva “Removedor de fundo” ou o app de Fotos do celular) e salve em `assets/png/`. As fotos recortadas atuais derivam das fotos ilustrativas listadas em `creditos.html`.
 

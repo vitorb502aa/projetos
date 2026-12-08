@@ -124,105 +124,61 @@
   }
 
   /* ========================================================= NOSSAS OPÇÕES
-     Carrossel: abas por categoria, foto recortada (sem fundo) sobre a moldura
-     vermelha inclinada, setas e arraste no celular. */
-  var prodIndex = 0, prodSeen = {}, prodVisible = false;
+     Cards coloridos com a foto recortada saindo pelo topo, em um trilho que
+     rola de lado (setas no desktop, arraste no celular). */
+  function splitName(c) {
+    var w = c.nome.split(" ");
+    if (w.length > 1) return { script: w.slice(0, -1).join(" "), bold: w[w.length - 1] };
+    return { script: c.destaque || "", bold: c.nome };
+  }
   function renderOptions() {
-    var cats = C.categorias;
     var root = $("[data-options]");
-    var tabs = cats.map(function (c, i) {
-      return '<button type="button" class="prod-tab" role="tab" id="pt-' + i + '" aria-controls="pp-' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(c.nome) + "</button>";
-    }).join("");
-    var imgs = cats.map(function (c, i) {
-      return '<img class="prod-img cut' + (i === 0 ? " is-active" : "") + '" src="' + esc(c.recorte || c.imagem) + '" alt="' + esc(c.nome) + '"' + (i ? ' loading="lazy"' : "") + ' draggable="false">';
-    }).join("");
-    var infos = cats.map(function (c, i) {
-      var itens = (c.itens || []).map(function (it) { return "<li>" + icon("i-wheat") + esc(it) + "</li>"; }).join("");
+    var cards = C.categorias.map(function (c, i) {
+      var n = splitName(c);
+      var qtd = (c.itens || []).length;
+      var itens = (c.itens || []).map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("");
       var btn = c.link
-        ? '<a class="btn btn-red btn-lg" href="' + esc(c.link) + '">' + icon("i-calendar") + esc(c.botao || "Reservar") + "</a>"
-        : '<a class="btn btn-red btn-lg" href="#" data-order-cat="' + esc(c.nome) + '">' + icon("i-whatsapp") + esc(c.botao || "Faça sua encomenda") + "</a>";
+        ? '<a class="btn btn-card" href="' + esc(c.link) + '">' + icon("i-calendar") + esc(c.botao || "Reservar") + "</a>"
+        : '<a class="btn btn-card" href="#" data-order-cat="' + esc(c.nome) + '">' + icon("i-whatsapp") + esc(c.botao || "Faça sua encomenda") + "</a>";
       return (
-        '<div class="prod-info' + (i === 0 ? " is-active" : "") + '" role="tabpanel" id="pp-' + i + '" aria-labelledby="pt-' + i + '" data-cat="' + esc(c.id) + '">' +
-          '<p class="prod-count">' + pad(i + 1) + " / " + pad(cats.length) + "</p>" +
-          "<h3>" + esc(c.nome) + "</h3><p>" + esc(c.descricao) + "</p>" +
-          '<ul class="prod-items" aria-label="Opções de ' + esc(c.nome) + '">' + itens + "</ul>" + btn +
-        "</div>"
+        '<article class="pcard tone-' + (i % 2 ? "caramel" : "brown") + '" data-cat="' + esc(c.id) + '">' +
+          '<img class="cut pcard-img" src="' + esc(c.recorte || c.imagem) + '" alt="' + esc(c.nome) + '" loading="lazy" draggable="false">' +
+          '<div class="ring-badge pcard-badge" aria-hidden="true"><svg class="ring"><use href="#ring"/></svg><span><small>' + (qtd === 1 ? "opção" : "opções") + "</small><b>" + qtd + "</b></span></div>" +
+          '<h3><span class="script">' + esc(n.script) + "</span>" + esc(n.bold) + "</h3>" +
+          "<p>" + esc(c.descricao) + "</p>" +
+          '<ul class="pcard-items" aria-label="Opções de ' + esc(c.nome) + '">' + itens + "</ul>" +
+          btn +
+        "</article>"
       );
     }).join("");
     root.innerHTML =
-      '<div class="prod-tabs" role="tablist" aria-label="Categorias">' + tabs + "</div>" +
-      '<div class="prod-body">' +
-        '<div class="prod-stage" data-prod-stage><div class="prod-frame" aria-hidden="true"></div>' + imgs +
-          '<button type="button" class="prod-nav prod-prev" data-prod-step="-1" aria-label="Opção anterior">' + icon("i-left") + "</button>" +
-          '<button type="button" class="prod-nav prod-next" data-prod-step="1" aria-label="Próxima opção">' + icon("i-right") + "</button>" +
-        "</div>" +
-        '<div><div class="prod-infos">' + infos + "</div>" +
-          '<ul class="prod-badges">' +
-            '<li><span class="badge-ico">' + icon("i-hand") + "</span>Feito à mão</li>" +
-            '<li><span class="badge-ico">' + icon("i-heart") + "</span>Receita de família</li>" +
-            '<li><span class="badge-ico">' + icon("i-calendar") + "</span>Sob encomenda</li>" +
-          "</ul></div>" +
-      "</div>";
+      '<button type="button" class="car-nav car-prev" data-car="-1" aria-label="Opções anteriores">' + icon("i-left") + "</button>" +
+      '<div class="cards" data-cards tabindex="-1">' + cards + "</div>" +
+      '<button type="button" class="car-nav car-next" data-car="1" aria-label="Próximas opções">' + icon("i-right") + "</button>";
 
     $$("[data-order-cat]", root).forEach(function (a) {
       var nome = a.getAttribute("data-order-cat");
       bindWa(a, MSG.categoria(nome), "encomenda_" + nome);
     });
-    setProd(0, false);
 
+    var track = $("[data-cards]", root);
+    var prev = $(".car-prev", root), next = $(".car-next", root);
+    var sync = function () {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+      root.classList.toggle("no-scroll", max <= 0);
+    };
     root.addEventListener("click", function (e) {
-      var t = e.target.closest(".prod-tab");
-      if (t) { setProd(+t.id.slice(3), false); return; }
-      var s = e.target.closest("[data-prod-step]");
-      if (s) setProd(prodIndex + +s.getAttribute("data-prod-step"), false);
+      var b = e.target.closest("[data-car]");
+      if (!b) return;
+      var card = track.querySelector(".pcard");
+      var step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      track.scrollBy({ left: step * +b.getAttribute("data-car"), behavior: reduceMotion ? "auto" : "smooth" });
     });
-    $(".prod-tabs", root).addEventListener("keydown", function (e) {
-      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!d) return;
-      e.preventDefault();
-      setProd(prodIndex + d, true);
-    });
-    // arraste horizontal na foto (o rolar vertical continua livre: touch-action: pan-y)
-    var stage = $("[data-prod-stage]", root), x0 = null, y0 = null;
-    stage.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    stage.addEventListener("touchend", function (e) {
-      if (x0 === null) return;
-      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) setProd(prodIndex + (dx < 0 ? 1 : -1), false);
-      x0 = null;
-    });
-  }
-  function setProd(i, focusTab) {
-    var n = C.categorias.length;
-    prodIndex = (i + n) % n;
-    $$(".prod-tab").forEach(function (t, k) {
-      var on = k === prodIndex;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      if (on && focusTab) t.focus();
-      if (on && t.parentElement.scrollWidth > t.parentElement.clientWidth) {
-        t.parentElement.scrollTo({ left: t.offsetLeft - 24, behavior: reduceMotion ? "auto" : "smooth" });
-      }
-    });
-    $$(".prod-img").forEach(function (img, k) {
-      img.classList.toggle("is-active", k === prodIndex);
-      img.style.setProperty("--o", k < prodIndex ? -1 : 1);
-    });
-    $$(".prod-info").forEach(function (p, k) {
-      var on = k === prodIndex;
-      p.classList.toggle("is-active", on);
-      if (on) p.removeAttribute("aria-hidden"); else p.setAttribute("aria-hidden", "true");
-      $$("a", p).forEach(function (a) { a.tabIndex = on ? 0 : -1; });
-    });
-    viewProd();
-  }
-  // ViewContent: cada categoria exibida no carrossel enquanto ele está na tela (uma vez por visita)
-  function viewProd() {
-    if (!prodVisible) return;
-    var c = C.categorias[prodIndex];
-    if (prodSeen[c.id]) return;
-    prodSeen[c.id] = true;
-    track("ViewContent", { content_category: c.id, content_type: "product_group" });
+    track.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
   }
 
   /** Faixa decorativa com os itens reais da configuração (duplicada para o loop). */
@@ -407,7 +363,6 @@
   }
 
   /* ========================================================== CABEÇALHO */
-  var DESKTOP_NAV = 1040;
   function bindHeader() {
     var header = $(".site-header");
     var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
@@ -419,13 +374,17 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
       document.body.classList.toggle("menu-open", open);
+      $("#menu-principal").setAttribute("aria-hidden", String(!open));
+      if (open) setTimeout(function () { $("#menu-principal a").focus({ preventScroll: true }); }, 60);
     };
+    $("#menu-principal").setAttribute("aria-hidden", "true");
     toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
     $("#menu-principal").addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); toggle.focus(); }
+      if (!document.body.classList.contains("menu-open")) return;
+      if (e.key === "Escape") { setMenu(false); toggle.focus(); }
     });
-    window.addEventListener("resize", function () { if (window.innerWidth >= DESKTOP_NAV) setMenu(false); });
+    $("[data-nav-scrim]").addEventListener("click", function () { setMenu(false); });
 
     // link ativo conforme a seção visível
     var links = $$(".main-nav li a[href^='#']");
@@ -484,13 +443,17 @@
     });
   }
 
+  // ViewContent: cada grupo de produtos visto (uma vez por visita)
   function observeViews() {
-    var stage = $("[data-prod-stage]");
-    if (!("IntersectionObserver" in window)) { prodVisible = true; viewProd(); return; }
-    new IntersectionObserver(function (entries) {
-      prodVisible = entries[0].isIntersecting;
-      viewProd();
-    }, { threshold: 0.6 }).observe(stage);
+    if (!("IntersectionObserver" in window)) return;
+    var viewIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        viewIO.unobserve(en.target);
+        track("ViewContent", { content_category: en.target.getAttribute("data-cat"), content_type: "product_group" });
+      });
+    }, { threshold: 0.6 });
+    $$("[data-cat]").forEach(function (el) { viewIO.observe(el); });
   }
 
   /* ================================================================ INÍCIO */

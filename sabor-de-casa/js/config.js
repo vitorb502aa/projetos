@@ -59,7 +59,8 @@ window.SITE_CONFIG = {
      nome      → título do card (também vai na mensagem do WhatsApp)
      itens     → nomes exibidos no card
      botao     → texto do botão (opcional)
-     recorte   → foto do produto SEM FUNDO (PNG/WebP transparente) usada no carrossel
+     recorte   → foto do produto SEM FUNDO (PNG/WebP transparente) usada no card
+     destaque  → palavra em letra cursiva acima do nome (só para nomes de uma palavra)
   -------------------------------------------------------------------------- */
   categorias: [
     { id: "fritos", nome: "Salgados fritos",
@@ -70,11 +71,11 @@ window.SITE_CONFIG = {
       descricao: "Massas leves e douradas, recheios generosos e sabor de forno caseiro.",
       imagem: "assets/img/pastel-assado.webp", recorte: "assets/png/salgados-assados.webp",
       itens: ["Mini enrolado de salsicha", "Mini esfiha", "Hambúrguer (recheio de hambúrguer e tomate)", "Mini pastel assado", "Joelho"] },
-    { id: "tortas", nome: "Tortas",
+    { id: "tortas", nome: "Tortas", destaque: "Caseiras",
       descricao: "Tortas caseiras que reúnem a família em volta da mesa.",
       imagem: "assets/img/torta-frango.webp", recorte: "assets/png/tortas.webp",
       itens: ["Torta de frango", "Torta salgada caseira"] },          // [EDITAR] tortas que vocês fazem
-    { id: "pudins", nome: "Pudins",
+    { id: "pudins", nome: "Pudins", destaque: "Cremosos",
       descricao: "Cremosos, lisinhos e com aquela calda de caramelo brilhante.",
       imagem: "assets/img/pudim.webp", recorte: "assets/png/pudim.webp",
       itens: ["Pudim de leite condensado"] },                         // [EDITAR] pudins que vocês fazem
