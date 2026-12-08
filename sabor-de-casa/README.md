@@ -1,9 +1,9 @@
 # Almeida's — site de encomendas
 
 Site estático (HTML + CSS + JavaScript puro), mobile-first, pronto para o Netlify.
-Apresenta as opções (salgados fritos e assados, tortas, pudins e pão da quinta)
+Apresenta as opções (salgados fritos e assados, tortas, pudins e pão da sexta)
 e leva o cliente ao WhatsApp com uma mensagem pronta pelos botões
-“Faça sua encomenda”. O Pão da Quinta tem reserva com data automática.
+“Faça sua encomenda”. O Pão da Sexta tem reserva com data automática.
 
 ## Como editar o conteúdo
 
@@ -15,7 +15,7 @@ e leva o cliente ao WhatsApp com uma mensagem pronta pelos botões
 | Número do WhatsApp (só números: `55` + DDD + número) | `contato.whatsapp` |
 | Instagram (sem @) e horário de atendimento | `contato` |
 | Antecedência, formas de pagamento, retirada/entrega (usados no FAQ) | `encomendas` |
-| Prazo de reserva e fotos do Pão da Quinta | `paoDaQuinta` |
+| Prazo de reserva e fotos do Pão da Sexta | `paoDaSexta` |
 | Grupos de produtos, itens de cada grupo e fotos | `categorias` |
 | Galeria e fotos da seção do Instagram | `galeria`, `instagramFotos` |
 | Depoimentos reais (a seção fica oculta enquanto a lista estiver vazia) | `depoimentos` |
@@ -34,7 +34,7 @@ endereço `https://seu-site.netlify.app`. Troque o mesmo endereço em `robots.tx
 
 ## Design
 
-Versão editorial (2026-12): tipografia Fraunces + Manrope, seções numeradas, opções apresentadas como um cardápio em linhas, Pão da Quinta em fundo escuro com contagem regressiva real até a próxima quinta, barra fixa “Faça sua encomenda” no celular e botão flutuante no desktop.
+Versão editorial (2026-12): tipografia Bricolage Grotesque + DM Sans, paleta off-white, preto, vermelho-tomate e mostarda, seções numeradas, opções apresentadas como um cardápio em linhas, Pão da Sexta em fundo escuro com contagem regressiva real até a próxima sexta, barra fixa “Faça sua encomenda” no celular e botão flutuante no desktop.
 
 Movimento e detalhes seguem as skills de Emil Kowalski guardadas em `.claude/skills/` (ver `.claude/skills/pagina-de-vendas/SKILL.md`): só `transform`/`opacity`/`clip-path`, curvas fortes, hover só em mouse, `prefers-reduced-motion` respeitado.
 

@@ -43,10 +43,10 @@ window.SITE_CONFIG = {
     entrega: { ativo: true, rotulo: "Entrega", detalhe: "Região e taxa confirmadas pelo WhatsApp" }, // [EDITAR]
   },
 
-  /* ------------------------------------------------------------ PÃO DA QUINTA */
-  paoDaQuinta: {
+  /* ------------------------------------------------------------ PÃO DA SEXTA */
+  paoDaSexta: {
     nome: "pão caseiro",        // como o pão aparece na mensagem de reserva
-    diaDaSemana: 4,             // 0=domingo … 4=quinta
+    diaDaSemana: 5,             // 0=domingo … 5=sexta
     // [EDITAR] Ex.: "Reservas até quarta-feira às 18h". Vazio = orientar a consultar.
     prazoReserva: "",
     imagens: ["assets/img/pao-forma.webp", "assets/img/pao-caseiro.webp", "assets/img/massa-maos.webp"],
@@ -78,10 +78,10 @@ window.SITE_CONFIG = {
       imagem: "assets/img/pudim.webp",
       itens: ["Pudim de leite condensado"] },                         // [EDITAR] pudins que vocês fazem
     { id: "paes", nome: "Pão caseiro",
-      descricao: "Feito toda quinta-feira, somente por reserva.",
+      descricao: "Feito toda sexta-feira, somente por reserva.",
       imagem: "assets/img/pao-forma.webp",
       itens: ["Pão caseiro tradicional"],
-      botao: "Reservar pão da quinta", link: "#pao-da-quinta" },
+      botao: "Reservar pão da sexta", link: "#pao-da-sexta" },
   ],
 
   /* ----------------------------------------------------------------- GALERIA */
@@ -90,7 +90,7 @@ window.SITE_CONFIG = {
     { imagem: "assets/img/pudim-fatia.webp",      legenda: "Pudim de leite condensado", tag: "Pudins" },
     { imagem: "assets/img/massa-maos.webp",       legenda: "Bastidores: massa sovada à mão", tag: "Bastidores" },
     { imagem: "assets/img/torta-frango.webp",     legenda: "Tortas caseiras", tag: "Tortas" },
-    { imagem: "assets/img/pao-fatiado.webp",      legenda: "Pão da quinta", tag: "Pães" },
+    { imagem: "assets/img/pao-fatiado.webp",      legenda: "Pão da sexta", tag: "Pães" },
     { imagem: "assets/img/esfiha-fechada.webp",   legenda: "Esfihas assadinhas", tag: "Salgados" },
     { imagem: "assets/img/pastel-assado.webp",    legenda: "Pastéis assados", tag: "Salgados" },
     { imagem: "assets/img/paezinhos.webp",        legenda: "Fornada saindo", tag: "Bastidores" },

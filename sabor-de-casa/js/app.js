@@ -1,5 +1,5 @@
 /* =============================================================================
-   APLICAÇÃO — opções, Pão da Quinta, links do WhatsApp, galeria e FAQ.
+   APLICAÇÃO — opções, Pão da Sexta, links do WhatsApp, galeria e FAQ.
    Todo o conteúdo vem de js/config.js.
    ============================================================================= */
 (function () {
@@ -26,9 +26,9 @@
   var longDate = function (d) { var s = d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); return s.charAt(0).toUpperCase() + s.slice(1); };
   var today = function () { var d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 
-  /** Próxima quinta-feira (sempre posterior a hoje, já que a reserva é antecipada). */
+  /** Próxima sexta-feira (sempre posterior a hoje, já que a reserva é antecipada). */
   function nextBakeDay() {
-    var dia = C.paoDaQuinta.diaDaSemana == null ? 4 : C.paoDaQuinta.diaDaSemana;
+    var dia = C.paoDaSexta.diaDaSemana == null ? 5 : C.paoDaSexta.diaDaSemana;
     var d = today();
     var diff = (dia - d.getDay() + 7) % 7;
     d.setDate(d.getDate() + (diff === 0 ? 7 : diff));
@@ -98,14 +98,14 @@
     $$("[data-wa-label]").forEach(function (el) { el.textContent = n ? formatPhone(n) : "Fale conosco pelo WhatsApp"; });
 
     var next = nextBakeDay();
-    $$("[data-next-thursday]").forEach(function (el) { el.textContent = longDate(next); });
-    $$("[data-next-thursday-short]").forEach(function (el) { el.textContent = "Quinta, " + ddmm(next); });
+    $$("[data-next-friday]").forEach(function (el) { el.textContent = longDate(next); });
+    $$("[data-next-friday-short]").forEach(function (el) { el.textContent = "Sexta, " + ddmm(next); });
     var dias = Math.round((next - today()) / 864e5);
     var plural = new Intl.PluralRules("pt-BR").select(dias) === "one";
     $$("[data-countdown]").forEach(function (el) {
       el.textContent = dias === 1 ? "É amanhã!" : "Faltam " + dias + (plural ? " dia" : " dias");
     });
-    if (C.paoDaQuinta.prazoReserva) $("[data-pao-prazo]").textContent = C.paoDaQuinta.prazoReserva;
+    if (C.paoDaSexta.prazoReserva) $("[data-pao-prazo]").textContent = C.paoDaSexta.prazoReserva;
 
     if (!n && /[?&]debug=1/.test(location.search)) console.warn("[config] Número de WhatsApp não configurado em js/config.js");
 
@@ -161,7 +161,7 @@
     t.innerHTML = group + group;
   }
 
-  /* ========================================================= PÃO DA QUINTA */
+  /* ========================================================= PÃO DA SEXTA */
   function bindPao() {
     var f = $("[data-pao-form]");
     var link = $("[data-pao-link]");
@@ -172,10 +172,10 @@
       var q = clampQty(qtyInput.value);
       var nome = f.nome.value.trim();
       return [
-        "Olá! Vim pelo site e gostaria de reservar pão da quinta. 🍞", "",
+        "Olá! Vim pelo site e gostaria de reservar pão da sexta. 🍞", "",
         nome ? "*Nome:* " + nome : "",
-        "*Reserva:* " + q + "x " + (C.paoDaQuinta.nome || "pão caseiro"),
-        "*Para:* quinta-feira, " + ddmm(nextBakeDay()), "",
+        "*Reserva:* " + q + "x " + (C.paoDaSexta.nome || "pão caseiro"),
+        "*Para:* sexta-feira, " + ddmm(nextBakeDay()), "",
         "Poderia confirmar a disponibilidade e o valor?",
       ].filter(function (l, i, arr) { return l !== "" || arr[i - 1] !== ""; }).join("\n");
     }
@@ -297,7 +297,7 @@
       ["Com quanto tempo de antecedência devo encomendar?", C.encomendas.antecedencia ? C.encomendas.antecedencia + ". Para festas e grandes quantidades, quanto antes melhor!" : "Depende do tamanho do pedido e da nossa agenda. " + consult],
       ["Vocês trabalham com festas e eventos?", "Sim! Preparamos encomendas para aniversários, confraternizações, reuniões familiares, eventos empresariais e cafés da tarde. Use o botão “Solicitar orçamento personalizado” e conte os detalhes do seu evento."],
       ["Quais são as formas de pagamento?", pag.length ? "Aceitamos: " + pag.join(", ") + ". O pagamento é combinado pelo WhatsApp — não há cobrança pelo site." : "O pagamento é combinado pelo WhatsApp no momento da confirmação do pedido. " + consult],
-      ["Como funcionam as reservas dos pães?", "Os pães caseiros são feitos somente às quintas-feiras. Na seção “Pão da Quinta”, informe seu nome, escolha a quantidade e toque em “Reservar meu pão”: a reserva vai direto para o nosso WhatsApp e confirmamos a disponibilidade." + (C.paoDaQuinta.prazoReserva ? " " + C.paoDaQuinta.prazoReserva + "." : "")],
+      ["Como funcionam as reservas dos pães?", "Os pães caseiros são feitos somente às sextas-feiras. Na seção “Pão da Sexta”, informe seu nome, escolha a quantidade e toque em “Reservar meu pão”: a reserva vai direto para o nosso WhatsApp e confirmamos a disponibilidade." + (C.paoDaSexta.prazoReserva ? " " + C.paoDaSexta.prazoReserva + "." : "")],
       ["Vocês realizam entregas?", C.encomendas.entrega && C.encomendas.entrega.ativo ? "Sim, consulte a disponibilidade para o seu endereço. " + (C.encomendas.entrega.detalhe ? C.encomendas.entrega.detalhe + "." : "") + (C.encomendas.retirada && C.encomendas.retirada.ativo ? " Também é possível retirar a encomenda." : "") : consult],
       ["É possível personalizar minha encomenda?", "Sim! Conte pelo WhatsApp o que você precisa — quantidades, restrições ou detalhes especiais — e combinamos juntos."],
     ];
@@ -359,7 +359,7 @@
           if (map[en.target.id]) map[en.target.id].setAttribute("aria-current", "true");
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
-      ["inicio", "cardapio", "pao-da-quinta", "eventos", "como-funciona", "sobre", "galeria", "instagram", "faq", "contato"].forEach(function (id) {
+      ["inicio", "cardapio", "pao-da-sexta", "eventos", "como-funciona", "sobre", "galeria", "instagram", "faq", "contato"].forEach(function (id) {
         var el = document.getElementById(id); if (el) io.observe(el);
       });
     }
