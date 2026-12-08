@@ -1,4 +1,4 @@
-# Sabor de Casa — site de encomendas
+# Almeida's — site de encomendas
 
 Site estático (HTML + CSS + JavaScript puro), mobile-first, pronto para o Netlify.
 Apresenta as opções (salgados fritos e assados, tortas, pudins e pão da quinta)

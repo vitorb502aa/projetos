@@ -13,13 +13,13 @@
 window.SITE_CONFIG = {
   /* --------------------------------------------------------------- NEGÓCIO */
   negocio: {
-    nome: "Sabor de Casa",                       // [EDITAR] nome do estabelecimento
-    slogan: "Cozinha artesanal em família",       // [EDITAR] frase curta abaixo do nome
+    nome: "Almeida's",                          // nome do estabelecimento
+    slogan: "Salgados fritos e assados",          // frase curta (aparece no menu e no rodapé)
     descricao:
       "Salgados, tortas, pudins e pães caseiros feitos sob encomenda, com receitas de família e muito carinho.",
     cidade: "Sua cidade – UF",                    // [EDITAR] cidade atendida
     regiaoAtendida: "",                           // [EDITAR] bairros/regiões atendidas (opcional)
-    logo: "",                                     // [EDITAR] caminho do logotipo (ex.: "assets/img/logo.png"). Vazio = logotipo desenhado.
+    logo: "assets/img/logo.png",                 // logotipo (versões: logo-header.png no topo, logo-claro.png no rodapé)
     urlDoSite: "https://seu-site.netlify.app",    // [EDITAR] endereço final do site (SEO)
   },
 

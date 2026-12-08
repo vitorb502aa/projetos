@@ -164,6 +164,9 @@ h1 em, h2 em { color: var(--terracota); font-weight: 400; }
 .header-bar { height: var(--header-h); display: flex; align-items: center; gap: 12px; }
 
 .brand { display: inline-flex; align-items: center; gap: 12px; margin-right: auto; position: relative; z-index: 2; }
+.brand-img { height: 50px; width: auto; }
+@media (min-width: 1040px) { .brand-img { height: 56px; } }
+.footer-logo { width: 200px; height: auto; }
 .brand-logo { width: 42px; height: 42px; flex-shrink: 0; }
 .brand-logo svg, .brand-logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .brand-text { display: grid; line-height: 1.1; white-space: nowrap; }
@@ -219,7 +222,7 @@ h1 em, h2 em { color: var(--terracota); font-weight: 400; }
 
 @media (max-width: 559px) {
   .brand-text small { display: none; }
-  .brand-logo { width: 38px; height: 38px; }
+  .brand-img { height: 44px; }
   .header-cta span { display: none; }
   .header-cta { padding: 0; width: 46px; min-height: 46px; }
 }
