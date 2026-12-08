@@ -6,8 +6,9 @@
    • Preço: use um número (ex.: 4.5) ou null. Com null o site mostra
      “Consulte o valor” — nenhum preço é inventado.
    • Imagens: coloque os arquivos em assets/img/ e informe o caminho.
-     As fotos atuais são ILUSTRATIVAS (bancos livres, ver CREDITOS.md) e devem
-     ser trocadas pelas fotos reais dos produtos assim que possível.
+     Galeria e Instagram já usam fotos reais (assets/img/real-*.webp). As demais
+     fotos ilustrativas (bancos livres, ver creditos.html) podem ser trocadas
+     pelas reais aos poucos.
    ============================================================================= */
 
 window.SITE_CONFIG = {
@@ -88,24 +89,25 @@ window.SITE_CONFIG = {
 
   /* ----------------------------------------------------------------- GALERIA */
   galeria: [
-    { imagem: "assets/img/pao-fatiado.webp",      legenda: "Pão da sexta", tag: "Pães" },
-    { imagem: "assets/png/salgados-assados.webp", legenda: "Mini esfihas e mini enroladinhos assados", tag: "Foto real" },
-    { imagem: "assets/png/risoles-fritos.webp",   legenda: "Mini risoles fritos", tag: "Foto real" },
-    { imagem: "assets/img/torta-frango.webp",     legenda: "Tortas caseiras", tag: "Tortas" },
-    { imagem: "assets/png/bandeja-assados.webp",  legenda: "Bandeja de salgados assados", tag: "Foto real" },
-    { imagem: "assets/img/pudim-fatia.webp",      legenda: "Pudim de leite condensado", tag: "Pudins" },
-    { imagem: "assets/img/massa-maos.webp",       legenda: "Bastidores: massa sovada à mão", tag: "Bastidores" },
-    { imagem: "assets/img/esfiha-fechada.webp",   legenda: "Esfihas assadinhas", tag: "Salgados" },
-    { imagem: "assets/img/paezinhos.webp",        legenda: "Fornada saindo", tag: "Bastidores" },
-    { imagem: "assets/img/pudim-individual.webp", legenda: "Pudim para ocasiões especiais", tag: "Encomendas" },
-    { imagem: "assets/img/paes-cesta.webp",       legenda: "Pães para a mesa da família", tag: "Pães" },
-    { imagem: "assets/img/joelho.webp",           legenda: "Salgados assados na caixa", tag: "Encomendas" },
+    // Todas as fotos da galeria são reais (da cozinha da Almeida's).
+    { imagem: "assets/img/real-fornada.webp",        legenda: "Fornada de assados saindo", tag: "Bastidores" },
+    { imagem: "assets/img/real-pudim.webp",          legenda: "Pudim de leite condensado", tag: "Pudins" },
+    { imagem: "assets/png/salgados-assados.webp",    legenda: "Mini esfihas e mini enroladinhos assados", tag: "Salgados" },
+    { imagem: "assets/img/real-paezinhos.webp",      legenda: "Pãezinhos dourados no forno", tag: "Pães" },
+    { imagem: "assets/img/real-rosca-coco.webp",     legenda: "Rosca doce com coco", tag: "Pães" },
+    { imagem: "assets/img/real-torta.webp",          legenda: "Torta caseira", tag: "Tortas" },
+    { imagem: "assets/img/real-caixa-salgados.webp", legenda: "Caixa de salgados assados sortidos", tag: "Encomendas" },
+    { imagem: "assets/png/risoles-fritos.webp",      legenda: "Mini risoles fritos", tag: "Salgados" },
+    { imagem: "assets/img/real-risoles.webp",        legenda: "Risoles fritinhos, prontos para a festa", tag: "Encomendas" },
+    { imagem: "assets/img/real-pao-caseiro.webp",    legenda: "Pão caseiro da sexta", tag: "Pães" },
+    { imagem: "assets/img/real-empanados.webp",      legenda: "Salgados empanados, embalados e prontos para fritar", tag: "Bastidores" },
+    { imagem: "assets/png/bandeja-assados.webp",     legenda: "Bandeja de salgados assados", tag: "Salgados" },
   ],
 
   /* -------------------------------------------------------------- INSTAGRAM */
   instagramFotos: [
-    "assets/img/enroladinho-assado.webp", "assets/img/pudim.webp", "assets/img/pao-rustico.webp",
-    "assets/img/esfiha-fechada.webp", "assets/img/massa-maos.webp", "assets/img/torta-frango.webp",
+    "assets/img/real-caixa-salgados.webp", "assets/img/real-pudim.webp", "assets/img/real-pao-caseiro.webp",
+    "assets/img/real-risoles.webp", "assets/img/real-rosca-coco.webp", "assets/img/real-torta.webp",
   ],
 
   /* ------------------------------------------------------------- DEPOIMENTOS
