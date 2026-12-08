@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   contato: {
     // [EDITAR] Somente números, com DDI 55 + DDD. Ex.: "5511999998888".
     // Enquanto estiver vazio, o WhatsApp abre para o visitante escolher o contato.
-    whatsapp: "",
+    whatsapp: "5566996978349",
     instagram: "",                                // [EDITAR] usuário sem @ (ex.: "sabordecasa")
     horarioAtendimento: "Consulte nossos horários pelo WhatsApp", // [EDITAR]
   },
