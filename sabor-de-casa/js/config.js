@@ -89,19 +89,16 @@ window.SITE_CONFIG = {
 
   /* ----------------------------------------------------------------- GALERIA */
   galeria: [
-    // Todas as fotos da galeria são reais (da cozinha da Almeida's).
+    // Somente fotos reais da cozinha da Almeida's (sem os recortes sem fundo).
     { imagem: "assets/img/real-fornada.webp",        legenda: "Fornada de assados saindo", tag: "Bastidores" },
     { imagem: "assets/img/real-pudim.webp",          legenda: "Pudim de leite condensado", tag: "Pudins" },
-    { imagem: "assets/png/salgados-assados.webp",    legenda: "Mini esfihas e mini enroladinhos assados", tag: "Salgados" },
-    { imagem: "assets/img/real-paezinhos.webp",      legenda: "Pãezinhos dourados no forno", tag: "Pães" },
     { imagem: "assets/img/real-rosca-coco.webp",     legenda: "Rosca doce com coco", tag: "Pães" },
+    { imagem: "assets/img/real-paezinhos.webp",      legenda: "Pãezinhos dourados no forno", tag: "Pães" },
     { imagem: "assets/img/real-torta.webp",          legenda: "Torta caseira", tag: "Tortas" },
     { imagem: "assets/img/real-caixa-salgados.webp", legenda: "Caixa de salgados assados sortidos", tag: "Encomendas" },
-    { imagem: "assets/png/risoles-fritos.webp",      legenda: "Mini risoles fritos", tag: "Salgados" },
     { imagem: "assets/img/real-risoles.webp",        legenda: "Risoles fritinhos, prontos para a festa", tag: "Encomendas" },
     { imagem: "assets/img/real-pao-caseiro.webp",    legenda: "Pão caseiro da sexta", tag: "Pães" },
     { imagem: "assets/img/real-empanados.webp",      legenda: "Salgados empanados, embalados e prontos para fritar", tag: "Bastidores" },
-    { imagem: "assets/png/bandeja-assados.webp",     legenda: "Bandeja de salgados assados", tag: "Salgados" },
   ],
 
   /* -------------------------------------------------------------- INSTAGRAM */

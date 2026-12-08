@@ -584,8 +584,9 @@ p { text-wrap: pretty; }
     padding: 0 var(--gutter);
   }
   .g-item { aspect-ratio: auto; height: 100%; }
-  .g-item:nth-child(6n+1) { grid-row: span 2; }
-  .g-item:nth-child(6n+4) { grid-column: span 2; }
+  /* Mosaico pensado para 9 fotos (preenche 4 colunas × 3 linhas sem buracos) */
+  .g-item:nth-child(1) { grid-row: span 2; }
+  .g-item:nth-child(4), .g-item:nth-child(8) { grid-column: span 2; }
 }
 @media (hover: hover) and (pointer: fine) { .g-item:hover img { transform: scale(1.04); } }
 
