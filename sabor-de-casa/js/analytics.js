@@ -41,7 +41,7 @@
   var ALLOWED = Object.keys(GA_NAMES);
 
   /**
-   * track("AddToCart", { content_ids: ["coxinha"], content_name: "Coxinha", quantity: 50, value: 0, currency: "BRL" })
+   * track("AddToCart", { content_ids: ["mini-esfiha"], content_name: "Mini esfiha", quantity: 50, value: 0, currency: "BRL" })
    */
   window.track = function (eventName, params) {
     if (ALLOWED.indexOf(eventName) === -1) return; // bloqueia eventos não previstos (ex.: Purchase)

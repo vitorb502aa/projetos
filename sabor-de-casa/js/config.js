@@ -54,8 +54,8 @@ window.SITE_CONFIG = {
 
   /* -------------------------------------------------------------- CATEGORIAS */
   categorias: [
-    { id: "fritos",  nome: "Salgados fritos",  descricao: "Crocantes por fora, macios por dentro. Perfeitos para festas e lanches.", imagem: "assets/img/coxinha.webp" },
-    { id: "assados", nome: "Salgados assados", descricao: "Massas leves e douradas, recheios generosos e sabor de forno caseiro.",     imagem: "assets/img/empadinha.webp" },
+    { id: "fritos",  nome: "Salgados fritos",  descricao: "Crocantes por fora, macios por dentro. Perfeitos para festas e lanches.", imagem: "assets/img/risole.webp" },
+    { id: "assados", nome: "Salgados assados", descricao: "Massas leves e douradas, recheios generosos e sabor de forno caseiro.",     imagem: "assets/img/esfiha-fechada.webp" },
     { id: "tortas",  nome: "Tortas",           descricao: "Tortas caseiras que reúnem a família em volta da mesa.",                   imagem: "assets/img/torta-frango.webp" },
     { id: "pudins",  nome: "Pudins",           descricao: "Cremosos, lisinhos e com aquela calda de caramelo brilhante.",            imagem: "assets/img/pudim.webp" },
     { id: "paes",    nome: "Pães caseiros",    descricao: "Produzidos exclusivamente às quintas-feiras. Reserve o seu!",              imagem: "assets/img/pao-forma.webp" },
@@ -71,16 +71,16 @@ window.SITE_CONFIG = {
      atalhos   → botões de quantidade rápida (úteis para salgados de festa)
   -------------------------------------------------------------------------- */
   produtos: [
-    { id: "coxinha", categoria: "fritos", nome: "Coxinha", descricao: "Massa macia, recheio cremoso e casquinha dourada e crocante.", preco: null, unidade: "unidade", sabores: ["Frango", "Frango com requeijão"], imagem: "assets/img/coxinha.webp", atalhos: [10, 25, 50] },
-    { id: "risole", categoria: "fritos", nome: "Risole", descricao: "Massa fininha, empanado sequinho e recheio bem temperado.", preco: null, unidade: "unidade", sabores: ["Carne", "Presunto e queijo"], imagem: "assets/img/risole.webp", atalhos: [10, 25, 50] },
-    { id: "bolinha-queijo", categoria: "fritos", nome: "Bolinha de queijo", descricao: "Recheio de queijo que derrete a cada mordida.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/salgados-bandeja.webp", atalhos: [10, 25, 50] },
-    { id: "quibe", categoria: "fritos", nome: "Quibe", descricao: "Trigo e carne bem temperados, com hortelã e toque caseiro.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/quibe.webp", atalhos: [10, 25, 50] },
-    { id: "enroladinho", categoria: "fritos", nome: "Enroladinho", descricao: "Salsicha envolvida em massa macia e frita na hora certa.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/enroladinho.webp", atalhos: [10, 25, 50] },
+    /* Salgados FRITOS (sabores: preencha quando houver opções) */
+    { id: "mini-risole", categoria: "fritos", nome: "Mini risole", descricao: "Massa fininha, empanado sequinho e recheio bem temperado.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/risole.webp", atalhos: [10, 25, 50] },
+    { id: "mini-enroladinho-frito", categoria: "fritos", nome: "Mini enroladinho de salsicha", descricao: "Salsicha envolvida em massa macia, frita até ficar douradinha.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/enroladinho.webp", atalhos: [10, 25, 50] },
 
-    { id: "esfiha", categoria: "assados", nome: "Esfiha", descricao: "Massa fofinha assada no ponto, com recheio farto.", preco: null, unidade: "unidade", sabores: ["Carne", "Frango", "Queijo"], imagem: "assets/img/esfiha.webp", atalhos: [10, 25, 50] },
-    { id: "empadinha", categoria: "assados", nome: "Empadinha", descricao: "Massa amanteigada que desmancha na boca.", preco: null, unidade: "unidade", sabores: ["Frango", "Palmito"], imagem: "assets/img/empadinha.webp", atalhos: [10, 25, 50] },
-    { id: "enroladinho-assado", categoria: "assados", nome: "Enroladinho assado", descricao: "Versão assada, leve e douradinha do clássico enroladinho.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/enroladinho-assado.webp", atalhos: [10, 25, 50] },
-    { id: "mini-pizza", categoria: "assados", nome: "Mini pizza", descricao: "Massa caseira, molho de tomate e cobertura gratinada.", preco: null, unidade: "unidade", sabores: ["Muçarela", "Calabresa"], imagem: "assets/img/mini-pizza.webp", atalhos: [10, 25, 50] },
+    /* Salgados ASSADOS */
+    { id: "mini-enrolado-assado", categoria: "assados", nome: "Mini enrolado de salsicha", descricao: "Salsicha envolvida em massa fofinha, assada e dourada no forno.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/enroladinho-assado.webp", atalhos: [10, 25, 50] },
+    { id: "mini-esfiha", categoria: "assados", nome: "Mini esfiha", descricao: "Massa macia assada no ponto, com recheio farto.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/esfiha.webp", atalhos: [10, 25, 50] },
+    { id: "hamburguer-assado", categoria: "assados", nome: "Hambúrguer assado", descricao: "Massa fofinha assada com recheio de hambúrguer e tomate.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/hamburguer-assado.webp", atalhos: [10, 25, 50] },
+    { id: "mini-pastel-assado", categoria: "assados", nome: "Mini pastel assado", descricao: "Massa leve e dourada, assada no forno, com recheio caprichado.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/pastel-assado.webp", atalhos: [10, 25, 50] },
+    { id: "joelho", categoria: "assados", nome: "Joelho", descricao: "O clássico salgado assado de massa macia e recheio generoso.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/joelho.webp", atalhos: [10, 25, 50] },
 
     { id: "torta-frango", categoria: "tortas", nome: "Torta de frango", descricao: "Frango desfiado e cremoso sob uma massa dourada e macia.", preco: null, unidade: "inteira", sabores: [], imagem: "assets/img/torta-frango.webp" },
     { id: "torta-salgada", categoria: "tortas", nome: "Torta salgada caseira", descricao: "Receita de família, perfeita para o almoço ou o café da tarde.", preco: null, unidade: "inteira", sabores: [], imagem: "assets/img/torta-trelica.webp" },
@@ -92,22 +92,23 @@ window.SITE_CONFIG = {
 
   /* ----------------------------------------------------------------- GALERIA */
   galeria: [
-    { imagem: "assets/img/salgados-bandeja.webp", legenda: "Salgados fresquinhos", tag: "Salgados" },
+    { imagem: "assets/img/enroladinho.webp",      legenda: "Mini enroladinhos fresquinhos", tag: "Salgados" },
     { imagem: "assets/img/pudim-fatia.webp",      legenda: "Pudim de leite condensado", tag: "Pudins" },
     { imagem: "assets/img/massa-maos.webp",       legenda: "Bastidores: massa sovada à mão", tag: "Bastidores" },
     { imagem: "assets/img/torta-frango.webp",     legenda: "Tortas caseiras", tag: "Tortas" },
     { imagem: "assets/img/pao-fatiado.webp",      legenda: "Pão da quinta", tag: "Pães" },
-    { imagem: "assets/img/esfiha-fechada.webp",   legenda: "Esfihas assadas", tag: "Salgados" },
+    { imagem: "assets/img/esfiha-fechada.webp",   legenda: "Esfihas assadinhas", tag: "Salgados" },
+    { imagem: "assets/img/pastel-assado.webp",    legenda: "Pastéis assados", tag: "Salgados" },
     { imagem: "assets/img/paezinhos.webp",        legenda: "Fornada saindo", tag: "Bastidores" },
     { imagem: "assets/img/pudim-individual.webp", legenda: "Pudim para ocasiões especiais", tag: "Encomendas" },
-    { imagem: "assets/img/quibe.webp",            legenda: "Quibes dourados", tag: "Salgados" },
+    { imagem: "assets/img/risole.webp",           legenda: "Mini risoles", tag: "Salgados" },
     { imagem: "assets/img/paes-cesta.webp",       legenda: "Pães para a mesa da família", tag: "Pães" },
   ],
 
   /* -------------------------------------------------------------- INSTAGRAM */
   instagramFotos: [
-    "assets/img/coxinha.webp", "assets/img/pudim.webp", "assets/img/pao-rustico.webp",
-    "assets/img/empadinha.webp", "assets/img/massa-maos.webp", "assets/img/torta-frango.webp",
+    "assets/img/enroladinho-assado.webp", "assets/img/pudim.webp", "assets/img/pao-rustico.webp",
+    "assets/img/esfiha-fechada.webp", "assets/img/massa-maos.webp", "assets/img/torta-frango.webp",
   ],
 
   /* ------------------------------------------------------------- DEPOIMENTOS
