@@ -295,7 +295,7 @@
   function renderGallery() {
     $("[data-gallery]").innerHTML = C.galeria.map(function (g, i) {
       return (
-        '<button type="button" class="g-item" data-lb="' + i + '" aria-label="Ampliar foto: ' + esc(g.legenda) + '">' +
+        '<button type="button" class="g-item' + (/\/png\//.test(g.imagem) ? " g-cut" : "") + '" data-lb="' + i + '" aria-label="Ampliar foto: ' + esc(g.legenda) + '">' +
           '<img src="' + esc(g.imagem) + '" alt="' + esc(g.legenda) + '" loading="lazy">' +
           '<span class="g-cap"><small>' + esc(g.tag || "") + "</small>" + esc(g.legenda) + "</span>" +
         "</button>"

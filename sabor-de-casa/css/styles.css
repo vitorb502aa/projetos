@@ -246,9 +246,9 @@ p { text-wrap: pretty; }
   background: var(--cream);
   box-shadow: inset 0 -14px 0 var(--beige-2);
 }
-.cut-hero-a { position: absolute; width: 74%; left: 13%; top: 22%; }
-.cut-hero-b { position: absolute; width: 38%; right: -2%; top: -2%; transform: rotate(14deg); }
-.cut-hero-c { position: absolute; width: 40%; left: -4%; top: 2%; transform: rotate(-16deg); }
+.cut-hero-a { position: absolute; width: 88%; left: 6%; top: 30%; }
+.cut-hero-b { position: absolute; width: 44%; right: -4%; top: 0; transform: rotate(10deg); }
+.cut-hero-c { position: absolute; width: 32%; left: 0; top: 4%; transform: rotate(-12deg); }
 .hero-ticket {
   position: absolute; right: 2%; bottom: 2%;
   display: flex; align-items: center; gap: 10px;
@@ -293,7 +293,7 @@ p { text-wrap: pretty; }
 .recipe { padding-bottom: var(--section); }
 .recipe h2 { text-align: center; max-width: 16ch; margin: 0 auto clamp(24px, 4vw, 48px); }
 .recipe-stage { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; grid-template-areas: "hero hero" "c1 c2" "c3 c4"; align-items: center; }
-.recipe-hero { grid-area: hero; width: min(70%, 360px); margin: 0 auto 8px; }
+.recipe-hero { grid-area: hero; width: min(94%, 480px); margin: 0 auto 8px; }
 .callout { position: relative; padding: 16px 18px; border-radius: var(--r-md); background: var(--beige); }
 .callout strong { display: block; font-family: var(--f-display); font-weight: 400; text-transform: uppercase; color: var(--red-deep); font-size: 1.05rem; line-height: 1.1; margin-bottom: 6px; }
 .callout p { font-size: .9rem; line-height: 1.45; color: var(--ink-soft); }
@@ -301,7 +301,7 @@ p { text-wrap: pretty; }
 .arrow { display: none; position: absolute; width: 48px; height: 30px; fill: none; stroke: var(--red-deep); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 900px) {
   .recipe-stage { grid-template-columns: 1fr 1.1fr 1fr; grid-template-areas: "c1 hero c2" "c3 hero c4"; column-gap: 40px; row-gap: 80px; }
-  .recipe-hero { width: 100%; max-width: 440px; margin: 0; }
+  .recipe-hero { width: 115%; max-width: 560px; margin: 0 -7.5%; }
   .callout { max-width: 300px; padding: 20px 22px; }
   .callout strong { font-size: 1.25rem; }
   .c1, .c3 { justify-self: end; text-align: right; }
@@ -577,6 +577,8 @@ p { text-wrap: pretty; }
   transition: transform 160ms var(--ease-out);
 }
 .g-item:active { transform: scale(0.98); }
+.g-cut { background: radial-gradient(80% 70% at 50% 45%, var(--cream), var(--beige-2)); }
+.g-item.g-cut img { object-fit: contain; padding: 10% 6% 26%; filter: var(--cut-shadow); }
 .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease-out); }
 .g-cap {
   position: absolute; left: 10px; bottom: 10px; right: 10px;
@@ -747,7 +749,7 @@ p { text-wrap: pretty; }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes blob-in { from { opacity: 0; transform: scale(.92); } }
 @keyframes pop-a { from { opacity: 0; transform: translateY(30px) scale(.92); } }
-@keyframes pop-b { from { opacity: 0; transform: translateY(-16px) rotate(30deg) scale(.9); } }
+@keyframes pop-b { from { opacity: 0; transform: translateY(-16px) rotate(26deg) scale(.9); } }
 @keyframes pop-c { from { opacity: 0; transform: translateY(-16px) rotate(-34deg) scale(.9); } }
 @keyframes pop-t { from { opacity: 0; transform: translateY(10px) rotate(-4deg) scale(.95); } }
 
