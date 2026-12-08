@@ -1,0 +1,7 @@
+# Configuração usada pela Supabase CLI (supabase link / supabase functions deploy)
+[functions.cakto-webhook]
+# A Cakto não envia JWT do Supabase: a autenticidade é validada pela assinatura HMAC.
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = true
