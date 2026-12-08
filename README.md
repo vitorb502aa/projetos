@@ -2,6 +2,11 @@
 
 App para estudar medicina como um jogo, usando técnicas que ajudam a fixar o conteúdo.
 
+
+## Outros projetos neste repositório
+
+- **[Ateliê Lucrativo](atelie-lucrativo/README.md):** app (PWA) de gestão para artesãs, com preço, encomendas, orçamentos, catálogo, financeiro e divulgação. React + Supabase.
+
 ## Como abrir
 
 O app fica na pasta `medquest/` e não precisa de instalação.

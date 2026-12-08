@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { font-feature-settings: "tnum" 0; }
+  h1, h2, h3 { color: theme("colors.cocoa.deep"); letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid theme("colors.rose.DEFAULT"); outline-offset: 2px; border-radius: 6px; }
+  input, select, textarea { font-size: 16px; } /* evita zoom no iPhone */
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  /* O "fio": linha pontilhada de costura que conecta seções e indicadores */
+  .stitch { background-image: linear-gradient(to right, theme("colors.rose.DEFAULT") 55%, transparent 0); background-size: 10px 2px; background-repeat: repeat-x; height: 2px; }
+  .stitch-v { background-image: linear-gradient(to bottom, theme("colors.line") 55%, transparent 0); background-size: 2px 10px; background-repeat: repeat-y; width: 2px; }
+  .card { @apply bg-white rounded-2xl border border-line shadow-soft; }
+  .field-input { @apply w-full min-h-[48px] rounded-xl border border-line bg-white px-3.5 py-2.5 text-ink placeholder:text-muted/70 transition focus:border-rose focus:outline-none focus:ring-4 focus:ring-rose/15 disabled:bg-sand/60; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+@media print { nav, header, .no-print { display: none !important; } }
