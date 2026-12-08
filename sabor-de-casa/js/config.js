@@ -38,56 +38,50 @@ window.SITE_CONFIG = {
     antecedencia: "",
     // [EDITAR] Ex.: ["Pix", "Dinheiro", "Cartão na retirada"]. Vazio = orientar a consultar.
     formasPagamento: [],
-    // Opções exibidas no carrinho. Desative (ativo: false) o que não for oferecido.
+    // Usado nas perguntas frequentes. Desative (ativo: false) o que não for oferecido.
     retirada: { ativo: true, rotulo: "Retirada", detalhe: "Local combinado pelo WhatsApp" }, // [EDITAR]
     entrega: { ativo: true, rotulo: "Entrega", detalhe: "Região e taxa confirmadas pelo WhatsApp" }, // [EDITAR]
   },
 
   /* ------------------------------------------------------------ PÃO DA QUINTA */
   paoDaQuinta: {
-    produtoId: "pao-caseiro",   // produto do cardápio usado na reserva
+    nome: "pão caseiro",        // como o pão aparece na mensagem de reserva
     diaDaSemana: 4,             // 0=domingo … 4=quinta
     // [EDITAR] Ex.: "Reservas até quarta-feira às 18h". Vazio = orientar a consultar.
     prazoReserva: "",
     imagens: ["assets/img/pao-forma.webp", "assets/img/pao-caseiro.webp", "assets/img/massa-maos.webp"],
   },
 
-  /* -------------------------------------------------------------- CATEGORIAS */
-  categorias: [
-    { id: "fritos",  nome: "Salgados fritos",  descricao: "Crocantes por fora, macios por dentro. Perfeitos para festas e lanches.", imagem: "assets/img/risole.webp" },
-    { id: "assados", nome: "Salgados assados", descricao: "Massas leves e douradas, recheios generosos e sabor de forno caseiro.",     imagem: "assets/img/esfiha-fechada.webp" },
-    { id: "tortas",  nome: "Tortas",           descricao: "Tortas caseiras que reúnem a família em volta da mesa.",                   imagem: "assets/img/torta-frango.webp" },
-    { id: "pudins",  nome: "Pudins",           descricao: "Cremosos, lisinhos e com aquela calda de caramelo brilhante.",            imagem: "assets/img/pudim.webp" },
-    { id: "paes",    nome: "Pães caseiros",    descricao: "Produzidos exclusivamente às quintas-feiras. Reserve o seu!",              imagem: "assets/img/pao-forma.webp" },
-  ],
-
-  /* ---------------------------------------------------------------- PRODUTOS
-     Produtos e sabores abaixo são EXEMPLOS editáveis.  [EDITAR]
+  /* ------------------------------------------------------- NOSSAS OPÇÕES
+     Cada grupo aparece como um card no site, com a lista de itens e um botão
+     que abre o WhatsApp. Para incluir/remover um item, edite a lista "itens".
      id        → identificador único, sem espaços
-     categoria → um dos ids de "categorias"
-     preco     → número ou null (“Consulte o valor”)
-     unidade   → texto exibido após o preço (ex.: "unidade", "cento", "inteiro")
-     sabores   → lista de sabores ou [] quando não houver opções
-     atalhos   → botões de quantidade rápida (úteis para salgados de festa)
+     nome      → título do card (também vai na mensagem do WhatsApp)
+     itens     → nomes exibidos no card
+     botao     → texto do botão (opcional)
   -------------------------------------------------------------------------- */
-  produtos: [
-    /* Salgados FRITOS (sabores: preencha quando houver opções) */
-    { id: "mini-risole", categoria: "fritos", nome: "Mini risole", descricao: "Massa fininha, empanado sequinho e recheio bem temperado.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/risole.webp", atalhos: [10, 25, 50] },
-    { id: "mini-enroladinho-frito", categoria: "fritos", nome: "Mini enroladinho de salsicha", descricao: "Salsicha envolvida em massa macia, frita até ficar douradinha.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/enroladinho.webp", atalhos: [10, 25, 50] },
-
-    /* Salgados ASSADOS */
-    { id: "mini-enrolado-assado", categoria: "assados", nome: "Mini enrolado de salsicha", descricao: "Salsicha envolvida em massa fofinha, assada e dourada no forno.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/enroladinho-assado.webp", atalhos: [10, 25, 50] },
-    { id: "mini-esfiha", categoria: "assados", nome: "Mini esfiha", descricao: "Massa macia assada no ponto, com recheio farto.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/esfiha.webp", atalhos: [10, 25, 50] },
-    { id: "hamburguer-assado", categoria: "assados", nome: "Hambúrguer assado", descricao: "Massa fofinha assada com recheio de hambúrguer e tomate.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/hamburguer-assado.webp", atalhos: [10, 25, 50] },
-    { id: "mini-pastel-assado", categoria: "assados", nome: "Mini pastel assado", descricao: "Massa leve e dourada, assada no forno, com recheio caprichado.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/pastel-assado.webp", atalhos: [10, 25, 50] },
-    { id: "joelho", categoria: "assados", nome: "Joelho", descricao: "O clássico salgado assado de massa macia e recheio generoso.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/joelho.webp", atalhos: [10, 25, 50] },
-
-    { id: "torta-frango", categoria: "tortas", nome: "Torta de frango", descricao: "Frango desfiado e cremoso sob uma massa dourada e macia.", preco: null, unidade: "inteira", sabores: [], imagem: "assets/img/torta-frango.webp" },
-    { id: "torta-salgada", categoria: "tortas", nome: "Torta salgada caseira", descricao: "Receita de família, perfeita para o almoço ou o café da tarde.", preco: null, unidade: "inteira", sabores: [], imagem: "assets/img/torta-trelica.webp" },
-
-    { id: "pudim", categoria: "pudins", nome: "Pudim tradicional", descricao: "De leite condensado, lisinho, cremoso e com calda de caramelo.", preco: null, unidade: "inteiro", sabores: [], imagem: "assets/img/pudim.webp" },
-
-    { id: "pao-caseiro", categoria: "paes", nome: "Pão caseiro tradicional", descricao: "Feito às quintas-feiras: casquinha dourada e miolo macio. Somente por reserva.", preco: null, unidade: "unidade", sabores: [], imagem: "assets/img/pao-forma.webp", soQuinta: true },
+  categorias: [
+    { id: "fritos", nome: "Salgados fritos",
+      descricao: "Crocantes por fora, macios por dentro. Perfeitos para festas e lanches.",
+      imagem: "assets/img/risole.webp",
+      itens: ["Mini risole", "Mini enroladinho de salsicha"] },
+    { id: "assados", nome: "Salgados assados",
+      descricao: "Massas leves e douradas, recheios generosos e sabor de forno caseiro.",
+      imagem: "assets/img/pastel-assado.webp",
+      itens: ["Mini enrolado de salsicha", "Mini esfiha", "Hambúrguer (recheio de hambúrguer e tomate)", "Mini pastel assado", "Joelho"] },
+    { id: "tortas", nome: "Tortas",
+      descricao: "Tortas caseiras que reúnem a família em volta da mesa.",
+      imagem: "assets/img/torta-frango.webp",
+      itens: ["Torta de frango", "Torta salgada caseira"] },          // [EDITAR] tortas que vocês fazem
+    { id: "pudins", nome: "Pudins",
+      descricao: "Cremosos, lisinhos e com aquela calda de caramelo brilhante.",
+      imagem: "assets/img/pudim.webp",
+      itens: ["Pudim de leite condensado"] },                         // [EDITAR] pudins que vocês fazem
+    { id: "paes", nome: "Pão caseiro",
+      descricao: "Feito toda quinta-feira, somente por reserva.",
+      imagem: "assets/img/pao-forma.webp",
+      itens: ["Pão caseiro tradicional"],
+      botao: "Reservar pão da quinta", link: "#pao-da-quinta" },
   ],
 
   /* ----------------------------------------------------------------- GALERIA */

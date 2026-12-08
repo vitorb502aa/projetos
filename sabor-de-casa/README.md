@@ -1,8 +1,9 @@
 # Sabor de Casa — site de encomendas
 
 Site estático (HTML + CSS + JavaScript puro), mobile-first, pronto para o Netlify.
-Cardápio com filtros, carrinho salvo no navegador, Pão da Quinta com data
-automática e envio da encomenda organizada pelo WhatsApp.
+Apresenta as opções (salgados fritos e assados, tortas, pudins e pão da quinta)
+e leva o cliente ao WhatsApp com uma mensagem pronta pelos botões
+“Faça sua encomenda”. O Pão da Quinta tem reserva com data automática.
 
 ## Como editar o conteúdo
 
@@ -13,17 +14,17 @@ automática e envio da encomenda organizada pelo WhatsApp.
 | Nome, slogan, cidade, logotipo, endereço do site | `negocio` |
 | Número do WhatsApp (só números: `55` + DDD + número) | `contato.whatsapp` |
 | Instagram (sem @) e horário de atendimento | `contato` |
-| Antecedência, formas de pagamento, retirada/entrega | `encomendas` |
+| Antecedência, formas de pagamento, retirada/entrega (usados no FAQ) | `encomendas` |
 | Prazo de reserva e fotos do Pão da Quinta | `paoDaQuinta` |
-| Categorias, produtos, preços, sabores, imagens | `categorias`, `produtos` |
+| Grupos de produtos, itens de cada grupo e fotos | `categorias` |
 | Galeria e fotos da seção do Instagram | `galeria`, `instagramFotos` |
 | Depoimentos reais (a seção fica oculta enquanto a lista estiver vazia) | `depoimentos` |
 | Foto da família | `sobre.fotoFamilia` |
 | Meta Pixel e Google Analytics | `rastreamento` |
 
-- **Preço**: um número (`4.5`) ou `null`. Com `null` aparece “Consulte o valor”.
+- **Itens**: para incluir ou tirar um salgado, torta ou pudim, edite a lista `itens` do grupo.
 - **Fotos**: coloque os arquivos em `assets/img/` (de preferência `.webp` ou `.jpg`
-  com até ~1000 px de largura) e informe o caminho no produto.
+  com até ~1000 px de largura) e informe o caminho em `imagem`.
 - As fotos atuais são **ilustrativas** (Wikimedia Commons e Unsplash). Os créditos estão em
   `creditos.html`. Quando trocar todas pelas fotos reais, pode apagar essa página e o link no rodapé.
 
@@ -40,8 +41,8 @@ endereço `https://seu-site.netlify.app`. Troque o mesmo endereço em `robots.tx
 ## Rastreamento
 
 `js/analytics.js` só carrega o Meta Pixel / GA4 se os IDs estiverem preenchidos.
-Eventos: `ViewContent` (produto visto), `AddToCart`, `InitiateCheckout` (abrir a
-encomenda), `Contact` (abrir o WhatsApp). **`Purchase` é bloqueado de propósito**:
+Eventos: `ViewContent` (grupo de produtos visto) e `Contact` (clique em qualquer
+botão de WhatsApp: encomenda, reserva do pão, orçamento ou dúvida). **`Purchase` é bloqueado de propósito**:
 abrir o WhatsApp não é venda confirmada. Para ver os eventos no console, abra o site com `?debug=1`.
 
 ## Testar localmente

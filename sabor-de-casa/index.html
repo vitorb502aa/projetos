@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- [EDITAR] Título, descrição e cidade: aparecem no Google e no WhatsApp. -->
   <title>Sabor de Casa | Salgados, tortas, pudins e pães caseiros sob encomenda</title>
-  <meta name="claude:search" content="Site de encomendas de uma cozinha artesanal em família: salgados fritos e assados, tortas, pudins e pão caseiro de quinta-feira. O visitante filtra o cardápio, escolhe quantidades, monta o carrinho e envia o pedido pelo WhatsApp. Visual quente em creme, marrom e terracota, com fotos de comida.">
-  <meta name="description" content="Salgados fritos e assados, tortas caseiras, pudins e pães de quinta-feira feitos sob encomenda por uma família apaixonada por cozinha. Monte sua encomenda e envie pelo WhatsApp.">
+  <meta name="claude:search" content="Site de encomendas de uma cozinha artesanal em família: salgados fritos e assados, tortas, pudins e pão caseiro de quinta-feira. O visitante vê as opções e faz a encomenda pelo WhatsApp com um toque. Visual quente em creme, marrom e terracota, com fotos de comida.">
+  <meta name="description" content="Salgados fritos e assados, tortas caseiras, pudins e pães de quinta-feira feitos sob encomenda por uma família apaixonada por cozinha. Faça sua encomenda pelo WhatsApp.">
   <meta name="theme-color" content="#542C1D">
   <link rel="canonical" href="https://seu-site.netlify.app/">
 
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Sabor de Casa">
   <meta property="og:title" content="Sabor de Casa — o verdadeiro sabor caseiro, sob encomenda">
-  <meta property="og:description" content="Salgados crocantes, tortas, pudins e pães caseiros de quinta-feira. Monte sua encomenda e envie pelo WhatsApp.">
+  <meta property="og:description" content="Salgados crocantes, tortas, pudins e pães caseiros de quinta-feira. Faça sua encomenda pelo WhatsApp.">
   <meta property="og:image" content="https://seu-site.netlify.app/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -94,20 +94,16 @@
       <nav class="main-nav" id="menu-principal" aria-label="Menu principal">
         <ul>
           <li><a href="#inicio" class="is-active">Início</a></li>
-          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#cardapio">Nossas opções</a></li>
           <li><a href="#pao-da-quinta">Pão da Quinta</a></li>
           <li><a href="#sobre">Sobre nós</a></li>
           <li><a href="#eventos">Encomendas</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
-        <a href="#cardapio" class="btn btn-primary nav-cta">Monte sua encomenda</a>
+        <a href="https://wa.me/" class="btn btn-primary nav-cta" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
       </nav>
 
       <div class="header-actions">
-        <button class="cart-toggle" type="button" data-open-cart aria-label="Abrir encomenda, 0 itens">
-          <svg class="ico"><use href="#i-bag"/></svg>
-          <span class="cart-count" data-cart-count aria-hidden="true">0</span>
-        </button>
         <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
           <svg class="ico ico-open"><use href="#i-menu"/></svg>
           <svg class="ico ico-close"><use href="#i-close"/></svg>
@@ -126,8 +122,8 @@
           <h1 id="hero-title" class="reveal">O verdadeiro <em>sabor caseiro</em>, feito com carinho para cada momento.</h1>
           <p class="hero-sub reveal">Salgados crocantes, tortas irresistíveis, pudins deliciosos e pães caseiros preparados com carinho para deixar seus momentos ainda mais especiais.</p>
           <div class="hero-ctas reveal">
-            <a href="#cardapio" class="btn btn-primary btn-lg">Monte sua encomenda <svg class="ico"><use href="#i-arrow"/></svg></a>
-            <a href="#categorias" class="btn btn-ghost btn-lg">Conheça nosso cardápio</a>
+            <a href="https://wa.me/" class="btn btn-primary btn-lg" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
+            <a href="#cardapio" class="btn btn-ghost btn-lg">Ver nossas opções</a>
           </div>
           <ul class="trust reveal" aria-label="Diferenciais">
             <li><svg class="ico"><use href="#i-hand"/></svg>Produção artesanal</li>
@@ -159,31 +155,22 @@
       </div>
     </section>
 
-    <!-- ===================================================== CATEGORIAS -->
-    <section class="section categories" id="categorias" aria-labelledby="cat-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">Nosso cardápio</p>
-          <h2 id="cat-title">Feito <em>à mão</em>, do jeitinho de casa</h2>
-          <p>Escolha uma categoria e descubra as delícias que preparamos sob encomenda.</p>
-        </header>
-        <div class="cat-grid" data-categories></div>
-      </div>
-    </section>
-
-    <!-- ===================================================== CARDÁPIO -->
-    <section class="section menu" id="cardapio" aria-labelledby="menu-title">
+    <!-- ===================================================== NOSSAS OPÇÕES -->
+    <section class="section options" id="cardapio" aria-labelledby="opt-title">
       <svg class="sketch sketch-wheat" viewBox="0 0 120 220" aria-hidden="true"><use href="#sketch-wheat"/></svg>
       <div class="container">
         <header class="section-head section-head-row reveal">
           <div>
-            <p class="kicker">Cardápio digital</p>
-            <h2 id="menu-title">Monte sua <em>encomenda</em></h2>
+            <p class="kicker">Nossas opções</p>
+            <h2 id="opt-title">Feito <em>à mão</em>, do jeitinho de casa</h2>
           </div>
-          <p>Escolha sabores e quantidades. No final, enviamos tudo organizado para o nosso WhatsApp — valores e disponibilidade são confirmados por lá.</p>
+          <p>Tudo é preparado sob encomenda. Veja o que fazemos e chame a gente no WhatsApp: combinamos quantidades, data e valores por lá.</p>
         </header>
-        <div class="filters" role="toolbar" aria-label="Filtrar por categoria" data-filters></div>
-        <div class="product-grid" data-products aria-live="polite"></div>
+        <div class="opt-grid" data-options></div>
+        <div class="opt-cta reveal">
+          <p><strong>Já sabe o que vai querer?</strong> Fale direto com a gente.</p>
+          <a href="https://wa.me/" class="btn btn-whats btn-lg" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
+        </div>
       </div>
     </section>
 
@@ -232,8 +219,7 @@
                 </div>
               </div>
               <div class="pao-actions">
-                <button type="submit" class="btn btn-gold btn-lg"><svg class="ico"><use href="#i-whatsapp"/></svg>Reservar meu pão</button>
-                <button type="button" class="btn btn-ghost-light" data-pao-add>Adicionar à encomenda</button>
+                <a href="https://wa.me/" class="btn btn-gold btn-lg" data-pao-link target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Reservar meu pão</a>
               </div>
             </form>
           </div>
@@ -260,7 +246,7 @@
             <li><svg class="ico"><use href="#i-coffee"/></svg>Cafés da tarde</li>
             <li><svg class="ico"><use href="#i-sparkle"/></svg>Celebrações especiais</li>
           </ul>
-          <button type="button" class="btn btn-primary btn-lg" data-quote><svg class="ico"><use href="#i-whatsapp"/></svg>Solicitar orçamento personalizado</button>
+          <a href="https://wa.me/" class="btn btn-primary btn-lg" data-quote target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Solicitar orçamento personalizado</a>
         </div>
       </div>
     </section>
@@ -273,9 +259,9 @@
           <h2 id="how-title">Como <em>funciona</em></h2>
         </header>
         <ol class="steps">
-          <li class="step reveal"><span class="step-n">1</span><svg class="step-ico"><use href="#i-wheat"/></svg><h3>Escolha seus produtos</h3><p>Explore nosso cardápio.</p></li>
-          <li class="step reveal"><span class="step-n">2</span><svg class="step-ico"><use href="#i-bag"/></svg><h3>Monte sua encomenda</h3><p>Selecione os sabores e quantidades.</p></li>
-          <li class="step reveal"><span class="step-n">3</span><svg class="step-ico"><use href="#i-chat"/></svg><h3>Envie pelo WhatsApp</h3><p>Confirme os detalhes diretamente conosco.</p></li>
+          <li class="step reveal"><span class="step-n">1</span><svg class="step-ico"><use href="#i-wheat"/></svg><h3>Escolha seus produtos</h3><p>Veja nossas opções.</p></li>
+          <li class="step reveal"><span class="step-n">2</span><svg class="step-ico"><use href="#i-chat"/></svg><h3>Chame no WhatsApp</h3><p>Toque em “Faça sua encomenda”.</p></li>
+          <li class="step reveal"><span class="step-n">3</span><svg class="step-ico"><use href="#i-calendar"/></svg><h3>Combine os detalhes</h3><p>Quantidades, data e valores, direto com a gente.</p></li>
           <li class="step reveal"><span class="step-n">4</span><svg class="step-ico"><use href="#i-heart"/></svg><h3>Aproveite</h3><p>Receba ou retire sua encomenda conforme combinado.</p></li>
         </ol>
       </div>
@@ -350,7 +336,7 @@
           <p class="kicker">Dúvidas</p>
           <h2 id="faq-title">Perguntas <em>frequentes</em></h2>
           <p>Não encontrou sua resposta? Fale com a gente pelo WhatsApp.</p>
-          <button type="button" class="btn btn-ghost" data-wa-general><svg class="ico"><use href="#i-whatsapp"/></svg>Tirar uma dúvida</button>
+          <a href="https://wa.me/" class="btn btn-ghost" data-wa-general target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Tirar uma dúvida</a>
         </header>
         <div class="accordion" data-faq></div>
       </div>
@@ -362,9 +348,9 @@
         <div class="cta-card reveal">
           <div>
             <h2 id="cta-title">Bateu aquela <em>vontade</em>?</h2>
-            <p>Monte sua encomenda em poucos minutos e envie direto para o nosso WhatsApp.</p>
+            <p>É só chamar no WhatsApp: a gente combina tudo com você.</p>
           </div>
-          <a href="#cardapio" class="btn btn-gold btn-lg">Monte sua encomenda <svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a href="https://wa.me/" class="btn btn-gold btn-lg" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
         </div>
       </div>
     </section>
@@ -383,7 +369,7 @@
       <div>
         <h3>Navegação</h3>
         <ul class="footer-links">
-          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#cardapio">Nossas opções</a></li>
           <li><a href="#pao-da-quinta">Pão da Quinta</a></li>
           <li><a href="#eventos">Festas e eventos</a></li>
           <li><a href="#sobre">Sobre nós</a></li>
@@ -393,7 +379,7 @@
       <div>
         <h3>Contato</h3>
         <ul class="footer-contact">
-          <li><svg class="ico"><use href="#i-whatsapp"/></svg><a href="#" data-wa-general data-wa-label>WhatsApp</a></li>
+          <li><svg class="ico"><use href="#i-whatsapp"/></svg><a href="https://wa.me/" data-wa-general data-wa-label target="_blank" rel="noopener">WhatsApp</a></li>
           <li><svg class="ico"><use href="#i-instagram"/></svg><a href="https://www.instagram.com/" target="_blank" rel="noopener" data-ig-link data-ig-handle>@seuperfil</a></li>
           <li><svg class="ico"><use href="#i-pin"/></svg><span data-cfg="negocio.cidade">Sua cidade – UF</span></li>
           <li><svg class="ico"><use href="#i-clock"/></svg><span data-cfg="contato.horarioAtendimento">Consulte nossos horários pelo WhatsApp</span></li>
@@ -407,85 +393,9 @@
   </footer>
 
   <!-- ===================================================== FLUTUANTES -->
-  <button type="button" class="wa-float" data-wa-general aria-label="Falar conosco pelo WhatsApp">
+  <a href="https://wa.me/" class="wa-float" data-order target="_blank" rel="noopener" aria-label="Fazer encomenda pelo WhatsApp">
     <svg class="ico"><use href="#i-whatsapp"/></svg>
-  </button>
-
-  <button type="button" class="cart-bar" data-open-cart hidden>
-    <span class="cart-bar-count"><svg class="ico"><use href="#i-bag"/></svg><span data-cart-count>0</span></span>
-    <span>Ver minha encomenda</span>
-    <svg class="ico"><use href="#i-arrow"/></svg>
-  </button>
-
-  <!-- ===================================================== CARRINHO -->
-  <div class="drawer-backdrop" data-close-cart hidden></div>
-  <aside class="drawer" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" tabindex="-1">
-    <header class="drawer-head">
-      <div>
-        <h2 id="cart-title">Minha encomenda</h2>
-        <p data-cart-summary>Nenhum item ainda</p>
-      </div>
-      <button type="button" class="icon-btn" data-close-cart aria-label="Fechar encomenda"><svg class="ico"><use href="#i-close"/></svg></button>
-    </header>
-
-    <div class="drawer-body">
-      <div class="cart-empty" data-cart-empty>
-        <svg class="ico"><use href="#i-bag"/></svg>
-        <p><strong>Sua encomenda está vazia.</strong><br>Que tal começar por uns salgadinhos?</p>
-        <a href="#cardapio" class="btn btn-primary" data-close-cart>Ver cardápio</a>
-      </div>
-
-      <ul class="cart-list" data-cart-list></ul>
-
-      <div class="cart-totals" data-cart-totals hidden>
-        <div class="row"><span>Subtotal dos itens com preço</span><strong data-subtotal>R$ 0,00</strong></div>
-        <p class="note" data-subtotal-note>Os valores finais são confirmados pelo WhatsApp.</p>
-      </div>
-
-      <form class="checkout" data-checkout novalidate hidden>
-        <h3>Dados da encomenda</h3>
-        <div class="field">
-          <label for="co-nome">Seu nome <span aria-hidden="true">*</span></label>
-          <input id="co-nome" name="nome" type="text" autocomplete="name" required minlength="2" placeholder="Ex.: Maria Silva">
-          <span class="field-error" aria-live="polite"></span>
-        </div>
-        <div class="field">
-          <label for="co-data">Data desejada <span aria-hidden="true">*</span></label>
-          <input id="co-data" name="data" type="date" required>
-          <span class="field-hint" data-date-hint></span>
-          <span class="field-error" aria-live="polite"></span>
-        </div>
-        <fieldset class="field" data-delivery>
-          <legend>Como prefere receber?</legend>
-          <div class="seg" data-delivery-options></div>
-          <span class="field-error" aria-live="polite"></span>
-        </fieldset>
-        <div class="field" data-address hidden>
-          <label for="co-end">Endereço ou bairro para entrega <span aria-hidden="true">*</span></label>
-          <input id="co-end" name="endereco" type="text" autocomplete="street-address" placeholder="Rua, número e bairro">
-          <span class="field-error" aria-live="polite"></span>
-        </div>
-        <div class="field">
-          <label for="co-obs">Observações</label>
-          <textarea id="co-obs" name="obs" rows="3" maxlength="500" placeholder="Ex.: horário de retirada, sabores, alergias…"></textarea>
-        </div>
-      </form>
-    </div>
-
-    <footer class="drawer-foot" data-cart-foot hidden>
-      <button type="button" class="btn btn-whats btn-lg btn-block" data-send-order><svg class="ico"><use href="#i-whatsapp"/></svg>Enviar encomenda pelo WhatsApp</button>
-      <p class="note">Sem pagamento no site. Confirmamos valores, disponibilidade e pagamento pelo WhatsApp.</p>
-    </footer>
-
-    <div class="sent" data-sent hidden>
-      <span class="sent-ico"><svg class="ico"><use href="#i-check"/></svg></span>
-      <h3>Encomenda enviada para o WhatsApp!</h3>
-      <p>Se o WhatsApp não abriu, toque no botão abaixo. Assim que recebermos sua mensagem, confirmamos valores e disponibilidade.</p>
-      <a class="btn btn-whats btn-block" href="#" target="_blank" rel="noopener" data-sent-link><svg class="ico"><use href="#i-whatsapp"/></svg>Abrir WhatsApp novamente</a>
-      <button type="button" class="btn btn-ghost btn-block" data-clear-cart>Já enviei — limpar encomenda</button>
-      <button type="button" class="link-btn" data-back-cart>Voltar e editar</button>
-    </div>
-  </aside>
+  </a>
 
   <!-- ===================================================== LIGHTBOX -->
   <div class="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden data-lightbox>
@@ -495,7 +405,6 @@
     <button type="button" class="icon-btn lb-next" data-lb-next aria-label="Próxima foto"><svg class="ico"><use href="#i-right"/></svg></button>
   </div>
 
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
 
   <!-- Ilustrações em traço (decorativas) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
