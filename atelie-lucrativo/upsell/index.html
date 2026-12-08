@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oferta Ateliê Lucrativo</title>
+<meta name="claude:search" content="Página de oferta (upsell) do Ateliê Lucrativo, mostrada depois da compra das receitas em vídeo de porta-maternidade. Tem uma calculadora de preço ao vivo desenhada como uma etiqueta pendurada num porta-maternidade de crochê, telas do app, a oferta com botão de compra e perguntas frequentes. Tons rosa e lavanda.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, terna: peças de bebê, mãe que espera, artesã que vende
+   IDEA a etiqueta de preço amarrada no porta-maternidade que vai para a porta da maternidade
+   PICTURE porta-maternidade de crochê (ursinho no bastidor) com a etiqueta kraft cujo preço muda com os controles
+   COLOUR fundo branco, campo blush, rosa profundo da marca, lavanda de apoio, verde sálvia para o lucro
+   TYPE Nunito Sans 900 nos títulos, Nunito Sans no texto (a mesma letra do app)
+   LAYOUT laptop: título no alto, abaixo um painel largo com o desenho à esquerda e os controles à direita; celular: título, desenho, controles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1618);--ink:light-dark(#3d3532,#f3e9e6);--muted:light-dark(#6e635d,#c4b5b0);--blush:light-dark(#f5e3e7,#3a2a2f);--rose:light-dark(#9a5c65,#e3a3ac);--rose-ink:light-dark(#7e4650,#f0c0c6);--btn:#9a5c65;--lav:light-dark(#ede5f3,#30283a);--lav-ink:light-dark(#5b4870,#cdbbe3);--sage:light-dark(#4f6b54,#a9c7ad);--line:light-dark(#eadfd6,#46383b);--card:light-dark(#fffaf7,#271e21);--kraft:#d9b98f;--kraft-ink:#4a3423;--warn:light-dark(#b4443c,#f0a49c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--rose-ink)}
+h1,h2,h3{font-weight:900;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);max-width:19em}
+h2{font-size:clamp(26px,3.6vw,38px);max-width:22em}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1180px;margin-inline:auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.done{background:var(--lav);color:var(--lav-ink);font-weight:700;padding:12px max(5vw,16px);display:flex;gap:10px;align-items:center;font-size:15px}
+.done svg{flex:none}
+.cfg{background:#fbf1dc;color:#6b4a0c;font-size:14px;padding:10px max(5vw,16px);border-bottom:1px solid #ecd9a8}
+.cfg[hidden]{display:none}
+.hero{background:var(--blush);padding-bottom:clamp(36px,5vw,64px)}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:40em;margin-top:16px}
+.panel{margin-top:clamp(24px,3vw,36px);background:var(--bg);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);overflow:hidden}
+.fig{position:relative;background:var(--card);border-right:1px solid var(--line);min-height:460px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrls{padding:clamp(20px,3vw,36px);display:grid;gap:18px;align-content:start}
+.ctrls h3{font-size:20px}
+.row{display:grid;gap:6px}
+.row label{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
+.row output{font-weight:900;color:var(--rose-ink);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--rose) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--rose)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--bg);border:3px solid var(--rose);margin-top:-9px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--rose)}
+input[type=range]:focus-visible{outline:3px solid var(--lav-ink);outline-offset:2px;border-radius:8px}
+.sum{border-top:1px dashed var(--line);padding-top:14px;display:grid;gap:4px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum b{white-space:nowrap}
+.sum .profit b{color:var(--sage)}
+.today{background:var(--lav);color:var(--lav-ink);border-radius:18px;padding:14px 16px;font-size:15px}
+.today label{font-weight:800;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.today input{font:inherit;font-size:16px;width:7.5em;padding:8px 10px;border:1px solid var(--lav-ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.today p{margin-top:8px}
+.today strong{color:var(--warn)}
+.cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 28px;border-radius:16px;background:var(--btn);color:#fff;font-weight:900;font-size:18px;text-decoration:none;border:0;cursor:pointer;text-align:center}
+.btn:hover{background:#7e4650}
+.btn:focus-visible,.no:focus-visible,summary:focus-visible{outline:3px solid var(--lav-ink);outline-offset:3px}
+.btn[aria-disabled=true]{background:#a89a95;cursor:not-allowed}
+.no{color:var(--muted);font-size:15px;font-weight:600;padding:10px 0}
+.note{font-size:14px;color:var(--muted)}
+.why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.why p{margin-top:14px;color:var(--muted);max-width:34em}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.phone{margin:0}
+.phone img{border-radius:26px;border:6px solid light-dark(#3d3532,#0f0b0c);aspect-ratio:390/800;object-fit:cover;object-position:top;width:100%;height:auto;background:#fffaf7}
+.phone figcaption{font-size:14px;color:var(--muted);margin-top:10px;line-height:1.4}
+.phone figcaption b{color:var(--ink);display:block;font-size:15px}
+.feat{background:var(--card);border-block:1px solid var(--line)}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:32px}
+.groups h3{color:var(--rose-ink);padding-bottom:10px;border-bottom:2px solid var(--rose);margin-bottom:12px}
+.groups ul{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:16px}
+.groups li{padding-left:22px;position:relative;line-height:1.45}
+.groups li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;border:2px solid var(--rose)}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.box{background:var(--blush);border-radius:28px;padding:clamp(22px,3vw,36px)}
+.price{font-size:clamp(44px,6vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:10px;color:var(--rose-ink)}
+.cond{font-weight:700;margin-top:8px}
+.was{color:var(--muted);text-decoration:line-through;font-weight:700}
+.box ul{margin:20px 0 0;padding-left:20px;display:grid;gap:6px}
+.box .cta{margin-top:24px}
+.box .btn{width:100%}
+.guar{display:flex;gap:14px;align-items:flex-start;margin-top:20px;font-size:15px}
+.guar svg{flex:none}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:800;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--rose)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:16px;color:var(--muted);max-width:40em}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (max-width:899px){.panel{grid-template-columns:minmax(0,1fr)}.fig{border-right:0;border-bottom:1px solid var(--line);min-height:380px}.why,.offer{grid-template-columns:minmax(0,1fr)}.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){body{font-size:16px}.fig{min-height:330px}.phones{grid-template-columns:minmax(0,1fr);max-width:320px;margin-inline:auto}.groups{grid-template-columns:minmax(0,1fr)}.btn{width:100%}.cta{flex-direction:column;align-items:stretch}.no{text-align:center}}
+@media (prefers-reduced-motion:no-preference){#tag{transform-origin:200px 300px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}#tag.swing{transform:rotate(-4deg)}}
+</style>
+</head>
+<body>
+
+<div class="done" role="status">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>
+  Sua compra das receitas de porta-maternidade está confirmada. O acesso chega no seu e-mail.
+</div>
+<div class="cfg" id="cfg" hidden></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Agora que você vai fazer as peças, cobre o preço certo por cada uma.</h1>
+    <p class="lead">Muita artesã vende porta-maternidade e não sabe quanto sobra no fim. O Ateliê Lucrativo calcula o preço justo, organiza as encomendas pela data de entrega e monta o seu catálogo para mandar no WhatsApp.</p>
+
+    <div class="panel">
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="st" width="10" height="9" patternUnits="userSpaceOnUse"><path d="M1 1.5 5 7.5 9 1.5" fill="none" stroke="#000" stroke-opacity=".09" stroke-width="1.6" stroke-linecap="round"/></pattern>
+          </defs>
+          <path d="M200 0V52" stroke="#c9a7ad" stroke-width="3"/>
+          <path d="M200 52c-28-22-46-8-40 6 6 12 26 6 40-6Zm0 0c28-22 46-8 40 6-6 12-26 6-40-6Z" fill="#b97880"/>
+          <path d="M196 56 184 84M204 56 216 84" stroke="#b97880" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="200" cy="54" r="7" fill="#9a5c65"/>
+          <circle cx="200" cy="190" r="128" fill="none" stroke="#c89f74" stroke-width="16"/>
+          <circle cx="200" cy="190" r="128" fill="none" stroke="#e4c49d" stroke-width="5" stroke-dasharray="2 9"/>
+          <circle cx="200" cy="190" r="118" fill="#f5e3e7"/>
+          <circle cx="200" cy="190" r="118" fill="url(#st)"/>
+          <g>
+            <circle cx="142" cy="128" r="30" fill="#c99b7a"/><circle cx="142" cy="128" r="16" fill="#e8c7ad"/>
+            <circle cx="258" cy="128" r="30" fill="#c99b7a"/><circle cx="258" cy="128" r="16" fill="#e8c7ad"/>
+            <circle cx="200" cy="190" r="78" fill="#c99b7a"/><circle cx="200" cy="190" r="78" fill="url(#st)"/>
+            <ellipse cx="200" cy="214" rx="36" ry="27" fill="#ecd3bf"/>
+            <ellipse cx="200" cy="204" rx="11" ry="8" fill="#4a3423"/>
+            <path d="M200 212v10m-12 4c6 5 18 5 24 0" stroke="#4a3423" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M163 176c5-6 13-6 18 0M219 176c5-6 13-6 18 0" stroke="#4a3423" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="160" cy="206" r="9" fill="#e9a6ae" opacity=".7"/><circle cx="240" cy="206" r="9" fill="#e9a6ae" opacity=".7"/>
+          </g>
+          <path d="M120 280c40 18 120 18 160 0" stroke="#9a5c65" stroke-width="0" fill="none" id="arc"/>
+          <text font-family="Nunito Sans,system-ui,sans-serif" font-weight="900" font-size="22" fill="#9a5c65" text-anchor="middle"><textPath href="#arc" startOffset="50%">Helena</textPath></text>
+          <g id="tag">
+            <path d="M200 318c-6 14-2 26 0 36" stroke="#8a6a4a" stroke-width="2.5" fill="none"/>
+            <path d="M136 354h128l22 26v108a14 14 0 0 1-14 14H128a14 14 0 0 1-14-14V380Z" fill="#d9b98f"/>
+            <path d="M136 354h128l22 26v108a14 14 0 0 1-14 14H128a14 14 0 0 1-14-14V380Z" fill="url(#st)"/>
+            <circle cx="200" cy="372" r="7" fill="#f5e3e7" stroke="#8a6a4a" stroke-width="2"/>
+            <text x="200" y="408" text-anchor="middle" font-family="Nunito Sans,system-ui,sans-serif" font-weight="700" font-size="15" fill="#4a3423">preço sugerido</text>
+            <text id="tagPrice" x="200" y="448" text-anchor="middle" font-family="Nunito Sans,system-ui,sans-serif" font-weight="900" font-size="38" fill="#4a3423">R$ 250</text>
+            <text id="tagProfit" x="200" y="478" text-anchor="middle" font-family="Nunito Sans,system-ui,sans-serif" font-weight="700" font-size="14" fill="#4f6b54">lucro de R$ 75</text>
+          </g>
+        </svg>
+      </div>
+
+      <form class="ctrls" id="calc" onsubmit="return false">
+        <h3>Faça a conta de um porta-maternidade</h3>
+        <div class="row"><label for="mat">Fio, enchimento, placa e embalagem <output id="matO"></output></label><input type="range" id="mat" min="10" max="150" step="1" value="45"></div>
+        <div class="row"><label for="hrs">Horas de trabalho na peça <output id="hrsO"></output></label><input type="range" id="hrs" min="1" max="24" step="1" value="8"></div>
+        <div class="row"><label for="rate">Quanto vale a sua hora <output id="rateO"></output></label><input type="range" id="rate" min="8" max="50" step="1" value="15"></div>
+        <div class="row"><label for="mar">Lucro que você quer <output id="marO"></output></label><input type="range" id="mar" min="10" max="50" step="5" value="30"></div>
+        <div class="sum">
+          <div><span>Custo da peça (material + suas horas)</span><b id="sCost"></b></div>
+          <div><span>Taxa do cartão ou da maquininha (4%)</span><b id="sFee"></b></div>
+          <div class="profit"><span>Lucro do ateliê</span><b id="sProfit"></b></div>
+        </div>
+        <div class="today">
+          <label for="now">Quanto você cobra hoje? <input id="now" type="text" inputmode="decimal" value="150" aria-describedby="nowMsg"></label>
+          <p id="nowMsg"></p>
+        </div>
+        <p class="note">Valores de exemplo. No app você usa os seus números, os materiais do seu estoque e as taxas que você paga.</p>
+      </form>
+    </div>
+
+    <div class="cta">
+      <a class="btn js-buy" href="#oferta">Sim, quero o Ateliê Lucrativo</a>
+      <a class="no js-no" href="#">Não, obrigada. Quero só as receitas.</a>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap why">
+    <div>
+      <h2>O bebê não espera. A encomenda precisa estar pronta antes.</h2>
+      <p>Porta-maternidade tem data marcada. Cada pedido fica com o dia da entrega, quanto a cliente já pagou de sinal e o que falta. O app avisa quando o prazo está chegando e marca em vermelho o que atrasou.</p>
+      <p>Quando a cliente pergunta o preço, você manda o link do seu catálogo. Ela escolhe e chama no seu WhatsApp. Custos e lucros nunca aparecem para ela.</p>
+    </div>
+    <div class="phones">
+      <figure class="phone"><img src="img/encomendas.jpg" alt="Lista de encomendas organizadas pela data de entrega, com uma atrasada marcada em vermelho" loading="lazy" width="390" height="800"><figcaption><b>Entregas por data</b>O que atrasou aparece primeiro.</figcaption></figure>
+      <figure class="phone"><img src="img/encomenda.jpg" alt="Encomenda de um porta-maternidade ursinho com data de entrega e pagamento parcial" loading="lazy" width="390" height="800"><figcaption><b>Sinal e saldo</b>O pagamento se atualiza sozinho.</figcaption></figure>
+      <figure class="phone"><img src="img/catalogo.jpg" alt="Catálogo público com porta-maternidade, naninha e móbile e o botão para fazer encomenda" loading="lazy" width="390" height="800"><figcaption><b>Catálogo com link</b>A cliente escolhe e chama você.</figcaption></figure>
+    </div>
+  </div>
+  <p class="wrap note" style="margin-top:18px">Telas reais do app, com dados de exemplo.</p>
+</section>
+
+<section class="band feat">
+  <div class="wrap">
+    <h2>Tudo o que o ateliê precisa, no celular</h2>
+    <div class="groups">
+      <div><h3>Preço</h3><ul><li>Calculadora com material, horas, embalagem e taxas</li><li>Preço mínimo e preço sugerido</li><li>Estoque de fios e materiais com aviso de que está acabando</li></ul></div>
+      <div><h3>Pedidos</h3><ul><li>Orçamento em PDF para mandar à cliente</li><li>Encomendas com tema, cores e nome do bebê</li><li>Agenda de produção e prazos</li></ul></div>
+      <div><h3>Vendas</h3><ul><li>Catálogo digital com link e QR code</li><li>Textos prontos para Instagram e WhatsApp</li><li>Criador de artes e paletas de cores</li></ul></div>
+      <div><h3>Dinheiro</h3><ul><li>Quanto entrou, quanto saiu e quanto sobrou</li><li>Valores a receber de cada cliente</li><li>Meta do mês: quantas peças vender</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="oferta">
+  <div class="wrap offer">
+    <div>
+      <h2>Uma oferta só para quem levou as receitas</h2>
+      <p class="lead">As receitas ensinam a fazer. O Ateliê Lucrativo ajuda a vender cada peça com lucro, do primeiro pedido em diante.</p>
+      <p class="lead">Funciona no navegador do celular ou do computador, e dá para colocar na tela inicial como um aplicativo. Sem planilha e sem instalar nada da loja.</p>
+    </div>
+    <div class="box">
+      <h3>Ateliê Lucrativo</h3>
+      <p class="price" id="price"></p>
+      <p class="cond" id="cond"></p>
+      <ul>
+        <li>Calculadora de preço, estoque e produtos</li>
+        <li>Orçamentos, encomendas e agenda</li>
+        <li>Catálogo digital, textos e artes de divulgação</li>
+        <li>Financeiro e metas do mês</li>
+        <li>Acesso liberado no mesmo e-mail desta compra</li>
+      </ul>
+      <div class="cta">
+        <a class="btn js-buy" href="#oferta">Sim, quero o Ateliê Lucrativo</a>
+        <a class="no js-no" href="#">Não, obrigada. Quero só as receitas.</a>
+      </div>
+      <div class="guar">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        <p id="guar"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 style="margin-bottom:12px">Perguntas frequentes</h2>
+    <details><summary>Vou pagar de novo pelas receitas?</summary><p>Não. As receitas já estão compradas e chegam no seu e-mail. Esta oferta é só do Ateliê Lucrativo.</p></details>
+    <details><summary>Preciso entender de planilha ou de finanças?</summary><p>Não. Você responde perguntas simples, como quanto pagou no novelo e quantas horas levou, e o app faz a conta. Cada campo tem uma explicação curta ao lado.</p></details>
+    <details><summary>Serve para outras peças além de porta-maternidade?</summary><p>Serve. Naninhas, amigurumis, móbiles, bordados, laços e qualquer peça feita à mão. Você cadastra cada produto com o seu preço.</p></details>
+    <details><summary>A cliente vê quanto eu gasto ou quanto lucro?</summary><p>Não. O catálogo mostra só foto, descrição e preço. Custos, lucro, dados de outras clientes e o seu financeiro ficam só com você.</p></details>
+    <details><summary>Como recebo o acesso?</summary><p>Depois da confirmação do pagamento, o acesso é liberado para o e-mail usado na compra. Você cria a sua senha e entra pelo celular ou pelo computador.</p></details>
+    <details><summary>Funciona sem internet?</summary><p>Dá para abrir o app e consultar o que já estava na tela. Para salvar pedidos e pagamentos é preciso estar conectada.</p></details>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><span>Ateliê Lucrativo</span><span id="sup"></span></div>
+</footer>
+
+<script>
+{
+  // ===== Configure aqui antes de publicar =====
+  const OFERTA = {
+    preco: "",          // ex.: "R$ 47,00"
+    precoAntes: "",     // opcional: preço cheio riscado, só se for real
+    condicao: "",       // ex.: "pagamento único" ou "por mês"
+    checkout: "",       // link do checkout desta oferta, gerado na Cakto
+    recusar: "",        // para onde vai quem clica em "Não, obrigada" (página de obrigada ou área de membros)
+    garantiaDias: 7,    // prazo de reembolso que você oferece (o mínimo por lei em compras on-line é 7 dias)
+    suporte: ""         // e-mail ou WhatsApp de suporte, se quiser mostrar no rodapé
+  };
+  // =============================================
+
+  const $ = (id) => document.getElementById(id);
+  const brl = (v, cents = true) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+
+  const missing = [];
+  if (!OFERTA.preco) missing.push("preço");
+  if (!OFERTA.checkout) missing.push("link do checkout");
+  if (!OFERTA.recusar) missing.push("link do botão \"Não, obrigada\"");
+  if (missing.length) { $("cfg").hidden = false; $("cfg").textContent = "Falta configurar antes de publicar: " + missing.join(", ") + ". Os campos ficam no início do script desta página."; }
+
+  $("price").textContent = OFERTA.preco || "Preço a definir";
+  $("cond").textContent = "";
+  if (OFERTA.precoAntes) { const s = document.createElement("span"); s.className = "was"; s.textContent = "de " + OFERTA.precoAntes; $("cond").append(s, " "); }
+  $("cond").append(OFERTA.condicao || "");
+  $("guar").textContent = `Se não for para você, peça o reembolso em até ${OFERTA.garantiaDias} dias depois da compra e receba o valor de volta.`;
+  $("sup").textContent = OFERTA.suporte ? "Suporte: " + OFERTA.suporte : "";
+
+  document.querySelectorAll(".js-buy").forEach((a) => {
+    if (OFERTA.checkout) a.href = OFERTA.checkout;
+    else { a.setAttribute("aria-disabled", "true"); a.title = "Link do checkout ainda não configurado"; a.addEventListener("click", (e) => { e.preventDefault(); $("cfg").scrollIntoView({ block: "start" }); }); }
+  });
+  document.querySelectorAll(".js-no").forEach((a) => {
+    if (OFERTA.recusar) a.href = OFERTA.recusar;
+    else a.addEventListener("click", (e) => { e.preventDefault(); $("cfg").scrollIntoView({ block: "start" }); });
+  });
+
+  // Mesma fórmula do app: preço = custo ÷ (1 − lucro − taxas)
+  const FEE = 0.04;
+  const ids = ["mat", "hrs", "rate", "mar"];
+  const fmt = { mat: (v) => brl(v, false), hrs: (v) => v + (v == 1 ? " hora" : " horas"), rate: (v) => brl(v, false) + "/h", mar: (v) => v + "%" };
+  let lastPrice = 0;
+  function calc() {
+    const v = Object.fromEntries(ids.map((k) => [k, Number($(k).value)]));
+    ids.forEach((k) => { const el = $(k); $(k + "O").textContent = fmt[k](v[k]); el.style.setProperty("--p", ((v[k] - el.min) / (el.max - el.min)) * 100 + "%"); });
+    const cost = v.mat + v.hrs * v.rate;
+    const price = Math.ceil(cost / (1 - v.mar / 100 - FEE) - 1e-9);
+    const fee = price * FEE, profit = price - cost - fee;
+    $("tagPrice").textContent = brl(price, false);
+    $("tagProfit").textContent = "lucro de " + brl(profit, false);
+    $("sCost").textContent = brl(cost); $("sFee").textContent = brl(fee); $("sProfit").textContent = brl(profit);
+    const now = Number(String($("now").value).replace(/[^\d,.]/g, "").replace(/\.(?=\d{3})/g, "").replace(",", "."));
+    const msg = $("nowMsg");
+    if (!(now > 0)) msg.textContent = "Digite o valor que você cobra hoje por uma peça parecida.";
+    else {
+      const left = now - v.mat - now * FEE, perHour = left / v.hrs;
+      msg.textContent = "";
+      if (left <= 0) { const s = document.createElement("strong"); s.textContent = "Você paga para trabalhar: "; msg.append(s, `cobrando ${brl(now)}, o valor não cobre nem o material e a taxa.`); }
+      else if (now < price) { const s = document.createElement("strong"); s.textContent = brl(perHour) + " por hora"; msg.append(`Cobrando ${brl(now)}, sobram `, s, ` de trabalho e nenhum lucro para o ateliê. Faltam ${brl(price - now)} para o preço sugerido.`); }
+      else msg.textContent = `Cobrando ${brl(now)}, você cobre os custos e ainda tem lucro. Ótimo preço.`;
+    }
+    if (lastPrice && price !== lastPrice) { const t = $("tag"); t.classList.remove("swing"); void t.getBoundingClientRect(); t.classList.add("swing"); setTimeout(() => t.classList.remove("swing"), 260); }
+    lastPrice = price;
+  }
+  ids.forEach((k) => $(k).addEventListener("input", calc));
+  $("now").addEventListener("input", calc);
+  calc();
+}
+</script>
+</body>
+</html>
