@@ -34,7 +34,9 @@ endereço `https://seu-site.netlify.app`. Troque o mesmo endereço em `robots.tx
 
 ## Design
 
-Versão editorial (2026-12): tipografia Bricolage Grotesque + DM Sans, paleta off-white, preto, vermelho-tomate e mostarda, seções numeradas, opções apresentadas como um cardápio em linhas, Pão da Sexta em fundo escuro com contagem regressiva real até a próxima sexta, barra fixa “Faça sua encomenda” no celular e botão flutuante no desktop.
+Versão divertida (2026-12): topo vermelho-tomate com borda “derretendo” no creme, tipografia arredondada Bagel Fat One + Outfit, paleta vermelho, creme, bege, chocolate e amarelo. Os produtos aparecem como **fotos recortadas, sem fundo** (`assets/png/*.webp`, com transparência), flutuando sobre a página. “Nossas opções” é um carrossel com abas, setas e arraste no celular (moldura vermelha inclinada), seguido de fitas com os nomes dos itens, Pão da Sexta em amarelo com contagem regressiva real, grade de eventos com cards bege, barra fixa “Faça sua encomenda” no celular e botão flutuante no desktop.
+
+**Trocar as fotos recortadas:** cada categoria em `js/config.js` tem o campo `recorte`. Use uma foto real do produto com fundo removido (PNG ou WebP transparente — ex.: remove.bg, Canva “Removedor de fundo” ou o app de Fotos do celular) e salve em `assets/png/`. As fotos recortadas atuais derivam das fotos ilustrativas listadas em `creditos.html`.
 
 Movimento e detalhes seguem as skills de Emil Kowalski guardadas em `.claude/skills/` (ver `.claude/skills/pagina-de-vendas/SKILL.md`): só `transform`/`opacity`/`clip-path`, curvas fortes, hover só em mouse, `prefers-reduced-motion` respeitado.
 

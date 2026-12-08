@@ -59,27 +59,28 @@ window.SITE_CONFIG = {
      nome      → título do card (também vai na mensagem do WhatsApp)
      itens     → nomes exibidos no card
      botao     → texto do botão (opcional)
+     recorte   → foto do produto SEM FUNDO (PNG/WebP transparente) usada no carrossel
   -------------------------------------------------------------------------- */
   categorias: [
     { id: "fritos", nome: "Salgados fritos",
       descricao: "Crocantes por fora, macios por dentro. Perfeitos para festas e lanches.",
-      imagem: "assets/img/risole.webp",
+      imagem: "assets/img/risole.webp", recorte: "assets/png/risole.webp",
       itens: ["Mini risole", "Mini enroladinho de salsicha"] },
     { id: "assados", nome: "Salgados assados",
       descricao: "Massas leves e douradas, recheios generosos e sabor de forno caseiro.",
-      imagem: "assets/img/pastel-assado.webp",
+      imagem: "assets/img/pastel-assado.webp", recorte: "assets/png/esfiha.webp",
       itens: ["Mini enrolado de salsicha", "Mini esfiha", "Hambúrguer (recheio de hambúrguer e tomate)", "Mini pastel assado", "Joelho"] },
     { id: "tortas", nome: "Tortas",
       descricao: "Tortas caseiras que reúnem a família em volta da mesa.",
-      imagem: "assets/img/torta-frango.webp",
+      imagem: "assets/img/torta-frango.webp", recorte: "assets/png/tortas.webp",
       itens: ["Torta de frango", "Torta salgada caseira"] },          // [EDITAR] tortas que vocês fazem
     { id: "pudins", nome: "Pudins",
       descricao: "Cremosos, lisinhos e com aquela calda de caramelo brilhante.",
-      imagem: "assets/img/pudim.webp",
+      imagem: "assets/img/pudim.webp", recorte: "assets/png/pudim.webp",
       itens: ["Pudim de leite condensado"] },                         // [EDITAR] pudins que vocês fazem
     { id: "paes", nome: "Pão caseiro",
       descricao: "Feito toda sexta-feira, somente por reserva.",
-      imagem: "assets/img/pao-forma.webp",
+      imagem: "assets/img/pao-forma.webp", recorte: "assets/png/pao-forma.webp",
       itens: ["Pão caseiro tradicional"],
       botao: "Reservar pão da sexta", link: "#pao-da-sexta" },
   ],

@@ -84,12 +84,6 @@
     });
     $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-    if (C.negocio.logo) {
-      $$("[data-logo]").forEach(function (el) {
-        el.innerHTML = '<img src="' + esc(C.negocio.logo) + '" alt="" width="48" height="48">';
-      });
-    }
-
     var ig = (C.contato.instagram || "").replace(/^@/, "");
     $$("[data-ig-link]").forEach(function (a) { a.href = "https://www.instagram.com/" + (ig ? encodeURIComponent(ig) + "/" : ""); });
     $$("[data-ig-handle]").forEach(function (el) { el.textContent = ig ? "@" + ig : "@seuperfil"; });
@@ -129,26 +123,106 @@
     document.head.appendChild(s);
   }
 
-  /* ========================================================= NOSSAS OPÇÕES */
+  /* ========================================================= NOSSAS OPÇÕES
+     Carrossel: abas por categoria, foto recortada (sem fundo) sobre a moldura
+     vermelha inclinada, setas e arraste no celular. */
+  var prodIndex = 0, prodSeen = {}, prodVisible = false;
   function renderOptions() {
-    $("[data-options]").innerHTML = C.categorias.map(function (c, i) {
-      var itens = (c.itens || []).map(function (it) { return "<li>" + icon("i-wheat") + "<span>" + esc(it) + "</span></li>"; }).join("");
+    var cats = C.categorias;
+    var root = $("[data-options]");
+    var tabs = cats.map(function (c, i) {
+      return '<button type="button" class="prod-tab" role="tab" id="pt-' + i + '" aria-controls="pp-' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + esc(c.nome) + "</button>";
+    }).join("");
+    var imgs = cats.map(function (c, i) {
+      return '<img class="prod-img cut' + (i === 0 ? " is-active" : "") + '" src="' + esc(c.recorte || c.imagem) + '" alt="' + esc(c.nome) + '"' + (i ? ' loading="lazy"' : "") + ' draggable="false">';
+    }).join("");
+    var infos = cats.map(function (c, i) {
+      var itens = (c.itens || []).map(function (it) { return "<li>" + icon("i-wheat") + esc(it) + "</li>"; }).join("");
       var btn = c.link
-        ? '<a class="menu-link" href="' + esc(c.link) + '">' + esc(c.botao || "Reservar") + icon("i-arrow") + "</a>"
-        : '<a class="btn btn-primary" href="#" data-order-cat="' + esc(c.nome) + '">' + icon("i-whatsapp") + esc(c.botao || "Encomendar " + c.nome.toLowerCase()) + "</a>";
+        ? '<a class="btn btn-red btn-lg" href="' + esc(c.link) + '">' + icon("i-calendar") + esc(c.botao || "Reservar") + "</a>"
+        : '<a class="btn btn-red btn-lg" href="#" data-order-cat="' + esc(c.nome) + '">' + icon("i-whatsapp") + esc(c.botao || "Faça sua encomenda") + "</a>";
       return (
-        '<article class="menu-row reveal" data-cat="' + esc(c.id) + '">' +
-          '<div class="menu-media"><img src="' + esc(c.imagem) + '" alt="' + esc(c.nome) + '" loading="lazy" width="800" height="600">' +
-            '<span class="menu-num">' + pad(i + 1) + "</span></div>" +
-          '<div class="menu-head"><h3>' + esc(c.nome) + "</h3><p>" + esc(c.descricao) + "</p></div>" +
-          '<div class="menu-side"><ul class="menu-items" aria-label="Opções de ' + esc(c.nome) + '">' + itens + "</ul>" + btn + "</div>" +
-        "</article>"
+        '<div class="prod-info' + (i === 0 ? " is-active" : "") + '" role="tabpanel" id="pp-' + i + '" aria-labelledby="pt-' + i + '" data-cat="' + esc(c.id) + '">' +
+          '<p class="prod-count">' + pad(i + 1) + " / " + pad(cats.length) + "</p>" +
+          "<h3>" + esc(c.nome) + "</h3><p>" + esc(c.descricao) + "</p>" +
+          '<ul class="prod-items" aria-label="Opções de ' + esc(c.nome) + '">' + itens + "</ul>" + btn +
+        "</div>"
       );
     }).join("");
-    $$("[data-order-cat]").forEach(function (a) {
+    root.innerHTML =
+      '<div class="prod-tabs" role="tablist" aria-label="Categorias">' + tabs + "</div>" +
+      '<div class="prod-body">' +
+        '<div class="prod-stage" data-prod-stage><div class="prod-frame" aria-hidden="true"></div>' + imgs +
+          '<button type="button" class="prod-nav prod-prev" data-prod-step="-1" aria-label="Opção anterior">' + icon("i-left") + "</button>" +
+          '<button type="button" class="prod-nav prod-next" data-prod-step="1" aria-label="Próxima opção">' + icon("i-right") + "</button>" +
+        "</div>" +
+        '<div><div class="prod-infos">' + infos + "</div>" +
+          '<ul class="prod-badges">' +
+            '<li><span class="badge-ico">' + icon("i-hand") + "</span>Feito à mão</li>" +
+            '<li><span class="badge-ico">' + icon("i-heart") + "</span>Receita de família</li>" +
+            '<li><span class="badge-ico">' + icon("i-calendar") + "</span>Sob encomenda</li>" +
+          "</ul></div>" +
+      "</div>";
+
+    $$("[data-order-cat]", root).forEach(function (a) {
       var nome = a.getAttribute("data-order-cat");
       bindWa(a, MSG.categoria(nome), "encomenda_" + nome);
     });
+    setProd(0, false);
+
+    root.addEventListener("click", function (e) {
+      var t = e.target.closest(".prod-tab");
+      if (t) { setProd(+t.id.slice(3), false); return; }
+      var s = e.target.closest("[data-prod-step]");
+      if (s) setProd(prodIndex + +s.getAttribute("data-prod-step"), false);
+    });
+    $(".prod-tabs", root).addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      setProd(prodIndex + d, true);
+    });
+    // arraste horizontal na foto (o rolar vertical continua livre: touch-action: pan-y)
+    var stage = $("[data-prod-stage]", root), x0 = null, y0 = null;
+    stage.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) setProd(prodIndex + (dx < 0 ? 1 : -1), false);
+      x0 = null;
+    });
+  }
+  function setProd(i, focusTab) {
+    var n = C.categorias.length;
+    prodIndex = (i + n) % n;
+    $$(".prod-tab").forEach(function (t, k) {
+      var on = k === prodIndex;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focusTab) t.focus();
+      if (on && t.parentElement.scrollWidth > t.parentElement.clientWidth) {
+        t.parentElement.scrollTo({ left: t.offsetLeft - 24, behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    });
+    $$(".prod-img").forEach(function (img, k) {
+      img.classList.toggle("is-active", k === prodIndex);
+      img.style.setProperty("--o", k < prodIndex ? -1 : 1);
+    });
+    $$(".prod-info").forEach(function (p, k) {
+      var on = k === prodIndex;
+      p.classList.toggle("is-active", on);
+      if (on) p.removeAttribute("aria-hidden"); else p.setAttribute("aria-hidden", "true");
+      $$("a", p).forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+    });
+    viewProd();
+  }
+  // ViewContent: cada categoria exibida no carrossel enquanto ele está na tela (uma vez por visita)
+  function viewProd() {
+    if (!prodVisible) return;
+    var c = C.categorias[prodIndex];
+    if (prodSeen[c.id]) return;
+    prodSeen[c.id] = true;
+    track("ViewContent", { content_category: c.id, content_type: "product_group" });
   }
 
   /** Faixa decorativa com os itens reais da configuração (duplicada para o loop). */
@@ -159,6 +233,12 @@
     C.categorias.forEach(function (c) { (c.itens || []).forEach(function (it) { nomes.push(it.replace(/\s*\(.*\)$/, "")); }); });
     var group = '<div class="marquee-group">' + nomes.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div>";
     t.innerHTML = group + group;
+    var b = $("[data-marquee-b]");
+    if (b) {
+      var frases = ["Feito com carinho", "Receitas de família", "Sob encomenda", "Pão toda sexta", "Fritos e assados"];
+      var gb = '<div class="marquee-group">' + frases.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div>";
+      b.innerHTML = gb + gb + gb + gb;
+    }
   }
 
   /* ========================================================= PÃO DA SEXTA */
@@ -393,9 +473,7 @@
     ? new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          // .reveal-img começa recortada (clip-path), então observamos o container dela
-          var t = en.target.__revealChild || en.target;
-          t.classList.add("is-in");
+          en.target.classList.add("is-in");
           revealIO.unobserve(en.target);
         });
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 })
@@ -404,25 +482,15 @@
     $$(".reveal:not(.is-in)", root).forEach(function (el) {
       if (revealIO) revealIO.observe(el); else el.classList.add("is-in");
     });
-    $$(".reveal-img:not(.is-in)", root).forEach(function (el) {
-      if (!revealIO) { el.classList.add("is-in"); return; }
-      var host = el.parentElement;
-      host.__revealChild = el;
-      revealIO.observe(host);
-    });
   }
 
-  // ViewContent: cada grupo de produtos visto (uma vez por visita)
   function observeViews() {
-    if (!("IntersectionObserver" in window)) return;
-    var viewIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        viewIO.unobserve(en.target);
-        track("ViewContent", { content_category: en.target.getAttribute("data-cat"), content_type: "product_group" });
-      });
-    }, { threshold: 0.6 });
-    $$("[data-cat]").forEach(function (el) { viewIO.observe(el); });
+    var stage = $("[data-prod-stage]");
+    if (!("IntersectionObserver" in window)) { prodVisible = true; viewProd(); return; }
+    new IntersectionObserver(function (entries) {
+      prodVisible = entries[0].isIntersecting;
+      viewProd();
+    }, { threshold: 0.6 }).observe(stage);
   }
 
   /* ================================================================ INÍCIO */
