@@ -100,6 +100,11 @@
     var next = nextBakeDay();
     $$("[data-next-thursday]").forEach(function (el) { el.textContent = longDate(next); });
     $$("[data-next-thursday-short]").forEach(function (el) { el.textContent = "Quinta, " + ddmm(next); });
+    var dias = Math.round((next - today()) / 864e5);
+    var plural = new Intl.PluralRules("pt-BR").select(dias) === "one";
+    $$("[data-countdown]").forEach(function (el) {
+      el.textContent = dias === 1 ? "É amanhã!" : "Faltam " + dias + (plural ? " dia" : " dias");
+    });
     if (C.paoDaQuinta.prazoReserva) $("[data-pao-prazo]").textContent = C.paoDaQuinta.prazoReserva;
 
     if (!n && /[?&]debug=1/.test(location.search)) console.warn("[config] Número de WhatsApp não configurado em js/config.js");
@@ -129,17 +134,14 @@
     $("[data-options]").innerHTML = C.categorias.map(function (c, i) {
       var itens = (c.itens || []).map(function (it) { return "<li>" + icon("i-wheat") + "<span>" + esc(it) + "</span></li>"; }).join("");
       var btn = c.link
-        ? '<a class="btn btn-gold" href="' + esc(c.link) + '">' + icon("i-calendar") + esc(c.botao || "Reservar") + "</a>"
-        : '<a class="btn btn-primary" href="#" data-order-cat="' + esc(c.nome) + '">' + icon("i-whatsapp") + esc(c.botao || "Encomendar pelo WhatsApp") + "</a>";
+        ? '<a class="menu-link" href="' + esc(c.link) + '">' + esc(c.botao || "Reservar") + icon("i-arrow") + "</a>"
+        : '<a class="btn btn-primary" href="#" data-order-cat="' + esc(c.nome) + '">' + icon("i-whatsapp") + esc(c.botao || "Encomendar " + c.nome.toLowerCase()) + "</a>";
       return (
-        '<article class="opt-card reveal" style="--d:' + i * 70 + 'ms" data-cat="' + esc(c.id) + '">' +
-          '<div class="opt-img"><img src="' + esc(c.imagem) + '" alt="' + esc(c.nome) + '" loading="lazy" width="800" height="600"></div>' +
-          '<div class="opt-body">' +
-            "<h3>" + esc(c.nome) + "</h3>" +
-            "<p>" + esc(c.descricao) + "</p>" +
-            '<ul class="opt-items">' + itens + "</ul>" +
-            btn +
-          "</div>" +
+        '<article class="menu-row reveal" data-cat="' + esc(c.id) + '">' +
+          '<div class="menu-media"><img src="' + esc(c.imagem) + '" alt="' + esc(c.nome) + '" loading="lazy" width="800" height="600">' +
+            '<span class="menu-num">' + pad(i + 1) + "</span></div>" +
+          '<div class="menu-head"><h3>' + esc(c.nome) + "</h3><p>" + esc(c.descricao) + "</p></div>" +
+          '<div class="menu-side"><ul class="menu-items" aria-label="Opções de ' + esc(c.nome) + '">' + itens + "</ul>" + btn + "</div>" +
         "</article>"
       );
     }).join("");
@@ -147,6 +149,16 @@
       var nome = a.getAttribute("data-order-cat");
       bindWa(a, MSG.categoria(nome), "encomenda_" + nome);
     });
+  }
+
+  /** Faixa decorativa com os itens reais da configuração (duplicada para o loop). */
+  function renderMarquee() {
+    var t = $("[data-marquee]");
+    if (!t) return;
+    var nomes = [];
+    C.categorias.forEach(function (c) { (c.itens || []).forEach(function (it) { nomes.push(it.replace(/\s*\(.*\)$/, "")); }); });
+    var group = '<div class="marquee-group">' + nomes.map(function (n) { return "<span>" + esc(n) + "</span>"; }).join("") + "</div>";
+    t.innerHTML = group + group;
   }
 
   /* ========================================================= PÃO DA QUINTA */
@@ -203,14 +215,14 @@
   function renderGallery() {
     $("[data-gallery]").innerHTML = C.galeria.map(function (g, i) {
       return (
-        '<button type="button" class="g-item reveal" style="--d:' + (i % 4) * 60 + 'ms" data-lb="' + i + '" aria-label="Ampliar foto: ' + esc(g.legenda) + '">' +
+        '<button type="button" class="g-item" data-lb="' + i + '" aria-label="Ampliar foto: ' + esc(g.legenda) + '">' +
           '<img src="' + esc(g.imagem) + '" alt="' + esc(g.legenda) + '" loading="lazy">' +
           '<span class="g-cap"><small>' + esc(g.tag || "") + "</small>" + esc(g.legenda) + "</span>" +
-          '<span class="g-zoom">' + icon("i-zoom") + "</span>" +
         "</button>"
       );
     }).join("");
 
+    $("[data-gallery]").classList.add("reveal");
     var lb = $("[data-lightbox]");
     $("[data-gallery]").addEventListener("click", function (e) {
       var b = e.target.closest("[data-lb]");
@@ -261,7 +273,7 @@
     var ig = (C.contato.instagram || "").replace(/^@/, "");
     var href = "https://www.instagram.com/" + (ig ? encodeURIComponent(ig) + "/" : "");
     $("[data-insta]").innerHTML = C.instagramFotos.slice(0, 6).map(function (src, i) {
-      return '<a href="' + href + '" target="_blank" rel="noopener" class="ig-tile" style="--d:' + i * 50 + 'ms" aria-label="Ver no Instagram">' +
+      return '<a href="' + href + '" target="_blank" rel="noopener" class="ig-tile" aria-label="Ver no Instagram">' +
         '<img src="' + esc(src) + '" alt="" loading="lazy">' + icon("i-instagram") + "</a>";
     }).join("");
   }
@@ -315,53 +327,88 @@
   }
 
   /* ========================================================== CABEÇALHO */
+  var DESKTOP_NAV = 1040;
   function bindHeader() {
     var header = $(".site-header");
-    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 10); };
+    var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     var toggle = $(".menu-toggle");
-    var nav = $("#menu-principal");
     var setMenu = function (open) {
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
       document.body.classList.toggle("menu-open", open);
     };
     toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
-    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    $("#menu-principal").addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setMenu(false); toggle.focus(); }
     });
-    window.addEventListener("resize", function () { if (window.innerWidth > 980) setMenu(false); });
+    window.addEventListener("resize", function () { if (window.innerWidth >= DESKTOP_NAV) setMenu(false); });
 
     // link ativo conforme a seção visível
-    var links = $$(".main-nav a[href^='#']:not(.nav-cta)");
+    var links = $$(".main-nav li a[href^='#']");
     var map = {};
     links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {
           if (!en.isIntersecting) return;
-          var id = en.target.id === "categorias" ? "cardapio" : en.target.id === "contato" ? "contato" : en.target.id;
-          if (!map[id]) return;
-          links.forEach(function (a) { a.classList.toggle("is-active", a === map[id]); a.removeAttribute("aria-current"); });
-          map[id].setAttribute("aria-current", "true");
+          links.forEach(function (a) { a.removeAttribute("aria-current"); });
+          if (map[en.target.id]) map[en.target.id].setAttribute("aria-current", "true");
         });
       }, { rootMargin: "-45% 0px -50% 0px" });
-      ["inicio", "categorias", "cardapio", "pao-da-quinta", "sobre", "eventos", "contato"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+      ["inicio", "cardapio", "pao-da-quinta", "eventos", "como-funciona", "sobre", "galeria", "instagram", "faq", "contato"].forEach(function (id) {
+        var el = document.getElementById(id); if (el) io.observe(el);
+      });
     }
+  }
+
+  /* Ação fixa: aparece depois que os botões do topo saem da tela e
+     some quando o CTA final ou o rodapé já mostram a mesma ação. */
+  function bindStickyOrder() {
+    var bar = $("[data-order-bar]"), fab = $("[data-wa-float]");
+    if (!("IntersectionObserver" in window)) { bar.classList.add("is-visible"); fab.classList.add("is-visible"); return; }
+    var heroGone = false, endInView = false;
+    var sync = function () {
+      var on = heroGone && !endInView;
+      [bar, fab].forEach(function (el) { el.classList.toggle("is-visible", on); });
+      bar.querySelector("a").tabIndex = on ? 0 : -1;
+      fab.tabIndex = on ? 0 : -1;
+    };
+    new IntersectionObserver(function (en) { heroGone = !en[0].isIntersecting && en[0].boundingClientRect.top < 0; sync(); })
+      .observe($("[data-hero-ctas]"));
+    var ends = $$("[data-final-cta], #contato");
+    var seen = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+      endInView = seen.size > 0; sync();
+    });
+    ends.forEach(function (el) { io.observe(el); });
   }
 
   /* ========================================================== ANIMAÇÕES */
   var revealIO = "IntersectionObserver" in window && !reduceMotion
     ? new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); revealIO.unobserve(en.target); } });
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          // .reveal-img começa recortada (clip-path), então observamos o container dela
+          var t = en.target.__revealChild || en.target;
+          t.classList.add("is-in");
+          revealIO.unobserve(en.target);
+        });
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 })
     : null;
   function observeReveal(root) {
     $$(".reveal:not(.is-in)", root).forEach(function (el) {
       if (revealIO) revealIO.observe(el); else el.classList.add("is-in");
+    });
+    $$(".reveal-img:not(.is-in)", root).forEach(function (el) {
+      if (!revealIO) { el.classList.add("is-in"); return; }
+      var host = el.parentElement;
+      host.__revealChild = el;
+      revealIO.observe(host);
     });
   }
 
@@ -382,6 +429,7 @@
   document.documentElement.classList.add("js");
   applyConfig();
   renderOptions();
+  renderMarquee();
   bindPao();
   bindWhatsAppLinks();
   renderGallery();
@@ -390,6 +438,7 @@
   renderFAQ();
   renderFamilyPhoto();
   bindHeader();
+  bindStickyOrder();
   observeReveal(document);
   observeViews();
 })();

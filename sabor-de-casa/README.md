@@ -32,6 +32,12 @@ Também precisam ser editados à mão, em `index.html` (são lidos pelo WhatsApp
 antes do JavaScript rodar): `<title>`, `meta description`, as tags `og:*` e o
 endereço `https://seu-site.netlify.app`. Troque o mesmo endereço em `robots.txt` e `sitemap.xml`.
 
+## Design
+
+Versão editorial (2026-12): tipografia Fraunces + Manrope, seções numeradas, opções apresentadas como um cardápio em linhas, Pão da Quinta em fundo escuro com contagem regressiva real até a próxima quinta, barra fixa “Faça sua encomenda” no celular e botão flutuante no desktop.
+
+Movimento e detalhes seguem as skills de Emil Kowalski guardadas em `.claude/skills/` (ver `.claude/skills/pagina-de-vendas/SKILL.md`): só `transform`/`opacity`/`clip-path`, curvas fortes, hover só em mouse, `prefers-reduced-motion` respeitado.
+
 ## Publicar no Netlify
 
 1. Em *Add new site → Import from Git*, escolha este repositório.

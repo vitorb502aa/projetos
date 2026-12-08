@@ -97,6 +97,7 @@ window.SITE_CONFIG = {
     { imagem: "assets/img/pudim-individual.webp", legenda: "Pudim para ocasiões especiais", tag: "Encomendas" },
     { imagem: "assets/img/risole.webp",           legenda: "Mini risoles", tag: "Salgados" },
     { imagem: "assets/img/paes-cesta.webp",       legenda: "Pães para a mesa da família", tag: "Pães" },
+    { imagem: "assets/img/joelho.webp",           legenda: "Salgados assados na caixa", tag: "Encomendas" },
   ],
 
   /* -------------------------------------------------------------- INSTAGRAM */

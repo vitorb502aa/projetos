@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- [EDITAR] Título, descrição e cidade: aparecem no Google e no WhatsApp. -->
   <title>Sabor de Casa | Salgados, tortas, pudins e pães caseiros sob encomenda</title>
-  <meta name="claude:search" content="Site de encomendas de uma cozinha artesanal em família: salgados fritos e assados, tortas, pudins e pão caseiro de quinta-feira. O visitante vê as opções e faz a encomenda pelo WhatsApp com um toque. Visual quente em creme, marrom e terracota, com fotos de comida.">
+  <meta name="claude:search" content="Site de encomendas de uma cozinha artesanal em família: salgados fritos e assados, tortas, pudins e pão caseiro de quinta-feira. O visitante vê as opções e faz a encomenda pelo WhatsApp com um toque. Visual editorial quente em creme, marrom e terracota, com fotos grandes de comida.">
   <meta name="description" content="Salgados fritos e assados, tortas caseiras, pudins e pães de quinta-feira feitos sob encomenda por uma família apaixonada por cozinha. Faça sua encomenda pelo WhatsApp.">
-  <meta name="theme-color" content="#542C1D">
+  <meta name="theme-color" content="#FFF3E0">
   <link rel="canonical" href="https://seu-site.netlify.app/">
 
   <!-- Compartilhamento (WhatsApp, Facebook, Instagram) -->
@@ -27,8 +27,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/pudim.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/enroladinho.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -38,13 +38,10 @@
   <!-- Ícones (sprite SVG) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1L6 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
       <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
-      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
       <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
       <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
@@ -81,9 +78,9 @@
   </svg>
 
   <!-- ===================================================== CABEÇALHO -->
-  <header class="site-header" id="topo">
-    <div class="container header-inner">
-      <a href="#inicio" class="brand" aria-label="Página inicial">
+  <header class="site-header">
+    <div class="container header-bar">
+      <a href="#inicio" class="brand" aria-label="Sabor de Casa — página inicial">
         <span class="brand-logo" data-logo><svg aria-hidden="true"><use href="#logo-mark"/></svg></span>
         <span class="brand-text">
           <strong data-cfg="negocio.nome">Sabor de Casa</strong>
@@ -93,160 +90,157 @@
 
       <nav class="main-nav" id="menu-principal" aria-label="Menu principal">
         <ul>
-          <li><a href="#inicio" class="is-active">Início</a></li>
-          <li><a href="#cardapio">Nossas opções</a></li>
-          <li><a href="#pao-da-quinta">Pão da Quinta</a></li>
-          <li><a href="#sobre">Sobre nós</a></li>
-          <li><a href="#eventos">Encomendas</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="#cardapio"><span class="nav-n">01</span>Nossas opções</a></li>
+          <li><a href="#pao-da-quinta"><span class="nav-n">02</span>Pão da Quinta</a></li>
+          <li><a href="#eventos"><span class="nav-n">03</span>Festas e eventos</a></li>
+          <li><a href="#sobre"><span class="nav-n">04</span>Sobre nós</a></li>
+          <li><a href="#faq"><span class="nav-n">05</span>Dúvidas</a></li>
         </ul>
-        <a href="https://wa.me/" class="btn btn-primary nav-cta" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
+        <div class="nav-foot">
+          <a href="https://wa.me/" class="btn btn-primary btn-block" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
+          <p><span data-cfg="negocio.cidade">Sua cidade – UF</span> · <a href="https://www.instagram.com/" target="_blank" rel="noopener" data-ig-link data-ig-handle>@seuperfil</a></p>
+        </div>
       </nav>
 
-      <div class="header-actions">
-        <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
-          <svg class="ico ico-open"><use href="#i-menu"/></svg>
-          <svg class="ico ico-close"><use href="#i-close"/></svg>
-        </button>
-      </div>
+      <a href="https://wa.me/" class="btn btn-primary btn-sm header-cta" aria-label="Fazer encomenda pelo WhatsApp" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg><span>Encomendar</span></a>
+      <button class="menu-toggle" type="button" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
   </header>
 
   <main id="conteudo">
     <!-- ===================================================== HERO -->
     <section class="hero" id="inicio" aria-labelledby="hero-title">
-      <svg class="sketch sketch-hero" viewBox="0 0 320 160" aria-hidden="true"><use href="#sketch-loaf"/></svg>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal"><span>Salgados</span><span>Tortas</span><span>Pudins</span><span>Pães</span></p>
-          <h1 id="hero-title" class="reveal">O verdadeiro <em>sabor caseiro</em>, feito com carinho para cada momento.</h1>
-          <p class="hero-sub reveal">Salgados crocantes, tortas irresistíveis, pudins deliciosos e pães caseiros preparados com carinho para deixar seus momentos ainda mais especiais.</p>
-          <div class="hero-ctas reveal">
+          <p class="hero-kicker intro" style="--i:0"><span class="dot" aria-hidden="true"></span>Cozinha artesanal · Sob encomenda</p>
+          <h1 id="hero-title" class="intro" style="--i:1">O verdadeiro <em>sabor caseiro</em>, feito com carinho para cada momento.</h1>
+          <p class="hero-sub intro" style="--i:2">Salgados crocantes, tortas irresistíveis, pudins deliciosos e pães caseiros preparados com carinho para deixar seus momentos ainda mais especiais.</p>
+          <div class="hero-ctas intro" style="--i:3" data-hero-ctas>
             <a href="https://wa.me/" class="btn btn-primary btn-lg" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
-            <a href="#cardapio" class="btn btn-ghost btn-lg">Ver nossas opções</a>
+            <a href="#cardapio" class="btn btn-ghost btn-lg">Ver nossas opções<svg class="ico"><use href="#i-arrow"/></svg></a>
           </div>
-          <ul class="trust reveal" aria-label="Diferenciais">
-            <li><svg class="ico"><use href="#i-hand"/></svg>Produção artesanal</li>
-            <li><svg class="ico"><use href="#i-sparkle"/></svg>Encomendas personalizadas</li>
-            <li><svg class="ico"><use href="#i-whatsapp"/></svg>Atendimento pelo WhatsApp</li>
-            <li><svg class="ico"><use href="#i-heart"/></svg>Sabor de comida caseira</li>
-          </ul>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-block"></div>
-          <figure class="hero-photo hero-photo-main"><img src="assets/img/pudim.webp" alt="" width="960" height="720" fetchpriority="high"></figure>
-          <figure class="hero-photo hero-photo-a"><img src="assets/img/enroladinho-assado.webp" alt="" width="640" height="480"></figure>
-          <figure class="hero-photo hero-photo-b"><img src="assets/img/pao-forma.webp" alt="" width="1400" height="933"></figure>
+        <div class="hero-media" aria-hidden="true">
+          <figure class="hero-arch"><img src="assets/img/enroladinho.webp" alt="" width="960" height="720" fetchpriority="high"></figure>
+          <figure class="hero-round"><img src="assets/img/pudim.webp" alt="" width="960" height="720"></figure>
           <div class="stamp">
             <svg viewBox="0 0 120 120">
               <defs><path id="stamp-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
-              <circle cx="60" cy="60" r="57" fill="#FFF3E0"/>
-              <circle cx="60" cy="60" r="54" fill="none" stroke="#542C1D" stroke-width="1"/>
               <text><textPath href="#stamp-circle">FEITO EM FAMÍLIA • 100% ARTESANAL • </textPath></text>
             </svg>
             <svg class="stamp-center"><use href="#i-wheat"/></svg>
           </div>
-          <a class="hero-note" href="#pao-da-quinta" tabindex="-1">
-            <span class="hero-note-ico"><svg class="ico"><use href="#i-calendar"/></svg></span>
-            <span><small>Próxima fornada</small><strong data-next-thursday-short>Quinta-feira</strong></span>
+          <a class="hero-ticket" href="#pao-da-quinta" tabindex="-1">
+            <span class="ticket-ico"><svg class="ico"><use href="#i-calendar"/></svg></span>
+            <span><small>Próxima fornada de pão</small><strong data-next-thursday-short>Quinta-feira</strong></span>
           </a>
         </div>
+
+        <ul class="hero-facts intro" style="--i:4" aria-label="Diferenciais">
+          <li><svg class="ico"><use href="#i-hand"/></svg><span><strong>Feito à mão</strong>em pequenas fornadas</span></li>
+          <li><svg class="ico"><use href="#i-wheat"/></svg><span><strong>Pão toda quinta</strong>somente por reserva</span></li>
+          <li><svg class="ico"><use href="#i-chat"/></svg><span><strong>Pedido fácil</strong>direto no WhatsApp</span></li>
+        </ul>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" data-marquee></div>
       </div>
     </section>
 
     <!-- ===================================================== NOSSAS OPÇÕES -->
     <section class="section options" id="cardapio" aria-labelledby="opt-title">
-      <svg class="sketch sketch-wheat" viewBox="0 0 120 220" aria-hidden="true"><use href="#sketch-wheat"/></svg>
       <div class="container">
-        <header class="section-head section-head-row reveal">
+        <header class="sec-head sec-head-split reveal">
           <div>
-            <p class="kicker">Nossas opções</p>
-            <h2 id="opt-title">Feito <em>à mão</em>, do jeitinho de casa</h2>
+            <p class="kicker"><span class="kicker-n">01</span>Nossas opções</p>
+            <h2 id="opt-title">Feito <em>à mão</em>, do jeitinho de casa.</h2>
           </div>
-          <p>Tudo é preparado sob encomenda. Veja o que fazemos e chame a gente no WhatsApp: combinamos quantidades, data e valores por lá.</p>
+          <p class="sec-lead">Tudo é preparado sob encomenda. Veja o que fazemos e chame a gente no WhatsApp: combinamos quantidades, data e valores por lá.</p>
         </header>
-        <div class="opt-grid" data-options></div>
+
+        <div class="menu-list" data-options></div>
+
         <div class="opt-cta reveal">
-          <p><strong>Já sabe o que vai querer?</strong> Fale direto com a gente.</p>
-          <a href="https://wa.me/" class="btn btn-whats btn-lg" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
+          <div>
+            <strong>Já sabe o que vai querer?</strong>
+            <span>Monte seu pedido com a gente em poucos minutos.</span>
+          </div>
+          <a href="https://wa.me/" class="btn btn-primary btn-lg" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
         </div>
       </div>
     </section>
 
     <!-- ===================================================== PÃO DA QUINTA -->
     <section class="pao" id="pao-da-quinta" aria-labelledby="pao-title">
+      <div class="pao-word" aria-hidden="true">quinta</div>
       <div class="container pao-grid">
-        <div class="pao-visual reveal">
-          <figure class="pao-photo pao-photo-1"><img src="assets/img/pao-forma.webp" alt="Pão caseiro dourado fatiado sobre tábua de madeira" loading="lazy" width="1400" height="933"></figure>
-          <figure class="pao-photo pao-photo-2"><img src="assets/img/massa-maos.webp" alt="Mãos sovando a massa do pão" loading="lazy" width="1400" height="933"></figure>
-          <div class="pao-seal" aria-hidden="true">
-            <span>Toda</span><strong>quinta</strong><span>feira</span>
+        <div class="pao-copy reveal">
+          <p class="kicker kicker-light"><span class="kicker-n">02</span>Pão da Quinta</p>
+          <h2 id="pao-title">Quinta-feira tem <em>cheirinho de pão</em> caseiro.</h2>
+          <p class="pao-sub">Toda quinta-feira preparamos nossos pães artesanais, em pequenas fornadas. Reserve o seu antecipadamente e aproveite o sabor de um pão feito com carinho.</p>
+
+          <div class="pao-next">
+            <span class="pao-next-ico"><svg class="ico"><use href="#i-calendar"/></svg></span>
+            <div>
+              <small>Próxima fornada</small>
+              <strong data-next-thursday>Quinta-feira</strong>
+            </div>
+            <span class="pao-count" data-countdown></span>
           </div>
+
+          <ol class="pao-rules">
+            <li>Feitos <strong>somente às quintas-feiras</strong>, em pequenas fornadas.</li>
+            <li>Reserva antecipada pelo WhatsApp — <span data-pao-prazo>confirmamos o prazo e a disponibilidade por lá</span>.</li>
+            <li>Retirada ou entrega combinada com você.</li>
+          </ol>
         </div>
 
-        <div class="pao-copy reveal">
-          <p class="kicker kicker-gold"><svg class="ico"><use href="#i-wheat"/></svg>Pão da Quinta · receita do nosso pai</p>
-          <h2 id="pao-title">Quinta-feira tem <em>cheirinho de pão</em> caseiro!</h2>
-          <p class="pao-sub">Toda quinta-feira, preparamos nossos pães artesanais. Reserve o seu antecipadamente e aproveite o sabor de um pão feito com carinho.</p>
+        <div class="pao-side reveal">
+          <figure class="pao-photo"><img src="assets/img/pao-forma.webp" alt="Pão caseiro dourado fatiado sobre tábua de madeira" loading="lazy" width="1400" height="933"></figure>
 
-          <div class="pao-card">
-            <div class="pao-date">
-              <svg class="ico"><use href="#i-calendar"/></svg>
-              <div>
-                <small>Próxima fornada</small>
-                <strong data-next-thursday>Quinta-feira</strong>
+          <form class="pao-card" data-pao-form novalidate>
+            <p class="pao-card-title">Reserve o seu pão</p>
+            <div class="field">
+              <label for="pao-nome">Seu nome</label>
+              <input id="pao-nome" name="nome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?" required minlength="2">
+              <span class="field-error" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <span class="label" id="pao-qtd-label">Quantidade de pães</span>
+              <div class="qty" data-pao-qty>
+                <button type="button" data-step="-1" aria-label="Diminuir quantidade"><svg class="ico"><use href="#i-minus"/></svg></button>
+                <input type="number" inputmode="numeric" min="1" max="99" value="1" aria-labelledby="pao-qtd-label">
+                <button type="button" data-step="1" aria-label="Aumentar quantidade"><svg class="ico"><use href="#i-plus"/></svg></button>
               </div>
             </div>
-            <ol class="pao-steps">
-              <li>Os pães são feitos <strong>somente às quintas-feiras</strong> e em pequenas fornadas.</li>
-              <li>Faça sua reserva com antecedência pelo WhatsApp — <span data-pao-prazo>confirmamos o prazo e a disponibilidade por lá</span>.</li>
-              <li>Combinamos com você a retirada ou entrega do seu pão.</li>
-            </ol>
-
-            <form class="pao-form" data-pao-form novalidate>
-              <div class="field">
-                <label for="pao-nome">Seu nome</label>
-                <input id="pao-nome" name="nome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?" required minlength="2">
-                <span class="field-error" aria-live="polite"></span>
-              </div>
-              <div class="field">
-                <span class="label" id="pao-qtd-label">Quantidade de pães</span>
-                <div class="qty qty-lg" data-pao-qty>
-                  <button type="button" data-step="-1" aria-label="Diminuir quantidade"><svg class="ico"><use href="#i-minus"/></svg></button>
-                  <input type="number" inputmode="numeric" min="1" max="99" value="1" aria-labelledby="pao-qtd-label">
-                  <button type="button" data-step="1" aria-label="Aumentar quantidade"><svg class="ico"><use href="#i-plus"/></svg></button>
-                </div>
-              </div>
-              <div class="pao-actions">
-                <a href="https://wa.me/" class="btn btn-gold btn-lg" data-pao-link target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Reservar meu pão</a>
-              </div>
-            </form>
-          </div>
+            <a href="https://wa.me/" class="btn btn-gold btn-lg btn-block" data-pao-link target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Reservar meu pão</a>
+            <p class="pao-note">A reserva vai direto para o nosso WhatsApp. Confirmamos a disponibilidade e o valor por lá.</p>
+          </form>
         </div>
       </div>
     </section>
 
     <!-- ===================================================== EVENTOS -->
-    <section class="section events" id="eventos" aria-labelledby="events-title">
-      <div class="container events-grid">
-        <div class="events-media reveal">
-          <figure><img src="assets/img/enroladinho.webp" alt="Bandeja com mini enroladinhos de salsicha dourados, prontos para a festa" loading="lazy" width="960" height="720"></figure>
-          <figure><img src="assets/img/pudim-individual.webp" alt="Pudim de leite com calda de caramelo" loading="lazy" width="960" height="638"></figure>
-        </div>
-        <div class="events-copy reveal">
-          <p class="kicker">Festas e eventos</p>
+    <section class="events" id="eventos" aria-labelledby="events-title">
+      <figure class="events-bg reveal-img"><img src="assets/img/paes-cesta.webp" alt="" loading="lazy" width="1400" height="788"></figure>
+      <div class="container events-inner">
+        <div class="events-card reveal">
+          <p class="kicker"><span class="kicker-n">03</span>Festas e eventos</p>
           <h2 id="events-title">Deixe seus momentos especiais ainda mais <em>saborosos</em>.</h2>
           <p>Precisa de salgados em maior quantidade, tortas para servir muita gente ou pudins para a sobremesa? Conte pra gente sobre o seu evento e montamos uma proposta sob medida.</p>
-          <ul class="occasions">
-            <li><svg class="ico"><use href="#i-cake"/></svg>Festas de aniversário</li>
+          <ul class="chips">
+            <li><svg class="ico"><use href="#i-cake"/></svg>Aniversários</li>
             <li><svg class="ico"><use href="#i-party"/></svg>Confraternizações</li>
-            <li><svg class="ico"><use href="#i-home"/></svg>Reuniões familiares</li>
+            <li><svg class="ico"><use href="#i-home"/></svg>Reuniões de família</li>
             <li><svg class="ico"><use href="#i-briefcase"/></svg>Eventos empresariais</li>
             <li><svg class="ico"><use href="#i-coffee"/></svg>Cafés da tarde</li>
-            <li><svg class="ico"><use href="#i-sparkle"/></svg>Celebrações especiais</li>
+            <li><svg class="ico"><use href="#i-sparkle"/></svg>Celebrações</li>
           </ul>
-          <a href="https://wa.me/" class="btn btn-primary btn-lg" data-quote target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Solicitar orçamento personalizado</a>
+          <a href="https://wa.me/" class="btn btn-primary btn-lg" data-quote target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Solicitar orçamento</a>
         </div>
       </div>
     </section>
@@ -254,22 +248,21 @@
     <!-- ===================================================== COMO FUNCIONA -->
     <section class="section how" id="como-funciona" aria-labelledby="how-title">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="sec-head sec-head-center reveal">
           <p class="kicker">Simples assim</p>
-          <h2 id="how-title">Como <em>funciona</em></h2>
+          <h2 id="how-title">Do desejo à mesa em <em>quatro passos</em>.</h2>
         </header>
-        <ol class="steps">
-          <li class="step reveal"><span class="step-n">1</span><svg class="step-ico"><use href="#i-wheat"/></svg><h3>Escolha seus produtos</h3><p>Veja nossas opções.</p></li>
-          <li class="step reveal"><span class="step-n">2</span><svg class="step-ico"><use href="#i-chat"/></svg><h3>Chame no WhatsApp</h3><p>Toque em “Faça sua encomenda”.</p></li>
-          <li class="step reveal"><span class="step-n">3</span><svg class="step-ico"><use href="#i-calendar"/></svg><h3>Combine os detalhes</h3><p>Quantidades, data e valores, direto com a gente.</p></li>
-          <li class="step reveal"><span class="step-n">4</span><svg class="step-ico"><use href="#i-heart"/></svg><h3>Aproveite</h3><p>Receba ou retire sua encomenda conforme combinado.</p></li>
+        <ol class="steps reveal">
+          <li class="step"><span class="step-n">01</span><h3>Escolha seus produtos</h3><p>Veja nossas opções e decida o que vai querer.</p></li>
+          <li class="step"><span class="step-n">02</span><h3>Chame no WhatsApp</h3><p>Toque em “Faça sua encomenda”. A mensagem já vai pronta.</p></li>
+          <li class="step"><span class="step-n">03</span><h3>Combine os detalhes</h3><p>Quantidades, data e valores, direto com a gente.</p></li>
+          <li class="step"><span class="step-n">04</span><h3>Aproveite</h3><p>Receba ou retire sua encomenda conforme combinado.</p></li>
         </ol>
       </div>
     </section>
 
     <!-- ===================================================== SOBRE -->
     <section class="section about" id="sobre" aria-labelledby="about-title">
-      <svg class="sketch sketch-pin" viewBox="0 0 260 120" aria-hidden="true"><use href="#sketch-rolling"/></svg>
       <div class="container about-grid">
         <div class="about-media reveal">
           <figure class="about-main"><img src="assets/img/paezinhos.webp" alt="Pãezinhos caseiros recém-assados na assadeira" loading="lazy" width="960" height="720"></figure>
@@ -281,15 +274,15 @@
           </figure>
         </div>
         <div class="about-copy reveal">
-          <p class="kicker">Sobre nós</p>
+          <p class="kicker"><span class="kicker-n">04</span>Sobre nós</p>
           <h2 id="about-title">Mais do que receitas, uma <em>tradição</em> feita em família.</h2>
-          <p>Acreditamos que os melhores sabores são aqueles preparados com carinho. Nosso trabalho nasce da paixão pela cozinha caseira e pela alegria de fazer parte dos momentos especiais de cada cliente.</p>
-          <p>Dos salgados aos pudins, das tortas aos pães de quinta-feira, cada encomenda carrega o cuidado e a dedicação da nossa família.</p>
-          <ul class="values">
-            <li><strong>Feito à mão</strong><span>Em pequenas quantidades</span></li>
-            <li><strong>Receitas de família</strong><span>Passadas de geração em geração</span></li>
-            <li><strong>Sob encomenda</strong><span>Preparado para o seu dia</span></li>
-          </ul>
+          <p class="about-lead">Acreditamos que os melhores sabores são aqueles preparados com carinho.</p>
+          <p>Nosso trabalho nasce da paixão pela cozinha caseira e pela alegria de fazer parte dos momentos especiais de cada cliente. Dos salgados aos pudins, das tortas aos pães de quinta-feira, cada encomenda carrega o cuidado e a dedicação da nossa família.</p>
+          <dl class="values">
+            <div><dt>Feito à mão</dt><dd>Em pequenas quantidades</dd></div>
+            <div><dt>Receitas de família</dt><dd>Passadas de geração em geração</dd></div>
+            <div><dt>Sob encomenda</dt><dd>Preparado para o seu dia</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -297,20 +290,23 @@
     <!-- ===================================================== GALERIA -->
     <section class="section gallery" id="galeria" aria-labelledby="gallery-title">
       <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">Galeria</p>
-          <h2 id="gallery-title">Um gostinho do que sai da <em>nossa cozinha</em></h2>
+        <header class="sec-head sec-head-split reveal">
+          <div>
+            <p class="kicker">Galeria</p>
+            <h2 id="gallery-title">Um gostinho do que sai da <em>nossa cozinha</em>.</h2>
+          </div>
+          <p class="sec-lead">Toque em uma foto para ver em tamanho grande.</p>
         </header>
-        <div class="gallery-grid" data-gallery></div>
       </div>
+      <div class="gallery-track" data-gallery></div>
     </section>
 
     <!-- ===================================================== DEPOIMENTOS (oculta sem avaliações reais) -->
     <section class="section testimonials" id="depoimentos" aria-labelledby="test-title" hidden>
       <div class="container">
-        <header class="section-head reveal">
+        <header class="sec-head reveal">
           <p class="kicker">Depoimentos</p>
-          <h2 id="test-title">Quem prova, <em>volta</em></h2>
+          <h2 id="test-title">Quem prova, <em>volta</em>.</h2>
         </header>
         <div class="test-grid" data-testimonials></div>
       </div>
@@ -321,9 +317,9 @@
       <div class="container insta-grid">
         <div class="insta-copy reveal">
           <p class="kicker"><svg class="ico"><use href="#i-instagram"/></svg><span data-ig-handle>@seuperfil</span></p>
-          <h2 id="insta-title">Acompanhe nossas delícias de <em>pertinho</em>!</h2>
-          <p>Novidades do cardápio, bastidores da cozinha, fornadas de quinta e as encomendas da semana — tudo por lá.</p>
-          <a class="btn btn-primary btn-lg" href="https://www.instagram.com/" target="_blank" rel="noopener" data-ig-link><svg class="ico"><use href="#i-instagram"/></svg>Seguir no Instagram</a>
+          <h2 id="insta-title">Acompanhe nossas delícias de <em>pertinho</em>.</h2>
+          <p>Novidades, bastidores da cozinha, fornadas de quinta e as encomendas da semana — tudo por lá.</p>
+          <a class="btn btn-ghost btn-lg" href="https://www.instagram.com/" target="_blank" rel="noopener" data-ig-link><svg class="ico"><use href="#i-instagram"/></svg>Seguir no Instagram</a>
         </div>
         <div class="insta-feed reveal" data-insta></div>
       </div>
@@ -332,25 +328,25 @@
     <!-- ===================================================== FAQ -->
     <section class="section faq" id="faq" aria-labelledby="faq-title">
       <div class="container faq-grid">
-        <header class="section-head reveal">
-          <p class="kicker">Dúvidas</p>
-          <h2 id="faq-title">Perguntas <em>frequentes</em></h2>
+        <header class="sec-head faq-head reveal">
+          <p class="kicker"><span class="kicker-n">05</span>Dúvidas</p>
+          <h2 id="faq-title">Perguntas <em>frequentes</em>.</h2>
           <p>Não encontrou sua resposta? Fale com a gente pelo WhatsApp.</p>
           <a href="https://wa.me/" class="btn btn-ghost" data-wa-general target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Tirar uma dúvida</a>
         </header>
-        <div class="accordion" data-faq></div>
+        <div class="accordion reveal" data-faq></div>
       </div>
     </section>
 
     <!-- ===================================================== CTA FINAL -->
-    <section class="final-cta" aria-labelledby="cta-title">
+    <section class="final-cta" aria-labelledby="cta-title" data-final-cta>
       <div class="container">
         <div class="cta-card reveal">
-          <div>
-            <h2 id="cta-title">Bateu aquela <em>vontade</em>?</h2>
-            <p>É só chamar no WhatsApp: a gente combina tudo com você.</p>
-          </div>
-          <a href="https://wa.me/" class="btn btn-gold btn-lg" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
+          <svg class="cta-sketch" viewBox="0 0 320 160" aria-hidden="true"><use href="#sketch-loaf"/></svg>
+          <p class="kicker kicker-light">Encomendas abertas</p>
+          <h2 id="cta-title">Bateu aquela <em>vontade</em>?</h2>
+          <p>É só chamar no WhatsApp: a gente combina tudo com você.</p>
+          <a href="https://wa.me/" class="btn btn-cream btn-lg" data-order target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
         </div>
       </div>
     </section>
@@ -386,14 +382,18 @@
         </ul>
       </div>
     </div>
+    <p class="footer-word" aria-hidden="true" data-cfg="negocio.nome">Sabor de Casa</p>
     <div class="container footer-bottom">
       <p>© <span data-year>2026</span> <span data-cfg="negocio.nome">Sabor de Casa</span>. Todos os direitos reservados.</p>
       <p><a href="creditos.html">Créditos das imagens</a></p>
     </div>
   </footer>
 
-  <!-- ===================================================== FLUTUANTES -->
-  <a href="https://wa.me/" class="wa-float" data-order target="_blank" rel="noopener" aria-label="Fazer encomenda pelo WhatsApp">
+  <!-- ===================================================== AÇÃO FIXA -->
+  <div class="order-bar" data-order-bar>
+    <a href="https://wa.me/" class="btn btn-primary btn-lg btn-block" data-order target="_blank" rel="noopener" tabindex="-1"><svg class="ico"><use href="#i-whatsapp"/></svg>Faça sua encomenda</a>
+  </div>
+  <a href="https://wa.me/" class="wa-float" data-order data-wa-float target="_blank" rel="noopener" aria-label="Fazer encomenda pelo WhatsApp" tabindex="-1">
     <svg class="ico"><use href="#i-whatsapp"/></svg>
   </a>
 
@@ -404,7 +404,6 @@
     <figure><img src="" alt="" data-lb-img><figcaption data-lb-cap></figcaption></figure>
     <button type="button" class="icon-btn lb-next" data-lb-next aria-label="Próxima foto"><svg class="ico"><use href="#i-right"/></svg></button>
   </div>
-
 
   <!-- Ilustrações em traço (decorativas) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
