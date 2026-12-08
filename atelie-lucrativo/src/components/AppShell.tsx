@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Logo } from "./Logo";
 import { useAccess, useProfile } from "@/hooks/auth";
 import { useOnline } from "@/hooks/data";
-import { supabase } from "@/lib/supabase";
+import { DEMO, supabase } from "@/lib/supabase";
 
 const bottom = [
   { to: "/", label: "Início", icon: Home, end: true },
@@ -87,6 +87,11 @@ export function AppShell() {
           <Logo size="sm" />
           {access?.is_admin && <NavLink to="/admin" className="inline-flex min-h-[44px] items-center gap-1 rounded-xl px-3 text-sm font-bold text-[#5B4870]"><Shield className="h-4 w-4" />Admin</NavLink>}
         </header>
+        {DEMO && (
+          <div role="status" className="bg-[#EFE7F5] px-4 py-2 text-sm font-semibold text-[#5B4870]">
+            Demonstração com dados de exemplo. Nada é salvo de verdade: ao recarregar a página, tudo volta ao início.
+          </div>
+        )}
         {!online && (
           <div role="status" className="flex items-center gap-2 bg-amber-mist px-4 py-2 text-sm font-semibold text-amber">
             <WifiOff className="h-4 w-4 shrink-0" /> Você está sem internet. Dá para consultar o que já está na tela, mas nada será salvo até a conexão voltar.

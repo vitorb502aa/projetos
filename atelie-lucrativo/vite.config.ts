@@ -4,11 +4,14 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 import path from "node:path";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // Build de demonstração (npm run build:demo): caminhos relativos e sem service worker.
+  base: mode === "demo" ? "./" : "/",
   resolve: { alias: { "@": path.resolve(__dirname, "src") } },
   plugins: [
     react(),
     VitePWA({
+      disable: mode === "demo",
       registerType: "prompt",
       includeAssets: ["favicon.svg", "apple-touch-icon.png"],
       manifest: {
@@ -40,6 +43,7 @@ export default defineConfig({
     }),
   ],
   build: {
+    outDir: mode === "demo" ? "dist-demo" : "dist",
     rollupOptions: {
       output: {
         manualChunks: {
@@ -55,4 +59,4 @@ export default defineConfig({
     include: ["tests/unit/**/*.test.ts"],
     environment: "node",
   },
-});
+}));

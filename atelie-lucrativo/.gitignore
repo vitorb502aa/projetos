@@ -8,3 +8,4 @@ playwright-report
 *.log
 *.tsbuildinfo
 dist-e2e
+dist-demo

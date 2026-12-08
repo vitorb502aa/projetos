@@ -1,12 +1,16 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const anon = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+import { DEMO_URL, demoStorage } from "@/demo/session";
+
+/** Build de demonstração: sem servidor, dados de exemplo em memória. */
+export const DEMO = import.meta.env.VITE_DEMO === "true";
+const url = DEMO ? DEMO_URL : (import.meta.env.VITE_SUPABASE_URL as string | undefined);
+const anon = DEMO ? "demo" : (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined);
 
 export const isConfigured = Boolean(url && anon);
 
 export const supabase: SupabaseClient = createClient(url || "http://localhost:54321", anon || "public-anon-key-not-set", {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" },
+  auth: DEMO ? { persistSession: true, autoRefreshToken: false, detectSessionInUrl: false, storage: demoStorage() } : { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" },
 });
 
 export const APP_URL = ((import.meta.env.VITE_APP_URL as string | undefined) || (typeof window !== "undefined" ? window.location.origin : "")).replace(/\/$/, "");

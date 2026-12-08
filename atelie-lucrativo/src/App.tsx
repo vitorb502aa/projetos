@@ -1,9 +1,9 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { AppShell } from "@/components/AppShell";
 import { Spinner, ErrorState } from "@/components/ui";
 import { useAccess, useAuth, useProfile } from "@/hooks/auth";
-import { friendlyError, isConfigured } from "@/lib/supabase";
+import { DEMO, friendlyError, isConfigured } from "@/lib/supabase";
 import { LoginPage, SignupPage, ForgotPasswordPage, SetPasswordPage, NoAccessPage } from "@/pages/auth/AuthPages";
 import { UpdatePrompt } from "@/components/UpdatePrompt";
 
@@ -37,6 +37,9 @@ const Help = lazy(() => import("@/pages/Help"));
 const Legal = lazy(() => import("@/pages/Legal"));
 const Admin = lazy(() => import("@/pages/Admin"));
 
+// A demonstração roda dentro de um quadro sem servidor próprio: rotas pelo #.
+const Router = DEMO ? HashRouter : BrowserRouter;
+
 function FullSpinner() {
   return <div className="flex min-h-[60vh] items-center justify-center"><Spinner /></div>;
 }
@@ -69,8 +72,8 @@ function NotConfigured() {
 export default function App() {
   if (!isConfigured) return <NotConfigured />;
   return (
-    <BrowserRouter>
-      <UpdatePrompt />
+    <Router>
+      {!DEMO && <UpdatePrompt />}
       <Suspense fallback={<FullSpinner />}>
         <Routes>
           <Route path="/entrar" element={<LoginPage />} />
@@ -117,6 +120,6 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
-    </BrowserRouter>
+    </Router>
   );
 }
