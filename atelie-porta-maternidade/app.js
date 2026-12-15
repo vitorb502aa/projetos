@@ -38,10 +38,10 @@
   const THEME_NOTES = {
     'Porta-maternidade': 'Bases, guirlandas, bonecas e ursinhos',
     'Safári': 'Leão, girafa, elefante',
-    'Céu e sonhos': 'Nuvem, lua e estrelas',
+    'Céu e sonhos': 'Nuvens, lua e estrelas',
     'Fazendinha e bosque': 'Ovelha, cavalo, raposa',
     'Fundo do mar': 'Baleia, polvo, tartaruga',
-    'Jardim e apliques': 'Flores, abelhas, borboleta'
+    'Jardim e apliques': 'Flores, corações, abelhas'
   };
   const LANGS = ['Todos', 'Português', 'Espanhol', 'Inglês'];
 

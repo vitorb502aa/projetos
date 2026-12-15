@@ -84,6 +84,132 @@ window.aulas = [
     "Português"
   ],
   [
+    "INkV7IYaIgw",
+    "Porta-maternidade completo do zero",
+    "Maria Sandoli",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "9H-dfsOVtCw",
+    "Boneca Flor com cabelo e laço · parte 1",
+    "Crochê da Alê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "4q6BmapZ8pg",
+    "Boneca Flor com cabelo e laço · parte 2",
+    "Crochê da Alê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "d2xeb2uKtSE",
+    "Boneca Flor com cabelo e laço · parte 3",
+    "Crochê da Alê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "-_RBKHP3CAM",
+    "Boneca Flor com cabelo e laço · parte 4",
+    "Crochê da Alê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "4YkIdMaWMGI",
+    "Boneca Juju de cabelo cacheado · parte 1",
+    "Feito a Mão Por Mari Trevisan",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "EnwUPAMMsz8",
+    "Boneca Juju de cabelo cacheado · parte 2",
+    "Feito a Mão Por Mari Trevisan",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "KWUvCs68X7o",
+    "Boneca Juju de cabelo cacheado · parte 3",
+    "Feito a Mão Por Mari Trevisan",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "FjhZQQXClv0",
+    "Boneca Lêlê de 18 cm com vestido · parte 1",
+    "Carvalho Atelier",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "Uk0Dv5Yo3bY",
+    "Boneca Lêlê de 18 cm com vestido · parte 2",
+    "Carvalho Atelier",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "-vlolshykuo",
+    "Boneca Lêlê de 18 cm com vestido · parte 3",
+    "Carvalho Atelier",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "9WktifwiDzQ",
+    "Boneca Lêlê de 18 cm com vestido · parte 4",
+    "Carvalho Atelier",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "WgeKQJPjXt4",
+    "Boneca Lêlê de 18 cm com vestido · parte 5",
+    "Carvalho Atelier",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "c4Yy_tkIXpE",
+    "Cabelo cacheado para boneca",
+    "Pingo de Algodão Ateliê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "U3q_mhyfrSo",
+    "Letras para porta-maternidade: técnica e modelagem",
+    "Naty Neves Ateliê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "Aw5f2C0bF_A",
+    "Como fazer qualquer nome ou letra",
+    "Naty Neves Ateliê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "FtGzKAmM8_Y",
+    "Nome com arame e tricotin",
+    "Dona Maria Crocheteira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "s09C9-86NWQ",
+    "Como forrar o bastidor com crochê",
+    "Novelo de Maria",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
     "bh_oR9f-IEs",
     "Mini balão brilhante para porta-maternidade",
     "Professora Andréia Torres Crochê",
@@ -462,6 +588,41 @@ window.aulas = [
     "Espanhol e inglês"
   ],
   [
+    "ZEOw3GcMaO0",
+    "Nuvem Dreamy · parte 1",
+    "Anny Servelin",
+    "Céu e sonhos",
+    "Português"
+  ],
+  [
+    "AaUvZggsPtI",
+    "Nuvem Dreamy · parte 2",
+    "Anny Servelin",
+    "Céu e sonhos",
+    "Português"
+  ],
+  [
+    "BqaTa39Hysk",
+    "Nuvem Dreamy · parte 3",
+    "Anny Servelin",
+    "Céu e sonhos",
+    "Português"
+  ],
+  [
+    "ODFwAupRQWo",
+    "Nuvem Dreamy · parte 4",
+    "Anny Servelin",
+    "Céu e sonhos",
+    "Português"
+  ],
+  [
+    "_KCFKQAdAW8",
+    "Nuvem perfeita em qualquer tamanho",
+    "Dona Maria Crocheteira",
+    "Céu e sonhos",
+    "Português"
+  ],
+  [
     "lRJydssOruQ",
     "Coelho a partir de um quadrado de crochê",
     "Ahuyama Crochet",
@@ -705,6 +866,27 @@ window.aulas = [
     "Momento crochetero",
     "Jardim e apliques",
     "Espanhol"
+  ],
+  [
+    "D6C9PKPC1Cw",
+    "Flor em amigurumi",
+    "Fofuras de Crochê por Léia Ferreira",
+    "Jardim e apliques",
+    "Português"
+  ],
+  [
+    "ANu7gFmeSss",
+    "Mini flor de crochê fácil",
+    "Maria Sandoli",
+    "Jardim e apliques",
+    "Português"
+  ],
+  [
+    "15ZN1wUj6AE",
+    "Coração de crochê super fácil",
+    "Maria Sandoli",
+    "Jardim e apliques",
+    "Português"
   ],
   [
     "9HnZMvcVU10",
