@@ -37,13 +37,41 @@ window.aulas = [
   [
     "qoGR_lgm_2s",
     "Enfeite de maternidade com coala · parte 1",
-    "Learn crochet knot",
+    "Aprenda Nó de Crochê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "9fz1h71_-S0",
+    "Enfeite de maternidade com coala · parte 2",
+    "Aprenda Nó de Crochê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "7tA0EfwEp68",
+    "Ursinho no balão para porta-maternidade · parte 1",
+    "Professora Andréia Torres Crochê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "ZfRuZOEWi74",
+    "Ursinho no balão para porta-maternidade · parte 2",
+    "Professora Andréia Torres Crochê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "YWIH0hYf_fY",
+    "Ursinho no balão para porta-maternidade · parte 3",
+    "Professora Andréia Torres Crochê",
     "Porta-maternidade",
     "Português"
   ],
   [
     "1HFQ479m48s",
-    "Como prender o ursinho no balão · parte 4",
+    "Ursinho no balão para porta-maternidade · parte 4",
     "Professora Andréia Torres Crochê",
     "Porta-maternidade",
     "Português"
@@ -56,9 +84,352 @@ window.aulas = [
     "Português"
   ],
   [
+    "bh_oR9f-IEs",
+    "Mini balão brilhante para porta-maternidade",
+    "Professora Andréia Torres Crochê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "Wd2P_8ChqUs",
+    "Elefantinha dorminhoca para porta-maternidade",
+    "Cristiane Fernandes",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "xU2ZQ5cCsZE",
+    "Ursinho nas nuvens para porta-maternidade",
+    "Cúpula dos Sonhos",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "8mpMA3xxY38",
+    "Ursinha para porta-maternidade · parte 1",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "59NPTjpd4tk",
+    "Ursinha para porta-maternidade · parte 2",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "h1A9ucL9Y8Y",
+    "Enfeite de porta mais vendido · parte 1",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "AQWvgKUMqpU",
+    "Enfeite de porta mais vendido · parte 2",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "mIIkNFr-UHQ",
+    "Nossa Senhora para porta-maternidade · parte 1",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "48OdS19FsRs",
+    "Nossa Senhora para porta-maternidade · parte 2",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "dFviowGzWco",
+    "Ursinho no bastidor de bambu · parte 1",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "8pAZNWa64UE",
+    "Ursinho no bastidor de bambu · parte 2",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "KDigIHiavjY",
+    "Guirlanda do ursinho aviador · parte 1",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "9-eNbcySySc",
+    "Guirlanda do ursinho aviador · parte 2",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "zfBT0CQbI2k",
+    "Guirlanda do ursinho aviador · parte 3",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "d7IMLFB4sFA",
+    "Guirlanda do ursinho aviador · parte 5",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "n14kIx8w92U",
+    "Porta-maternidade de margaridas",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "puqv4QPqL3Q",
+    "Guirlanda com cogumelo",
+    "zhaia croche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "fYQdkBdImk0",
+    "Boneca Larinha para porta-maternidade · parte 1",
+    "Dona Maria Crocheteira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "ll-rIBznh38",
+    "Boneca Larinha para porta-maternidade · parte 2",
+    "Dona Maria Crocheteira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "nYpVCb-upjo",
+    "Boneca Larinha para porta-maternidade · parte 3",
+    "Dona Maria Crocheteira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "ROA20VSdUJo",
+    "Boneca Larinha para porta-maternidade · parte 4",
+    "Dona Maria Crocheteira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "F0w7J5g72cU",
+    "Boneca Larinha para porta-maternidade · parte 5",
+    "Dona Maria Crocheteira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "x1o5Wsrpbwc",
+    "Boneca Larinha para porta-maternidade · parte 6",
+    "Dona Maria Crocheteira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "a_R5meHLsBw",
+    "Mini bonequinha para porta-maternidade",
+    "Naty Pereira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "jRAm_SC74yk",
+    "Porta-maternidade e móbile de arco-íris",
+    "Naty Pereira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "_EWWTp8-wog",
+    "Balãozinho de coração",
+    "Naty Pereira",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "O6G2ykHxvKQ",
+    "Coração em amigurumi para a porta",
+    "Fernanda Tutubi",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "JBNk6LROca0",
+    "Guirlanda de maternidade em amigurumi",
+    "Fernanda Tutubi",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "Q4VOGPJjKvY",
+    "Flor para porta-maternidade com bastidor de bambu",
+    "Fernanda Tutubi",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "bsyqdxJ-UA4",
+    "Montagem do porta-maternidade com bastidor",
+    "Mimos da Ju Amigurumi",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "-orn5h5QR4c",
+    "Guirlanda personalizada em fio de malha",
+    "ArtJam",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "A4Oc7GPvLDk",
+    "Porta-maternidade de tulipas com base acrílica",
+    "Ateliê Encanto Crochê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "QZABIBPIWz0",
+    "Porta-maternidade 3D com LED no MDF",
+    "Artbelycroche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "0Ugs32DUuak",
+    "Ursinha Ísis para porta-maternidade",
+    "Artbelycroche",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "9Q87vC2QStw",
+    "Porta-maternidade de corações",
+    "Karoline Tai Lin",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
+    "HMcrUQH5aAw",
+    "Carrinho para enfeite de porta-maternidade",
+    "Aprenda Nó de Crochê",
+    "Porta-maternidade",
+    "Português"
+  ],
+  [
     "bsrCDtoeXyU",
     "Leão, girafa e elefante para porta-maternidade",
     "Naty Pereira",
+    "Safári",
+    "Português"
+  ],
+  [
+    "G3c0fbeoGD4",
+    "Coleção safári: girafa, elefante, hipopótamo, macaco, leão e zebra · parte 1",
+    "Professora Andréia Torres Crochê",
+    "Safári",
+    "Português"
+  ],
+  [
+    "84qs8pHDPJA",
+    "Coleção safári: girafa, elefante, hipopótamo, macaco, leão e zebra · parte 2",
+    "Professora Andréia Torres Crochê",
+    "Safári",
+    "Português"
+  ],
+  [
+    "GVqllCDbfZs",
+    "Coleção safári: girafa, elefante, hipopótamo, macaco, leão e zebra · parte 3",
+    "Professora Andréia Torres Crochê",
+    "Safári",
+    "Português"
+  ],
+  [
+    "k6aO3GzRYAU",
+    "Coleção safári: girafa, elefante, hipopótamo, macaco, leão e zebra · parte 4",
+    "Professora Andréia Torres Crochê",
+    "Safári",
+    "Português"
+  ],
+  [
+    "Hm9S_SkUoB0",
+    "Coleção safári: girafa, elefante, hipopótamo, macaco, leão e zebra · parte 5",
+    "Professora Andréia Torres Crochê",
+    "Safári",
+    "Português"
+  ],
+  [
+    "pzNm9nd54aI",
+    "Coleção safári: girafa, elefante, hipopótamo, macaco, leão e zebra · parte 6",
+    "Professora Andréia Torres Crochê",
+    "Safári",
+    "Português"
+  ],
+  [
+    "4yEvR6v-X9w",
+    "Coleção safári: girafa, elefante, hipopótamo, macaco, leão e zebra · parte 7",
+    "Professora Andréia Torres Crochê",
+    "Safári",
+    "Português"
+  ],
+  [
+    "zDhGUFo_n0g",
+    "Coleção safári: girafa, elefante, hipopótamo, macaco, leão e zebra · parte 8",
+    "Professora Andréia Torres Crochê",
+    "Safári",
+    "Português"
+  ],
+  [
+    "yulKxx4O0ik",
+    "Coleção safári: girafa, elefante, hipopótamo, macaco, leão e zebra · parte 9",
+    "Professora Andréia Torres Crochê",
+    "Safári",
+    "Português"
+  ],
+  [
+    "YOfL04SWgEE",
+    "Leão para porta-maternidade · parte 1",
+    "zhaia croche",
+    "Safári",
+    "Português"
+  ],
+  [
+    "Tqkbmfx6l20",
+    "Leão para porta-maternidade · parte 2",
+    "zhaia croche",
+    "Safári",
+    "Português"
+  ],
+  [
+    "zAGFaopZGAU",
+    "Girafinha para porta-maternidade · parte 1",
+    "zhaia croche",
+    "Safári",
+    "Português"
+  ],
+  [
+    "Pga_x1Z3PEw",
+    "Girafinha para porta-maternidade · parte 2",
+    "zhaia croche",
     "Safári",
     "Português"
   ],

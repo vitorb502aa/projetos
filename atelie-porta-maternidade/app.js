@@ -36,7 +36,7 @@
     'Jardim e apliques': ['#e8a3a0', 'var(--mustard)']
   };
   const THEME_NOTES = {
-    'Porta-maternidade': 'Bases, guirlandas e montagem',
+    'Porta-maternidade': 'Bases, guirlandas, bonecas e ursinhos',
     'Safári': 'Leão, girafa, elefante',
     'Céu e sonhos': 'Nuvem, lua e estrelas',
     'Fazendinha e bosque': 'Ovelha, cavalo, raposa',
@@ -252,6 +252,7 @@
   window.addEventListener('popstate', route);
 
   $('#total-videos').textContent = lessons.length;
+  $('#total-receitas').textContent = groups.length;
   render();
   route();
 }

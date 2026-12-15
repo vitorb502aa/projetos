@@ -1,6 +1,6 @@
 # Ateliê Porta-Maternidade
 
-Webapp estático com 50 aulas em vídeo (YouTube) de crochê e amigurumi para porta-maternidade.
+Webapp estático com 69 receitas (103 aulas em vídeo do YouTube) de crochê e amigurumi para porta-maternidade.
 
 - `aulas.js` — lista dos vídeos: `[id do YouTube, título, canal, tema, idioma]`. Para adicionar uma aula, inclua uma linha nova.
 - Vídeos com "· parte N" no título e o mesmo canal viram uma série num único card.
